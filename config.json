@@ -263,7 +263,7 @@
   },
   "paths": {
     "data_dir": "data/",
-    "output_dir": "outputs/",
+    "output_dir": "C:\\Users\\Hakan Yakut\\Desktop\\ahmet\\hpcv1_outputs",
     "models_dir": "models/",
     "logs_dir": "logs/",
     "thesis_dir": "thesis/",
@@ -294,6 +294,6 @@
     "strict_truba": true,
     "_strict_truba_note": "BUG-88: PFAZ13 skipped durumu Slurm job failure sayilir. False yaparak devre disi birakabilirsiniz (test amaçli)."
   },
-  "output_dir": "/arf/scratch/ahmacar/hpcv1_outputs",
+  "output_dir": "C:\\Users\\Hakan Yakut\\Desktop\\ahmet\\hpcv1_outputs",
   "_output_dir_note": "TRUBA ARF: job ciktilari scratch a yazilir (1TB). Kod /arf/home/ahmacar/hpcv1 de."
 }

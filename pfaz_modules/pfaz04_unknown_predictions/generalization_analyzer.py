@@ -165,6 +165,9 @@ class GeneralizationAnalyzer:
                 'generalization_score': ['count', 'mean', 'std'],
                 'r2_drop_pct': 'mean'
             }).round(2)
+            # BUG-124 fix: flatten MultiIndex columns so openpyxl can write them
+            summary.columns = ['_'.join([str(p) for p in c if p]) if isinstance(c, tuple) else str(c)
+                               for c in summary.columns]
             self._write_dataframe(ws2, summary.reset_index())
             
             # Sheet 3: Top 10

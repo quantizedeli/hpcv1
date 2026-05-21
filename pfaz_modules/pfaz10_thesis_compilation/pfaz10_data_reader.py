@@ -361,7 +361,12 @@ class PFAZ10DataReader:
     def read_automl(self) -> dict[str, Any]:
         """PFAZ13 automl_improvement_report.xlsx + automl_trials_details.xlsx."""
         path_main = self.paths["pfaz13_summary"]
+        # BUG-125b fix (Sprint 17): PFAZ13 yeni format 'AI_Summary'/'Overview' yaziyor
         df_main = self._read_excel_sheet(path_main, sheet_name="Summary")
+        if df_main is None:
+            df_main = self._read_excel_sheet(path_main, sheet_name="AI_Summary")
+        if df_main is None:
+            df_main = self._read_excel_sheet(path_main, sheet_name="Overview")
         if df_main is None:
             df_main = self._read_excel_sheet(path_main)
 

@@ -486,22 +486,62 @@ class BootstrapConfidenceIntervals:
         filepath = self.output_dir / filename
         
         with pd.ExcelWriter(filepath, engine='xlsxwriter') as writer:
-            # Summary sheet
-            summary_data = []
-            
+            # BUG-128 fix (Sprint 17): tum point_estimate iceren entry'leri (flat veya
+            # nested) topla. PFAZ12 main.py 'model_r2_ci': {'RF': {...}, 'XGB': {...}}
+            # nested format kullaniyor.
+            def _collect_pe_entries(prefix, d):
+                out = []
+                if not isinstance(d, dict):
+                    return out
+                if 'point_estimate' in d:
+                    out.append((prefix, d))
+                    return out
+                for k, v in d.items():
+                    if isinstance(v, dict):
+                        out.extend(_collect_pe_entries(f"{prefix}.{k}" if prefix else str(k), v))
+                return out
+
+            all_pe_entries = []
             for key, result in self.results.items():
-                if isinstance(result, dict):
-                    if 'point_estimate' in result:
-                        summary_data.append({
-                            'Analysis': key,
-                            'Point_Estimate': result['point_estimate'],
-                            'CI_Lower': result['ci_lower'],
-                            'CI_Upper': result['ci_upper'],
-                            'CI_Width': result['ci_width']
-                        })
-            
-            if summary_data:
-                pd.DataFrame(summary_data).to_excel(writer, sheet_name='Summary', index=False)
+                all_pe_entries.extend(_collect_pe_entries(str(key), result))
+
+            # Summary sheet
+            summary_data = [{
+                'Analysis': name,
+                'Point_Estimate': r['point_estimate'],
+                'CI_Lower': r['ci_lower'],
+                'CI_Upper': r['ci_upper'],
+                'CI_Width': r.get('ci_width', r['ci_upper'] - r['ci_lower']),
+            } for name, r in all_pe_entries]
+
+            if not summary_data:
+                summary_data.append({
+                    'Analysis': 'no_individual_ci_recorded',
+                    'Point_Estimate': float('nan'),
+                    'CI_Lower': float('nan'),
+                    'CI_Upper': float('nan'),
+                    'CI_Width': float('nan'),
+                })
+            pd.DataFrame(summary_data).to_excel(writer, sheet_name='Summary', index=False)
+
+            # Model_Performance sheet: PFAZ10 'Model_Name','R2_Mean','R2_CI_Lower',
+            # 'R2_CI_Upper' kolonlarini ariyor (pfaz10_data_reader.read_bootstrap_ci).
+            if 'model_performance' not in self.results:
+                mp = [{
+                    'Model_Name':   name,
+                    'Metric':       name,
+                    'R2_Mean':      r['point_estimate'],
+                    'R2_CI_Lower':  r['ci_lower'],
+                    'R2_CI_Upper':  r['ci_upper'],
+                    'Bootstrap_Std': r.get('std', r.get('bootstrap_std', float('nan'))),
+                    'Bootstrap_N':  r.get('n_bootstrap', 10000),
+                } for name, r in all_pe_entries]
+                if not mp:
+                    mp.append({'Model_Name': 'none', 'Metric': 'none',
+                               'R2_Mean': float('nan'),
+                               'R2_CI_Lower': float('nan'), 'R2_CI_Upper': float('nan'),
+                               'Bootstrap_Std': float('nan'), 'Bootstrap_N': 0})
+                pd.DataFrame(mp).to_excel(writer, sheet_name='Model_Performance', index=False)
             
             # Model performance sheet
             if 'model_performance' in self.results:

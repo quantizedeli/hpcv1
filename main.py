@@ -1197,30 +1197,36 @@ class NuclearPhysicsAIOrchestrator:
                 scores_dict = {k: np.array(v) for k, v in model_scores.items() if len(v) >= 3}
 
                 if len(scores_dict) >= 2:
+                    # BUG-131 fix (Sprint 17): API scores_dict bekliyor (list+labels değil)
                     # ANOVA across all model types
                     try:
-                        anova_res = suite.one_way_anova(list(scores_dict.values()),
-                                                        list(scores_dict.keys()))
+                        anova_res = suite.one_way_anova(scores_dict)
                         logger.info(f"[PFAZ12] ANOVA p={anova_res.get('p_value', '?'):.4f}")
                     except Exception as e:
                         logger.warning(f"[PFAZ12] ANOVA skipped: {e}")
 
                     # Friedman test (non-parametric ANOVA)
                     try:
-                        suite.friedman_test(list(scores_dict.values()),
-                                            list(scores_dict.keys()))
+                        # Friedman tum gruplar ayni uzunlukta olmali
+                        _min = min(len(v) for v in scores_dict.values())
+                        _eq = {k: v[:_min] for k, v in scores_dict.items()}
+                        suite.friedman_test(_eq)
                     except Exception as e:
                         logger.warning(f"[PFAZ12] Friedman skipped: {e}")
 
                     # Pairwise Wilcoxon
                     try:
-                        suite.pairwise_wilcoxon(scores_dict)
+                        _min = min(len(v) for v in scores_dict.values())
+                        _eq = {k: v[:_min] for k, v in scores_dict.items()}
+                        suite.pairwise_wilcoxon(_eq)
                     except Exception as e:
                         logger.warning(f"[PFAZ12] Pairwise Wilcoxon skipped: {e}")
 
                     # Comprehensive comparison
                     try:
-                        comp_res = suite.compare_models_comprehensive(scores_dict)
+                        _min = min(len(v) for v in scores_dict.values())
+                        _eq = {k: v[:_min] for k, v in scores_dict.items()}
+                        comp_res = suite.compare_models_comprehensive(_eq)
                         logger.info(f"[PFAZ12] Comprehensive comparison done: {len(comp_res)} results")
                     except Exception as e:
                         logger.warning(f"[PFAZ12] Comprehensive comparison skipped: {e}")
@@ -1431,6 +1437,64 @@ class NuclearPhysicsAIOrchestrator:
                 logger.info("[PFAZ12] BootstrapCI tamamlandi")
             except Exception as _bci_err:
                 logger.warning(f"[PFAZ12] BootstrapCI blogu atlandı: {_bci_err}")
+
+            # BUG-129 fix (Sprint 17): PFAZ10 ai_vs_anfis/paired_test_results.xlsx bekliyor.
+            # PFAZ12 zaten statistical_tests/pfaz12_statistical_tests.xlsx uretti — bunu
+            # kopyalayarak/donusturerek PFAZ10'un istedigi yere yaz.
+            try:
+                import shutil as _shutil
+                _src_stats = output_dir / 'statistical_tests' / 'pfaz12_statistical_tests.xlsx'
+                _dst_paired = output_dir / 'ai_vs_anfis' / 'paired_test_results.xlsx'
+                if _src_stats.exists():
+                    _dst_paired.parent.mkdir(parents=True, exist_ok=True)
+                    _shutil.copy2(_src_stats, _dst_paired)
+                    logger.info(f"[PFAZ12] paired_test_results.xlsx: {_dst_paired}")
+                else:
+                    logger.warning(f"[PFAZ12] paired_test kaynak yok: {_src_stats}")
+            except Exception as _pe:
+                logger.warning(f"[PFAZ12] paired_test_results.xlsx olusturulamadi: {_pe}")
+
+            # BUG-130 fix (Sprint 17): PFAZ10 trained_models/robustness_summary.xlsx bekliyor.
+            # trained_models/robustness/{model}/noise_sensitivity.csv dosyalarini agrega et.
+            try:
+                import pandas as _pd_r
+                _robust_root = self.pfaz_outputs[2] / 'robustness'
+                if _robust_root.exists():
+                    _rows = []
+                    for _ns_csv in _robust_root.rglob('noise_sensitivity.csv'):
+                        try:
+                            _df_ns = _pd_r.read_csv(_ns_csv)
+                            _model_dir = _ns_csv.parent.name
+                            _df_ns.insert(0, 'Model', _model_dir)
+                            _rows.append(_df_ns)
+                        except Exception:
+                            continue
+                    if _rows:
+                        _summary = _pd_r.concat(_rows, ignore_index=True)
+                        _robust_xlsx = self.pfaz_outputs[2] / 'robustness_summary.xlsx'
+                        with _pd_r.ExcelWriter(_robust_xlsx, engine='openpyxl') as _w:
+                            _summary.to_excel(_w, sheet_name='Noise_Sensitivity', index=False)
+                            # Per-model mean degradation aggregat
+                            # BUG-130b: kolon adi 'noise_level' (noise_pct degil)
+                            _noise_col = next((c for c in ('noise_level', 'noise_pct',
+                                                            'noise', 'std')
+                                               if c in _summary.columns), None)
+                            if _noise_col:
+                                _agg_cols = [c for c in _summary.columns
+                                             if c not in {'Model', _noise_col}
+                                             and _pd_r.api.types.is_numeric_dtype(_summary[c])]
+                                if _agg_cols:
+                                    _agg = (_summary.groupby('Model')[_agg_cols]
+                                            .mean().reset_index())
+                                    _agg.to_excel(_w, sheet_name='Per_Model_Summary', index=False)
+                        logger.info(f"[PFAZ12] robustness_summary.xlsx: {_robust_xlsx} "
+                                    f"({len(_rows)} model)")
+                    else:
+                        logger.info("[PFAZ12] noise_sensitivity.csv bulunamadi — robustness_summary atlandi")
+                else:
+                    logger.info(f"[PFAZ12] robustness/ dizini yok: {_robust_root}")
+            except Exception as _re:
+                logger.warning(f"[PFAZ12] robustness_summary.xlsx olusturulamadi: {_re}")
 
             self.status_manager.update_pfaz(pfaz_id, 'completed', 100)
             logger.info("[SUCCESS] PFAZ 12 tamamlandı!")

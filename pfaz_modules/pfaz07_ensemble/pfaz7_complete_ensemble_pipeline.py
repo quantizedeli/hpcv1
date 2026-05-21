@@ -677,8 +677,10 @@ class ComprehensiveEnsembleEvaluator:
             'all_results': self.results
         }
         
-        # Save JSON
-        json_path = self.output_dir / 'comprehensive_report.json'
+        # Save JSON (PFAZ10 evaluation/comprehensive_report.json yolunu bekliyor)
+        eval_dir = self.output_dir / 'evaluation'
+        eval_dir.mkdir(parents=True, exist_ok=True)
+        json_path = eval_dir / 'comprehensive_report.json'
         with open(json_path, 'w', encoding='utf-8') as f:
             # Convert numpy types to Python types for JSON serialization
             report_copy = report.copy()
@@ -727,6 +729,16 @@ class RealModelLoader:
         return self._meta_cache[key]
 
     def _feature_names_from_train_csv(self, dataset_name):
+        # BUG-123 fix (Sprint 17): PFAZ1 headerless CSV — metadata.json'dan kolon adi al
+        meta_path = self.datasets_dir / dataset_name / 'metadata.json'
+        if meta_path.exists():
+            try:
+                meta = self._load_json(meta_path)
+                feat = meta.get('feature_names') or meta.get('feature_columns')
+                if feat:
+                    return list(feat)
+            except Exception:
+                pass
         csv_path = self.datasets_dir / dataset_name / 'train.csv'
         if not csv_path.exists():
             return None
@@ -796,11 +808,31 @@ class RealModelLoader:
         anfis = self._scan_dir(self.anfis_models_dir, target, 'ANFIS')
         combined = ai + anfis
         combined.sort(key=lambda x: x['val_r2'], reverse=True)
-        selected = combined[:top_n]
+
+        # BUG-127 fix (Sprint 17): Ensemble icin TUM modellerin ayni test split'ini
+        # paylasmasi gerekir. Onceki strateji top-N'i farkli dataset'lerden seciyordu
+        # → "0 common nuclei". Yeni strateji: her dataset icin top-N puanini hesapla,
+        # en iyi mean(top-N val_r2) sahip dataset'ten top-N model al.
+        by_ds: dict = {}
+        for rec in combined:
+            by_ds.setdefault(rec['dataset_name'], []).append(rec)
+
+        def _dataset_score(ds_models):
+            top_in_ds = sorted(ds_models, key=lambda x: x['val_r2'], reverse=True)[:top_n]
+            return float(np.mean([m['val_r2'] for m in top_in_ds])) if top_in_ds else -1e9
+
+        best_ds = max(by_ds, key=lambda d: _dataset_score(by_ds[d])) if by_ds else None
+        if best_ds:
+            selected = sorted(by_ds[best_ds], key=lambda x: x['val_r2'], reverse=True)[:top_n]
+        else:
+            selected = combined[:top_n]
+
         ai_cnt = sum(1 for r in selected if r['source'] == 'AI')
         anfis_cnt = len(selected) - ai_cnt
-        logger.info('  Top-%d %s: AI=%d, ANFIS=%d (pool: %d AI + %d ANFIS)' %
-                    (top_n, target, ai_cnt, anfis_cnt, len(ai), len(anfis)))
+        logger.info('  Top-%d %s: AI=%d, ANFIS=%d (pool: %d AI + %d ANFIS); dataset=%s mean_R2=%.4f' %
+                    (top_n, target, ai_cnt, anfis_cnt, len(ai), len(anfis),
+                     best_ds or 'N/A',
+                     float(np.mean([m['val_r2'] for m in selected])) if selected else float('nan')))
         return selected
 
 
@@ -815,12 +847,34 @@ class RealPredictionCollector:
     def _load_model(path):
         return joblib.load(path)
 
+    # BUG-123 fix (Sprint 17): PFAZ1 headerless CSV; metadata.json'dan kolon adi al
+    _TARGET_LONG = {
+        'MM': 'MAGNETIC MOMENT [µ]',
+        'QM': 'QUADRUPOLE MOMENT [Q]',
+        'Beta_2': 'Beta_2',
+    }
+
     def _predict_record(self, rec, split, target):
         csv_path = Path(rec['dataset_csv_dir']) / (split + '.csv')
         if not csv_path.exists():
             return None
+        meta_path = Path(rec['dataset_csv_dir']) / 'metadata.json'
+        col_names = None
+        if meta_path.exists():
+            try:
+                with open(meta_path, encoding='utf-8') as f:
+                    _meta = json.load(f)
+                _feat = _meta.get('feature_names') or []
+                _tgt = _meta.get('target_names') or []
+                if _feat and _tgt:
+                    col_names = list(_feat) + list(_tgt)
+            except Exception:
+                pass
         try:
-            df = pd.read_csv(csv_path)
+            if col_names:
+                df = pd.read_csv(csv_path, header=None, names=col_names, encoding='utf-8')
+            else:
+                df = pd.read_csv(csv_path)
         except Exception as e:
             logger.warning('  [WARNING] Cannot read %s: %s' % (csv_path, e))
             return None
@@ -828,10 +882,19 @@ class RealPredictionCollector:
         for c in feat_cols:
             if c not in df.columns:
                 df[c] = 0.0
+        # Target short ('MM') -> dataframe column (long form via metadata)
+        def _resolve(t):
+            long = self._TARGET_LONG.get(t, t)
+            if long in df.columns:
+                return long
+            if t in df.columns:
+                return t
+            return None
         if target == 'MM_QM':
-            true_cols = [c for c in ['MM', 'QM'] if c in df.columns]
+            true_cols = [c for c in (_resolve('MM'), _resolve('QM')) if c]
         else:
-            true_cols = [target] if target in df.columns else []
+            r = _resolve(target)
+            true_cols = [r] if r else []
         if not true_cols:
             return None
         id_present = [c for c in self._ID_COLS if c in df.columns]
@@ -875,7 +938,11 @@ class RealPredictionCollector:
                 frames.append(df)
         if not frames:
             return None
-        _skip = {'NUCLEUS', 'A', 'Z', 'N', 'MM', 'QM', 'Beta_2', '__nuc_key__'}
+        # BUG-123 fix (Sprint 17): hem short hem long target adlari skip et
+        _skip = {'NUCLEUS', 'A', 'Z', 'N',
+                 'MM', 'QM', 'Beta_2',
+                 'MAGNETIC MOMENT [µ]', 'QUADRUPOLE MOMENT [Q]',
+                 '__nuc_key__'}
         merged = frames[0].copy()
         for df in frames[1:]:
             pred_like = [c for c in df.columns if c not in _skip]
@@ -892,7 +959,12 @@ class RealPredictionCollector:
 # ============================================================================
 
 class RealEnsembleRunner:
-    _SKIP_COLS = frozenset(['NUCLEUS', 'A', 'Z', 'N', 'MM', 'QM', 'Beta_2'])
+    # BUG-123 fix (Sprint 17): long-form target adlari da skip listesine eklendi
+    _SKIP_COLS = frozenset([
+        'NUCLEUS', 'A', 'Z', 'N',
+        'MM', 'QM', 'Beta_2',
+        'MAGNETIC MOMENT [µ]', 'QUADRUPOLE MOMENT [Q]',
+    ])
 
     def __init__(self, output_dir):
         self.output_dir = Path(output_dir)
@@ -976,13 +1048,23 @@ class RealEnsembleRunner:
         if test_df is None or len(test_df) == 0:
             logger.warning('  [WARNING] No aligned test predictions for %s' % target)
             return per_subtarget
+        # BUG-123 fix (Sprint 17): true_col long-form target adina cevrilir
+        _LONG = {'MM': 'MAGNETIC MOMENT [µ]', 'QM': 'QUADRUPOLE MOMENT [Q]', 'Beta_2': 'Beta_2'}
+        def _resolve_true(t):
+            long = _LONG.get(t, t)
+            if long in test_df.columns:
+                return long
+            if t in test_df.columns:
+                return t
+            return None
         for st in sub_targets:
-            true_col = st if target == 'MM_QM' else target
+            short = st if target == 'MM_QM' else target
+            true_col = _resolve_true(short)
             if target == 'MM_QM':
                 pred_cols = [c for c in test_df.columns if c.endswith('_' + st)]
             else:
                 pred_cols = [c for c in test_df.columns if c not in self._SKIP_COLS]
-            if true_col not in test_df.columns or not pred_cols:
+            if true_col is None or not pred_cols:
                 continue
             y_test_arr = test_df[true_col].values.astype(float)
             preds_test = test_df[pred_cols].values.astype(float)
@@ -1151,6 +1233,33 @@ def pfaz7_complete_pipeline(
         logger.info('[OK] Summary JSON: %s' % summary_json)
     except Exception as e:
         logger.warning('[WARNING] JSON summary save failed: %s' % e)
+
+    # BUG-126 fix (Sprint 17): PFAZ10 evaluation/comprehensive_report.json bekliyor
+    try:
+        eval_dir = out_dir / 'evaluation'
+        eval_dir.mkdir(parents=True, exist_ok=True)
+        results_dict = {}
+        for target, sub_results in all_target_results.items():
+            for st, res in sub_results.items():
+                key_prefix = '%s_' % st if target == 'MM_QM' or st != target else ''
+                for method_res in res.get('all_results', []):
+                    method_name = '%s%s' % (key_prefix, method_res.get('method', 'unknown'))
+                    results_dict[method_name] = {
+                        'R2':   method_res.get('r2', float('nan')),
+                        'RMSE': method_res.get('rmse', float('nan')),
+                        'MAE':  method_res.get('mae', float('nan')),
+                        'target': st,
+                    }
+        comp_json = eval_dir / 'comprehensive_report.json'
+        with open(comp_json, 'w', encoding='utf-8') as f:
+            json.dump({
+                'timestamp': datetime.now().isoformat(),
+                'results':   results_dict,
+                'summary':   grand_summary,
+            }, f, indent=2, default=str)
+        logger.info('[OK] Comprehensive JSON: %s' % comp_json)
+    except Exception as e:
+        logger.warning('[WARNING] comprehensive_report.json save failed: %s' % e)
 
     logger.info('\n' + '=' * 80)
     logger.info('PFAZ 7: FINAL SUMMARY')

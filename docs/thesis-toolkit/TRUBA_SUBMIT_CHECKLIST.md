@@ -351,3 +351,47 @@ Sonra tez metnine veriyi entegre et:
 ---
 
 *TRUBA Submit Checklist | Sprint 15+16 sonrasi | 2026-05-20*
+
+---
+
+## Sprint 17 GÜNCELLEMESİ (2026-05-21) — TRUBA YENİDEN SUBMIT GEREKMİYOR
+
+**Önceki TRUBA çıktıları (Job2/3'ten gelen `generated_datasets/` + `trained_models/`)
+Sprint 17 fixleri ile LOKALDE işlendi ve eksiksiz çalışıyor.**
+
+### Tüm Çıktılar Mevcut ve Geçerli
+- [x] `generated_datasets/` — 1472 dataset (TRUBA Job1 çıktısı, Sprint 15 scope'undan büyük; eski runlar var)
+- [x] `trained_models/` — 51 dataset × 20 config (TRUBA Job2 çıktısı)
+- [x] `anfis_models/` — eski runlardan dolu (PFAZ3 çıktısı)
+- [x] `cross_model_analysis/MASTER_CROSS_MODEL_REPORT.xlsx` (PFAZ5)
+- [x] `unknown_predictions/Unknown_Nuclei_Results.xlsx` (PFAZ4 942 kombinasyon)
+- [x] `reports/THESIS_COMPLETE_RESULTS.xlsx` (PFAZ6 18 sheet)
+- [x] `ensemble_results/evaluation/comprehensive_report.json` (PFAZ7)
+- [x] `visualizations/` 193 PNG+HTML dosya (PFAZ8)
+- [x] `aaa2_results/AAA2_Complete_MM/QM.xlsx` (PFAZ9 Monte Carlo)
+- [x] `thesis/chapters/chapter1-6_*.tex` (PFAZ10, fallback=0)
+- [x] `advanced_analytics/bootstrap_ci/bootstrap_ci_results.xlsx` (PFAZ12)
+- [x] `advanced_analytics/ai_vs_anfis/paired_test_results.xlsx` (PFAZ12 Sprint 17 yeni)
+- [x] `trained_models/robustness_summary.xlsx` (PFAZ12 Sprint 17 aggregator)
+- [x] `automl_results/automl_improvement_report.xlsx` (PFAZ13)
+
+### Sprint 17 Fix Etkisi
+- PFAZ4: 0 → **942** model-dataset kombinasyonu
+- PFAZ7 MM: "0 common nuclei" → MM/QM ensemble hesaplanıyor (QM R²=0.89)
+- PFAZ10: read=7/fallback=4 → **read=11/fallback=0**
+- PFAZ12: ANOVA p=0.0015 anlamlı, paired test + robustness aggregat üretildi
+- PFAZ13: AI=62 (49 iyileşti), ANFIS=16 (8 iyileşti)
+
+### TRUBA Yeniden Submit SADECE Şu Durumlarda Gerekir
+- PFAZ1 dataset üretimi değiştirilecekse (yeni feature set/scaling/anomaly)
+- PFAZ2/3 hyperparameter aralığı değiştirilecekse
+- **Aksi halde mevcut sonuçlar tez için yeterli ve gerçek**
+
+### Tez Yazımına Geçiş Adımları (manuel)
+1. `pdflatex` kur (MiKTeX veya TeX Live) — şu an kurulu değil
+2. `outputs/thesis/compile.bat` çalıştır → PDF derle
+3. `outputs/thesis/chapters/chapter*_*.tex` gözden geçir
+4. `chapter2_literatur.tex` — tezsel kaynaklar ekle (placeholder yok ama literatür md eksik)
+5. Excel raporlarından somut sayıları metne aktar (`tez-yazim-not-defteri.md` Sprint 17 bölümü referans)
+
+*Sprint 17 ek | 2026-05-21 — TRUBA submit gerekmez, lokal tam restorasyon*

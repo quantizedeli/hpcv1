@@ -259,22 +259,48 @@ class UnknownNucleiPredictor:
 
         logger.info(f"Found {len(dataset_dirs)} datasets with test.csv")
 
+        # BUG-123 fix: PFAZ1 generates header-less CSVs. Read metadata.json
+        # to assign feature_names + target_names as column labels.
+        skipped_no_meta = 0
         for dataset_dir in dataset_dirs:
             dataset_name = dataset_dir.name
             test_csv = dataset_dir / 'test.csv'
+            meta_file = dataset_dir / 'metadata.json'
+
+            feature_cols: List[str] = []
+            target_cols: List[str] = []
+            if meta_file.exists():
+                try:
+                    with open(meta_file, encoding='utf-8') as f:
+                        meta = json.load(f)
+                    feature_cols = list(meta.get('feature_names') or [])
+                    target_cols = list(meta.get('target_names') or [])
+                except Exception as e:
+                    logger.debug(f"Cannot read metadata for {dataset_name}: {e}")
 
             try:
-                test_df = pd.read_csv(test_csv)
+                if feature_cols and target_cols:
+                    test_df = pd.read_csv(
+                        test_csv,
+                        header=None,
+                        names=feature_cols + target_cols,
+                    )
+                else:
+                    test_df = pd.read_csv(test_csv)
             except Exception as e:
                 logger.warning(f"Cannot read {test_csv}: {e}")
                 continue
 
-            target_cols = self._identify_targets(test_df)
+            # Fallback: legacy detection when metadata missing
             if not target_cols:
+                target_cols = self._identify_targets(test_df)
+            if not target_cols:
+                skipped_no_meta += 1
                 logger.debug(f"No target columns in {dataset_name}, skipping")
                 continue
 
-            feature_cols = self._get_feature_cols(test_df, target_cols)
+            if not feature_cols:
+                feature_cols = self._get_feature_cols(test_df, target_cols)
             if not feature_cols:
                 logger.debug(f"No feature columns in {dataset_name}, skipping")
                 continue
@@ -333,6 +359,8 @@ class UnknownNucleiPredictor:
 
         logger.info("\n" + "=" * 80)
         logger.info(f"COMPLETED: {len(self.all_results)} total model-dataset combinations")
+        if skipped_no_meta:
+            logger.info(f"Skipped (no target metadata): {skipped_no_meta} datasets")
         logger.info("=" * 80 + "\n")
 
         self.generate_excel_report()
