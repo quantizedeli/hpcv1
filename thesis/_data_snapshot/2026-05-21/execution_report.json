@@ -1,0 +1,48 @@
+{
+  "version": "6.0.0",
+  "started_at": "2026-05-21T04:46:35.726020",
+  "metadata": {
+    "title": "Machine Learning and ANFIS-Based Prediction of Nuclear Properties",
+    "title_en": "Machine Learning and ANFIS-Based Prediction of Nuclear Moments",
+    "subtitle": "Magnetic Moments, Quadrupole Moments and Deformation Parameters",
+    "author": "Research Student",
+    "supervisor": "Prof. Supervisor Name",
+    "university": "University Name",
+    "department": "Department of Physics",
+    "thesis_type": "Master of Science",
+    "language": "Turkish"
+  },
+  "steps": {
+    "data_read": {
+      "read_count": 11,
+      "fallback_count": 0
+    },
+    "figures_copied": 0,
+    "chapters_written": {
+      "abstract": "chapters\\00_abstract.tex",
+      "chapter1": "chapters\\chapter1_giris.tex",
+      "chapter3": "chapters\\chapter3_metodoloji.tex",
+      "chapter4": "chapters\\chapter4_sonuclar.tex",
+      "chapter2": "chapters\\chapter2_literatur.tex",
+      "chapter5": "chapters\\chapter5_tartisma.tex",
+      "chapter6": "chapters\\chapter6_sonuc.tex"
+    },
+    "bibliography": "bibliography\\references.bib",
+    "main_tex": "main.tex",
+    "compile_scripts": [
+      "compile.bat",
+      "compile.sh"
+    ],
+    "quality_check": {
+      "main_tex_exists": true,
+      "missing_chapters": [],
+      "n_chapters": 7
+    },
+    "pdf_compile": {
+      "attempted": true,
+      "success": false
+    }
+  },
+  "finished_at": "2026-05-21T04:46:41.742295",
+  "status": "ok"
+}

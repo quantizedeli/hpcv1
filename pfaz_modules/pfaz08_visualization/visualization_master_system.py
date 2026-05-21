@@ -2772,7 +2772,23 @@ class MasterVisualizationSystem:
                     continue
 
                 # Load test data and model
-                test_df = pd.read_csv(best_test_csv)
+                # BUG-123 fix: PFAZ1 headerless CSV uretiyor — metadata adlari atanir
+                best_meta_path = datasets_dir / best_test_csv.parent.name / 'metadata.json'
+                _col_names = None
+                if best_meta_path.exists():
+                    try:
+                        with open(best_meta_path, encoding='utf-8') as f:
+                            _bm = json.load(f)
+                        _bf = _bm.get('feature_names') or []
+                        _bt = _bm.get('target_names') or []
+                        if _bf and _bt:
+                            _col_names = list(_bf) + list(_bt)
+                    except Exception:
+                        pass
+                if _col_names:
+                    test_df = pd.read_csv(best_test_csv, header=None, names=_col_names)
+                else:
+                    test_df = pd.read_csv(best_test_csv)
                 target_col = next((c for c in test_df.columns if col_hint.upper() in c.upper()), None)
                 if target_col is None:
                     # Try direct target name match

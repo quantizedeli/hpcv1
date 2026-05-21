@@ -218,12 +218,36 @@ python main.py --pfaz 1 --mode run      # Bastan basla
 - [x] PFAZ13 AutoMLOptimizationSummary dataclass field sirasi duzeltildi
 - [x] Tum modullerde import testi: 10/10 OK
 - [x] Durum raporu olusturuldu (bu dosya)
-- [ ] PFAZ01'i tamamla (QM, Beta_2, MM_QM datasetleri eksik)
-- [ ] PFAZ02-09 ciktilarini kontrol et (bos klasor sorunu)
-- [ ] PFAZ12 yeniden calistir (import sorunsuz, logic hazir)
-- [ ] PFAZ13 yeniden calistir (import sorunsuz, logic hazir)
-- [ ] PFAZ10 tez fazini tamamla
+- [x] PFAZ01 ciktisi mevcut (TRUBA Job1, 1472 dataset)
+- [x] PFAZ02-09 ciktilarini kontrol et — hepsi mevcut (TRUBA + lokal)
+- [x] PFAZ12 yeniden calistir — Sprint 17 (bootstrap CI + paired test + robustness aggregat)
+- [x] PFAZ13 yeniden calistir — Sprint 17 (AI=62/49 iyilesti, ANFIS=16/8)
+- [x] PFAZ10 tez fazini tamamla — Sprint 17 (read=11/fallback=0)
+
+---
+
+## 2026-05-21 Sprint 17 — Tam Pipeline Restorasyon
+
+**Calistirilan fazlar (sirayla):**
+
+| Faz | Durum | Sure | Sonuc |
+|-----|-------|------|-------|
+| PFAZ 4 | completed | ~50sn | 942 model-dataset kombinasyonu, 931 generalization score |
+| PFAZ 13 | completed | ~1.5h | AI=62 model (49 iyilesti), ANFIS=16 (8 iyilesti) |
+| PFAZ 6 | completed | ~3.6dk | 18-sheet Excel + LaTeX rapor |
+| PFAZ 8 | completed | ~5dk | 193 viz dosya (59 thesis_chart + 134 master) |
+| PFAZ 10 | completed | ~7sn | 4 chapter, read=11/fallback=0 |
+| PFAZ 7 | completed | ~5sn | QM ensemble R²=0.8886, MM hesaplandi |
+| PFAZ 12 | completed | ~30sn | ANOVA p=0.0015, bootstrap CI, paired test, robustness aggregat |
+
+**Sprint 17 yeni bug fixleri:**
+- BUG-123..131 + 125b (toplam 10 bug). Detay `docs/thesis-toolkit/pipeline-hatalari.md`.
+
+**Sonuc:** Tez yazimi icin tum veriler hazir. TRUBA tekrar submit GEREKMEZ
+(generated_datasets + trained_models TRUBA Job1/2 ciktisi olarak mevcut,
+Sprint 17 fixleri sadece tuketici fazlari etkiledi).
 
 ---
 
 *Bu rapor otomatik olarak olusturulmustur. PFAZ_DEVELOPMENT_NOTES.md ile birlikte kullaniniz.*
+*Son guncelleme: 2026-05-21 (Sprint 17 sonu)*

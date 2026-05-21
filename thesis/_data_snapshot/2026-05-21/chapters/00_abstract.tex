@@ -1,0 +1,13 @@
+% Ozet (TR) / Abstract (EN) -- Sprint 14 REWRITE
+
+\begin{ozet}
+\textbf{Anahtar Kelimeler:} nukleer manyetik moment, kuadrupol moment, makine ogrenmesi, ANFIS, Monte Carlo belirsizlik analizi, sihirli sayi, fizik tabanli ozellik muhendisligi\\[1ex]
+
+Bu tezde, 267 nukleer izotop icin manyetik dipol moment (MM) ve elektrik kuadrupol moment (QM) tahmininde makine ogrenmesi (RF, XGBoost, LightGBM, CatBoost, SVR, DNN) ile uyumlu noro-bulanik cikarim sistemi (ANFIS, 8 konfigurasyon) yontemleri karsilastirilmistir. En iyi yapay zeka sonuclari MM icin 0.4366 (R\textsuperscript{2}), QM icin 0.3581 duzeyinde elde edilmis; en iyi ANFIS konfigurasyonu MM icin \textit{Veri TRUBA'dan beklenmektedir}, QM icin 0.2603 R\textsuperscript{2} degerine ulasmistir. Ozellik muhendisliginde fizik tabanli yaklasim benimsenmis; SEMF, Schmidt momenti ve sihirli sayi (magic\_character) ozellikleri girdi vektorune dahil edilerek kabuk kapanmasi bolgelerindeki suremsizlikler modellenmistir. Belirsizlik analizi K=1000 Monte Carlo ile %95 guven aralig olarak raporlanmis, model karsilastirmasi paired t-test ve Bootstrap CI yontemleriyle istatistiksel anlamlilik temelinde dogrulanmistir.
+\end{ozet}
+
+\begin{abstract}
+\textbf{Keywords:} nuclear magnetic moment, quadrupole moment, machine learning, ANFIS, Monte Carlo uncertainty, magic numbers, physics-informed feature engineering\\[1ex]
+
+This thesis compares machine learning algorithms (RF, XGBoost, LightGBM, CatBoost, SVR, DNN) and adaptive neuro-fuzzy inference systems (ANFIS, eight configurations) for predicting nuclear magnetic dipole (MM) and electric quadrupole (QM) moments across 267 isotopes. The best machine learning result reaches R\textsuperscript{2} = 0.4366 for MM and 0.3581 for QM; the best ANFIS configuration achieves \textit{Veri TRUBA'dan beklenmektedir} for MM and 0.2603 for QM. A physics-informed feature engineering scheme is adopted, integrating SEMF terms, Schmidt moments, and magic-number features to capture shell-closure discontinuities. Predictive uncertainty is quantified through K=1000 Monte Carlo bootstrap (95\% CI), and model comparisons are validated with paired t-tests and Bootstrap confidence intervals.
+\end{abstract}

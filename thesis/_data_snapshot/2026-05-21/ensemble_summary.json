@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-05-21T04:31:51.747940",
+  "targets": [
+    {
+      "Target": "MM",
+      "Best_Method": "stacking_gbm_meta",
+      "Best_R2": -3.182108372458573,
+      "Best_RMSE": 0.8410794057741028,
+      "N_Models": 9
+    },
+    {
+      "Target": "QM",
+      "Best_Method": "stacking_gbm_meta",
+      "Best_R2": 0.8886011152078288,
+      "Best_RMSE": 0.4146726211122827,
+      "N_Models": 20
+    }
+  ]
+}

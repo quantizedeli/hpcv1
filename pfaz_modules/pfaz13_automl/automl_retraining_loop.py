@@ -82,12 +82,68 @@ def _infer_model_type_from_path(path_str: str) -> Optional[str]:
     return None
 
 
+_TARGET_SHORT_TO_LONG = {
+    'MM':     'MAGNETIC MOMENT [µ]',
+    'QM':     'QUADRUPOLE MOMENT [Q]',
+    'Beta_2': 'Beta_2',
+}
+# BUG-123 fix (Sprint 17): PFAZ1 headerless CSV uretiyor. metadata.json'dan
+# kolon adlari aliniyor; target uzun-form ile esleniyor.
+NON_FEATURE_COL_NAMES = {
+    'NUCLEUS', 'MAGNETIC MOMENT [µ]', 'QUADRUPOLE MOMENT [Q]', 'Beta_2',
+}
+
+
+def _read_split_csv(candidate: Path, csv_name: str) -> Optional[pd.DataFrame]:
+    """metadata.json'dan kolon adlari ile headerless CSV okur."""
+    csv_path = candidate / csv_name
+    if not csv_path.exists():
+        return None
+    meta_file = candidate / 'metadata.json'
+    col_names = None
+    if meta_file.exists():
+        try:
+            with open(meta_file, encoding='utf-8') as f:
+                meta = json.load(f)
+            feat = meta.get('feature_names') or meta.get('feature_columns') or []
+            tgt  = meta.get('target_names')  or meta.get('target_columns')  or []
+            if feat and tgt:
+                col_names = list(feat) + list(tgt)
+        except Exception as e:
+            logger.debug(f"metadata okunamadi {meta_file}: {e}")
+    try:
+        if col_names:
+            return pd.read_csv(csv_path, header=None, names=col_names, encoding='utf-8')
+        return pd.read_csv(csv_path, encoding='utf-8')
+    except Exception as e:
+        logger.debug(f"CSV okuma hatasi {csv_path}: {e}")
+        return None
+
+
+def _resolve_target_cols(target: str, df: pd.DataFrame) -> List[str]:
+    """Short target ('MM') -> dataframe column name(s)."""
+    if target == 'MM_QM':
+        cols = []
+        for short in ('MM', 'QM'):
+            long = _TARGET_SHORT_TO_LONG[short]
+            if long in df.columns:
+                cols.append(long)
+            elif short in df.columns:
+                cols.append(short)
+        return cols
+    long = _TARGET_SHORT_TO_LONG.get(target, target)
+    if long in df.columns:
+        return [long]
+    if target in df.columns:
+        return [target]
+    return []
+
+
 def _load_test_data(datasets_dir: Path, dataset_name: str, target: str):
     """
     train+val+test verilerini yukler.
     Returns: (X_train, y_train, X_val, y_val, X_test, y_test, nucleus_ids) veya None
     """
-    MM_QM_COLS = ['MM', 'QM']
     ID_COLS = ['NUCLEUS', 'Z', 'N', 'A']
 
     for candidate in datasets_dir.rglob(f'*{dataset_name}*'):
@@ -99,17 +155,15 @@ def _load_test_data(datasets_dir: Path, dataset_name: str, target: str):
         if not (train_csv.exists() and val_csv.exists() and test_csv.exists()):
             continue
         try:
-            df_train = pd.read_csv(train_csv)
-            df_val   = pd.read_csv(val_csv)
-            df_test  = pd.read_csv(test_csv)
+            df_train = _read_split_csv(candidate, 'train.csv')
+            df_val   = _read_split_csv(candidate, 'val.csv')
+            df_test  = _read_split_csv(candidate, 'test.csv')
+            if df_train is None or df_val is None or df_test is None:
+                continue
 
+            target_cols = _resolve_target_cols(target, df_train)
             feature_cols = [c for c in df_train.columns
-                            if c not in (['MM', 'QM', 'Beta_2', 'MM_QM', 'NUCLEUS',
-                                          'A', 'Z', 'N', 'SPIN', 'PARITY'])]
-            if target == 'MM_QM':
-                target_cols = [c for c in MM_QM_COLS if c in df_train.columns]
-            else:
-                target_cols = [target] if target in df_train.columns else []
+                            if c not in NON_FEATURE_COL_NAMES and c not in target_cols]
 
             if not feature_cols or not target_cols:
                 continue
@@ -144,72 +198,40 @@ def _load_split_data(datasets_dir: Path, dataset_name: str, target: str):
     """
     train.csv / val.csv çiftini yükler.
     Returns: (X_train, y_train, X_val, y_val) veya None
+    BUG-123 fix: metadata.json'dan kolon adlari ile headerless CSV okunur.
     """
-    MM_QM_COLS = ['MM', 'QM']
-
     for candidate in datasets_dir.rglob(f'*{dataset_name}*'):
-        train_csv = candidate / 'train.csv' if candidate.is_dir() else None
-        val_csv   = candidate / 'val.csv'   if candidate.is_dir() else None
-        if train_csv and train_csv.exists() and val_csv and val_csv.exists():
-            try:
-                df_train = pd.read_csv(train_csv)
-                df_val   = pd.read_csv(val_csv)
+        if not candidate.is_dir():
+            continue
+        train_csv = candidate / 'train.csv'
+        val_csv   = candidate / 'val.csv'
+        if not (train_csv.exists() and val_csv.exists()):
+            continue
+        try:
+            df_train = _read_split_csv(candidate, 'train.csv')
+            df_val   = _read_split_csv(candidate, 'val.csv')
+            if df_train is None or df_val is None:
+                continue
 
-                feature_cols = [c for c in df_train.columns
-                                if c not in (['MM', 'QM', 'Beta_2', 'MM_QM', 'NUCLEUS',
-                                              'A', 'Z', 'N', 'SPIN', 'PARITY'])]
+            target_cols = _resolve_target_cols(target, df_train)
+            feature_cols = [c for c in df_train.columns
+                            if c not in NON_FEATURE_COL_NAMES and c not in target_cols]
 
-                if target == 'MM_QM':
-                    target_cols = [c for c in MM_QM_COLS if c in df_train.columns]
-                else:
-                    target_cols = [target] if target in df_train.columns else []
+            if not feature_cols or not target_cols:
+                continue
 
-                if not feature_cols or not target_cols:
-                    continue
+            X_train = df_train[feature_cols].values
+            y_train = df_train[target_cols].values
+            X_val   = df_val[feature_cols].values
+            y_val   = df_val[target_cols].values
 
-                X_train = df_train[feature_cols].values
-                y_train = df_train[target_cols].values
-                X_val   = df_val[feature_cols].values
-                y_val   = df_val[target_cols].values
+            if target != 'MM_QM':
+                y_train = y_train.ravel()
+                y_val   = y_val.ravel()
 
-                if target != 'MM_QM':
-                    y_train = y_train.ravel()
-                    y_val   = y_val.ravel()
-
-                return X_train, y_train, X_val, y_val
-            except Exception as e:
-                logger.debug(f"CSV yükleme hatası {candidate}: {e}")
-
-    # Fallback: tam yol araması
-    for csv_dir in datasets_dir.rglob('train.csv'):
-        parent = csv_dir.parent
-        if dataset_name.replace('_', '') in parent.name.replace('_', '').lower():
-            try:
-                df_train = pd.read_csv(csv_dir)
-                df_val   = pd.read_csv(parent / 'val.csv')
-                feature_cols = [c for c in df_train.columns
-                                if c not in ['MM', 'QM', 'Beta_2', 'MM_QM', 'NUCLEUS',
-                                             'A', 'Z', 'N', 'SPIN', 'PARITY']]
-                if target == 'MM_QM':
-                    target_cols = [c for c in MM_QM_COLS if c in df_train.columns]
-                else:
-                    target_cols = [target] if target in df_train.columns else []
-
-                if not feature_cols or not target_cols:
-                    continue
-
-                X_train = df_train[feature_cols].values
-                y_train = df_train[target_cols].values
-                X_val   = df_val[feature_cols].values
-                y_val   = df_val[target_cols].values
-
-                if target != 'MM_QM':
-                    y_train = y_train.ravel()
-                    y_val   = y_val.ravel()
-
-                return X_train, y_train, X_val, y_val
-            except Exception as e:
-                logger.warning(f'[AutoML] Dataset yukleme hatasi: {e}')
+            return X_train, y_train, X_val, y_val
+        except Exception as e:
+            logger.debug(f"CSV yukleme hatasi {candidate}: {e}")
 
     return None
 

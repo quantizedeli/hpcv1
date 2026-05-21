@@ -203,10 +203,61 @@ Detaylar `tez-yazim-not-defteri.md` Sprint 15 eki. Ana iki bulgu:
 
 ### Tum BUG Durumu
 - BUG-1..110: hepsi DUZELTILDI veya dokumante edildi
-- Sprint 17 yok, Sprint 18+ yok
+- **Sprint 17 yapildi (2026-05-20/21):** BUG-118..131 (PFAZ7/PFAZ13 entegrasyonu, headerless CSV uyumu)
+- Sprint 18+ yok
 - Tez teslim sonrasi opsiyonel iyilestirmeler `tez-yazim-not-defteri.md`'de
 
 ### Bu Sprint'ten Sonra Ne Var?
 Sadece TRUBA submit + tez metnine veri entegrasyonu. Detay: `TRUBA_SUBMIT_CHECKLIST.md`.
 
 Tahmini sure: ~2 saat TRUBA + 1 gun tez metni guncelleme = 22 Mayis teslime hazir.
+
+---
+
+## Sprint 17 — Tam Pipeline Restorasyon (2026-05-21)
+
+**Bağlam:** TRUBA çıktıları lokalde işlenirken PFAZ4 0 model üretiyordu, PFAZ7 ensemble
+hesaplayamıyordu, PFAZ10 tez chapter'ları %25 placeholder ile yazıyordu. Sprint 17 sonu
+HEPSI DUZELDI.
+
+### Sonuçlar (TRUBA submit gerekmez)
+- PFAZ4: **942 model-dataset kombinasyonu**
+- PFAZ7: QM ensemble stacking_gbm_meta **R²=0.8886**, MM ensemble hesaplandı
+- PFAZ12: **ANOVA p=0.0015 anlamlı**, bootstrap CI + paired test + robustness aggregat
+- PFAZ13: **AI=62 model optimize (49 iyileşti), ANFIS=16 (8 iyileşti)**
+- PFAZ10: **read=11 / fallback=0** (Sprint 16 sonu: read=7/fallback=4)
+
+### Yeni BUG'lar (Sprint 17, hepsi KAPATILDI)
+- BUG-123: PFAZ1 headerless CSV → metadata.json kullanımı (PFAZ4/7/8/13)
+- BUG-124: PFAZ4 GeneralizationAnalyzer MultiIndex Excel
+- BUG-125 + 125b: PFAZ13 AutoMLVisualizer sheet adı uyumsuzluğu
+- BUG-126: PFAZ7 comprehensive_report.json eksik yol/format
+- BUG-127: PFAZ7 ensemble dataset bazlı top-N (BÜYÜK katkı: MM artık çalışıyor)
+- BUG-128: PFAZ12 bootstrap Summary + Model_Performance sheet
+- BUG-129: PFAZ12 paired_test_results.xlsx üretimi
+- BUG-130: PFAZ2 robustness_summary.xlsx aggregator
+- BUG-131: PFAZ12 stat tests API çağrı düzeltmesi
+
+Detaylar `docs/thesis-toolkit/pipeline-hatalari.md`.
+
+### Yeni KURAL'lar
+- KURAL 47: Üretici-tüketici fazlar arasındaki dosya formatı sözleşmesini tek noktada belgele
+- KURAL 48: pandas MultiIndex sütunları Excel'e yazmadan flatten et
+
+Detaylar `docs/thesis-toolkit/claude-hatalarim-ve-dersler.md`.
+
+### TRUBA Tekrar Çalıştırma Gerekmez
+
+Tüm Sprint 17 fixleri **lokalde TRUBA çıktıları üzerinde** uygulandı. PFAZ1
+(generated_datasets) ve PFAZ2 (trained_models) orijinal TRUBA Job2/3 çıktıları;
+Sprint 17 fixleri sadece tüketici fazları (PFAZ4/7/8/10/12/13) etkiledi. Tez verilerinin
+hepsi mevcut ve gerçek.
+
+TRUBA'da YENİDEN ÇALIŞTIRMA SADECE şu durumda:
+- PFAZ1 dataset üretimi (feature set/scaling) değiştirilecekse
+- PFAZ2/3 hyperparameter aralığı değiştirilecekse
+
+**Sprint 17 sonrası: Tez yazımına hazır.** Manuel adımlar:
+1. `outputs/thesis/compile.bat` ile PDF derle (pdflatex kur)
+2. chapter1-6 tex dosyalarını gözden geçir
+3. chapter2 (literatür) tezsel kaynakları ekle

@@ -1272,3 +1272,88 @@ Yazılmıyorsa → ya yazma koduna ekle, ya da okuma koduna fallback ekle.
 
 *Claude-Hatalarim-ve-Dersler v2.6 | 2026-05-20*
 *Sprint 17 ekleri: KURAL 45 (faz silme son çare), KURAL 46 (eksik field fallback)*
+
+## KURAL 47 — Üretici-tüketici fazlar arasındaki dosya formatı sözleşmesini tek noktada belge­le
+
+**Kaynak:** Sprint 17, BUG-123 (PFAZ1 headerless CSV, PFAZ4/8/13 broken)
+
+PFAZ1 dataset üreticisi train/val/test.csv'leri **header'sız** yazıyor — sütun adları sadece
+`metadata.json`'da. PFAZ2 bunu biliyor (`pd.read_csv(file, header=None, names=...)`), ama
+PFAZ4, PFAZ8 ve PFAZ13 default `pd.read_csv` kullanıyordu.
+
+Sonuç: PFAZ4 0 model-dataset eşleşmesi (1464 dataset bulundu, 0 işlendi). PFAZ13 "Veri yok"
+spam'i. PFAZ8 prediction grafikleri üretemedi. Her tüketici faz aynı header bug'ını ayrı
+ayrı yaşadı.
+
+**Kural:** Birden fazla faz aynı dosya formatını okuyorsa:
+1. Format sözleşmesi (header var/yok, sütun sırası, encoding) **tek bir yerde** belge­len­meli.
+2. Ortak `_read_split_csv(dir_path)` helper'ı (utils altında) tüm tüketicilere paylaştırılmalı.
+3. Üretici tarafı format değiştirdiğinde **tüm tüketicilere** grep ile aynı pattern aranmalı.
+4. `pd.read_csv(path)` görüldüğünde bu kontrolden geçmiş mi diye sor.
+
+**Pratik:** Şu komut header bug'larını bulur:
+```bash
+grep -rn "pd.read_csv.*test\.csv\|pd.read_csv.*train\.csv" pfaz_modules/
+```
+Çıkan satırların hepsi metadata.json'dan kolon adı alıyor mu kontrol et.
+
+## KURAL 48 — pandas MultiIndex sütunları Excel'e yazmadan flatten et
+
+**Kaynak:** Sprint 17, BUG-124 (GeneralizationAnalyzer)
+
+`df.groupby(...).agg({...:[count,mean,std]})` MultiIndex column üretir (`('col','agg')`).
+openpyxl tuple'ı cell value sanmaz, `Cannot convert ('category', '') to Excel` hatası verir.
+
+**Kural:** `agg({col:[fn1,fn2]})` veya `pivot` sonrası Excel'e yazmadan önce:
+```python
+df.columns = ['_'.join([str(p) for p in c if p]) if isinstance(c, tuple) else str(c)
+              for c in df.columns]
+```
+
+*Claude-Hatalarim-ve-Dersler v2.7 | 2026-05-21*
+*Sprint 17 ek dersler: KURAL 47 (üretici-tüketici format sözleşmesi), KURAL 48 (MultiIndex Excel flatten)*
+
+## KURAL 49 — Ensemble için top-N seçimi multi-dataset'ten YAPMA; aynı test split paylaşılmalı
+
+**Kaynak:** Sprint 17, BUG-127 (PFAZ7 MM "0 common nuclei")
+
+PFAZ7'nin orijinal `get_top_models`: tüm dataset'lerden val_r2 sırasına göre top-N alıyordu.
+MM için 20 farklı dataset'ten 20 model seçildi → her birinin test split'i farklı 15 nükle →
+ortak nükle = 0 → ensemble hesaplanamadı.
+
+QM tesadüfen çalıştı: tüm top-20 QM modeli aynı dataset'te (QM_150_S80_AZS_NoScaling_*)
+toplanmıştı.
+
+**Kural:** Ensemble/voting/stacking yapıyorsan TÜM base modellerin AYNI test set'te tahmin
+yapması gerekir. Tek dataset içinde top-N seç:
+```python
+by_ds = group_by_dataset(all_models)
+best_ds = max(by_ds, key=lambda d: mean_top_n_r2(by_ds[d]))
+selected = top_n(by_ds[best_ds])
+```
+Multi-dataset ensemble yapmak istiyorsan ortak test set'i (örn. aaa2.txt'nin holdout
+nükleleri) tanımla ve TÜM modelleri o sette tahmin ettir.
+
+**Tezsel ima:** "Multi-dataset ensemble" diye bir yaklaşım kullanmak için ya transfer
+learning ya da common test set protokolu gerek. Mevcut "within-distribution" tek-dataset
+ensemble küçük-veri rejiminde güvenilir; kalite top-N seçiminden çok seçilen dataset'in
+generalizasyon kapasitesine bağlı.
+
+## KURAL 50 — Excel sheet adı uyumsuzluğunda producer veya consumer'da fallback ekle, ikisini de tutma
+
+**Kaynak:** Sprint 17, BUG-125 + BUG-128 (PFAZ13/PFAZ12 sheet adları)
+
+PFAZ13 retraining_loop yeni format yazıyor (`AI_Summary`, `Overview`); eski
+`AutoMLVisualizer` ve PFAZ10 reader `Summary` arıyor. Iki çözüm var:
+1. Producer'a alias eklemek (`AI_Summary` + ayrıca `Summary` kopyası)
+2. Consumer'a fallback (`read('Summary') or read('AI_Summary') or read('Overview')`)
+
+**Kural:** Tek tarafı seç (1 veya 2), her ikisini birden tutma. Çift fallback "magic"
+isimler doğurur ve gelecekteki refactor'da iki yeri birden kaçırırsın.
+
+Pratikte consumer-side fallback daha esnek (yeni formatlar eklenebilir). Producer-side
+alias daha şeffaf (Excel'i açan kullanıcı her iki adı görebilir). Sprint 17'de consumer-side
+fallback tercih edildi (PFAZ10 reader'a 3 sheet adı denemesi eklendi).
+
+*Claude-Hatalarim-ve-Dersler v2.8 | 2026-05-21*
+*Sprint 17 final ek dersler: KURAL 49 (ensemble single-dataset top-N), KURAL 50 (Excel sheet alias stratejisi)*

@@ -1,0 +1,60 @@
+% main.tex -- Sprint 14 REWRITE
+% Otomatik uretilmistir; MasterThesisIntegration v6.0.0
+% Olusturma: 2026-05-21T04:46:41.283312
+
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[turkish,english]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.5cm}
+\usepackage{caption}
+
+% IEEE-style biblio
+\usepackage[backend=biber, style=ieee]{biblatex}
+\addbibresource{bibliography/references.bib}
+
+% Ozet ve abstract ortamlari
+\newenvironment{ozet}{\chapter*{Ozet}}{}
+\renewenvironment{abstract}{\chapter*{Abstract}}{}
+
+\title{Machine Learning and ANFIS-Based Prediction of Nuclear Properties}
+\author{Research Student}
+\date{\today}
+
+\begin{document}
+\selectlanguage{turkish}
+
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+{\Large \textbf{University Name}\\[0.5cm]}
+{\large Department of Physics\\[2cm]}
+{\LARGE \textbf{Machine Learning and ANFIS-Based Prediction of Nuclear Properties}\\[1.5cm]}
+{\large Master of Science Tezi\\[0.5cm]}
+{\large Research Student\\[0.5cm]}
+{\large Danisman: Prof. Supervisor Name\\[2cm]}
+{\large \today}
+\end{titlepage}
+
+\input{chapters/00_abstract.tex}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\input{chapters/chapter1_giris.tex}
+\input{chapters/chapter2_literatur.tex}
+\input{chapters/chapter3_metodoloji.tex}
+\input{chapters/chapter4_sonuclar.tex}
+\input{chapters/chapter5_tartisma.tex}
+\input{chapters/chapter6_sonuc.tex}
+
+\printbibliography
+
+\end{document}

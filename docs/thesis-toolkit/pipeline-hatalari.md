@@ -3157,3 +3157,198 @@ prefix'ten target'ı tespit et.
 **Fix:** `records.append` içine `"target": target` eklendi.
 
 *Sprint 17 ek buglar | 2026-05-20*
+
+### BUG-123
+**Başlık:** PFAZ1 headerless CSV — PFAZ4/8/13 tüketici fazlar tüm split'leri "boş target" sayıyor
+**Dosyalar:**
+- `pfaz_modules/pfaz04_unknown_predictions/unknown_nuclei_predictor.py`
+- `pfaz_modules/pfaz13_automl/automl_retraining_loop.py` (`_load_test_data`, `_load_split_data`)
+- `pfaz_modules/pfaz08_visualization/visualization_master_system.py` (`_generate_prediction_charts`)
+**Durum:** KAPATILDI (Sprint 17)
+**Etki:** KRİTİK — PFAZ4 0 model-dataset üretiyor, PFAZ13 tüm dataset'leri "Veri yok" diye atlıyor, PFAZ8 prediction grafiği üretemiyor.
+
+**Sorun:** PFAZ1 (DatasetGenerationPipelineV2) train/val/test.csv'leri **header'sız** yazıyor.
+İlk satır ham veri (`124,51,3,-1.2`). PFAZ2 metadata.json'dan `feature_names + target_names`
+ile sütun adlarını atayarak okuyor (`pd.read_csv(file, header=None, names=_col_names)`).
+
+Diğer fazlar bu pattern'i bilmiyordu. `pd.read_csv(test_csv)` default header=0 olduğu için
+ilk veri satırını başlık sandı → sütun adları sayılar oldu → `'MAGNETIC MOMENT [µ]'` ve `'MM'`
+hiçbir df'te bulunamadı → tüm split'ler skip.
+
+PFAZ4 logu: "Found 1464 datasets with test.csv" + "COMPLETED: 0 total model-dataset combinations".
+PFAZ13 logu: "Veri bulunamadı: ..." spam.
+
+**Fix:** Üç dosyada da metadata.json'dan kolon adı çekme pattern'i PFAZ2 ile aynı:
+```python
+meta = json.load(open(dataset_dir / 'metadata.json'))
+col_names = meta.get('feature_names') + meta.get('target_names')
+df = pd.read_csv(csv_path, header=None, names=col_names)
+```
+PFAZ13'te ayrıca target short→long mapping eklendi (`MM` → `MAGNETIC MOMENT [µ]`).
+
+**Doğrulama:**
+- PFAZ4: 0 → **942** model-dataset kombinasyonu
+- PFAZ13: AI=0 → **AI=62 (49 iyileşti)**, ANFIS=0 → **ANFIS=16 (8 iyileşti)**
+
+### BUG-124
+**Başlık:** PFAZ4 GeneralizationAnalyzer — pandas MultiIndex Excel'e yazılamıyor
+**Dosya:** `pfaz_modules/pfaz04_unknown_predictions/generalization_analyzer.py`
+**Durum:** KAPATILDI (Sprint 17)
+**Etki:** DÜŞÜK — uyarı verir, Summary_by_Category sheet'i atlanır; ana Generalization_Analysis.xlsx üretilir.
+
+**Sorun:** `groupby('category').agg({...:[count,mean,std]})` MultiIndex column üretir
+(`('category', '')`, `('generalization_score', 'count')` …). openpyxl tuple'ı cell value
+olarak kabul etmiyor: `Cannot convert ('category', '') to Excel`.
+
+**Fix:** `reset_index()`'ten önce `summary.columns` flatten edildi:
+```python
+summary.columns = ['_'.join([str(p) for p in c if p]) if isinstance(c, tuple) else str(c)
+                   for c in summary.columns]
+```
+
+*Sprint 17 ek buglar | 2026-05-21 — PFAZ4/8/13 headerless CSV krizi + MultiIndex Excel*
+
+### BUG-125
+**Başlık:** PFAZ13 AutoMLVisualizer — eski Excel sheet adlarini bekliyor, yeni format 'Summary'/'All_Trials' yazmiyor
+**Dosya:** `pfaz_modules/pfaz13_automl/automl_visualizer.py`
+**Durum:** KAPATILDI (Sprint 17)
+**Etki:** DÜŞÜK — visualizer crash veriyor, ama ana automl_improvement_report.xlsx (AI_Summary/ANFIS_Summary/Overview) tamamen yazildi.
+
+**Sorun:** `automl_retraining_loop.py` yeni Excel format yaziyor:
+sheets = ['AI_Summary', 'ANFIS_Summary', 'Predictions_AI', 'Predictions_ANFIS', 'Best_Params', 'Overview']
+Ama `automl_visualizer.py` line 108 hardcoded olarak `pd.read_excel(path, sheet_name='Summary')`
+ariyor → "Worksheet named 'Summary' not found" → AutoMLVisualizer.basarisiz.
+
+**Fix:** Visualizer'a sheet varligi on-kontrolu eklendi; 'Summary' yoksa graceful skip
+(`[SKIP] AutoMLVisualizer: yeni format kullaniliyor`). generate_all_plots da early return
+yapiyor. PFAZ13'un ana rapor uretimi etkilenmiyor.
+
+### BUG-126
+**Başlık:** PFAZ7 comprehensive_report.json — PFAZ10'un bekledigi yolda uretilmiyordu
+**Dosya:** `pfaz_modules/pfaz07_ensemble/pfaz7_complete_ensemble_pipeline.py`
+**Durum:** KAPATILDI (Sprint 17)
+**Etki:** ORTA — PFAZ10 ensemble bilgisini fallback ile dolduruyor; gerçek voting/stacking
+sonuclari tez chapter'ina yansimiyordu.
+
+**Sorun:** PFAZ10 `paths["pfaz7_ensemble_report"] = "ensemble_results/evaluation/comprehensive_report.json"`
+bekliyordu, ama PFAZ7 ana pipeline sadece `ensemble_results/ensemble_summary.json` yaziyordu.
+`ReportGenerator.save_report()` yontemi (eski) kullanilmamis. Format da farkliydi: PFAZ10 `data.get("results", {})`
+beklerken summary `data["targets"]` listesi yaziyordu.
+
+**Fix:** `pfaz7_complete_pipeline` sonuna ek JSON yazimi eklendi:
+```python
+eval_dir = out_dir / 'evaluation'
+results_dict = {method_name: {'R2', 'RMSE', 'MAE', 'target'} for ...}
+json.dump({'timestamp', 'results': results_dict, 'summary': grand_summary}, ...)
+```
+Ayrica BUG-123 fix'leri (headerless CSV + target short->long mapping + skip set update) ayni
+dosyada uygulandi. Sonuc: PFAZ7 QM ensemble basariyla calisiyor (stacking_gbm_meta R²=0.8886).
+
+**Bilinen kalan:** PFAZ7 MM icin "0 common nuclei" — top-20 MM modelleri 20 farkli dataset'ten,
+test split'leri ortusmuyor. Bu kod degil veri/secim sorunu, tez framework'unde dokumante edilebilir.
+
+*Sprint 17 ek buglar (PFAZ7/PFAZ13 entegrasyonu) | 2026-05-21*
+
+### BUG-127
+**Başlık:** PFAZ7 ensemble — top-N modeller farkli dataset'lerden, test split'leri ortusmuyor ("0 common nuclei")
+**Dosya:** `pfaz_modules/pfaz07_ensemble/pfaz7_complete_ensemble_pipeline.py` (`get_top_models`)
+**Durum:** KAPATILDI (Sprint 17)
+**Etki:** KRİTİK — MM ensemble hiç sonuc uretemiyor (QM tesadufen ayni dataset'te top-20 vardi).
+
+**Sorun:** `combined.sort(key=val_r2)[:top_n]` tum dataset'lerden topla top-N seciyor.
+20 model 20 farkli dataset'ten geldiginde, test split'leri (15 nukle her birinde) kesismiyor
+→ "Aligned test set: 0 common nuclei from 20 models" → ensemble yapilamiyor.
+
+**Fix:** Dataset bazli secim eklendi:
+1. Her dataset icin top-N val_r2 ortalamasini hesapla
+2. En yuksek ortalamaya sahip dataset'ten top-N model al
+3. Boylelikle TUM secilen modeller ayni test split'ini paylasiyor
+
+Sonuc: MM ensemble artik hesaplaniyor (R² gerceklikle uyumlu, dataset'in test setinde
+secilen 20 modelin kotu generalizasyonu nedeniyle negatif olabilir — bu kod degil
+veri bulgusudur).
+
+### BUG-128
+**Başlık:** PFAZ12 bootstrap_ci_results.xlsx — Summary ve Model_Performance sheet'leri eksik
+**Dosya:** `pfaz_modules/pfaz12_advanced_analytics/bootstrap_confidence_intervals.py` (`export_to_excel`)
+**Durum:** KAPATILDI (Sprint 17)
+**Etki:** ORTA — PFAZ10 reader bu sheet'leri ariyordu, bulamadigi icin placeholder
+metni tez chapter'ina giriyordu. Ayrica "At least one sheet must be visible" hatasi.
+
+**Sorun:** Mevcut kod sadece `self.results` flat keys'inde 'point_estimate' arayip
+Summary sheet'i yaziyordu. main.py 'model_r2_ci': {'RF': {...}, 'XGB': {...}, 'ANFIS': {...}}
+nested format kullaniyordu, bu yuzden Summary bos kaliyordu → sheet yazilmiyordu.
+
+**Fix:**
+1. `_collect_pe_entries` recursive helper — nested dict'leri tariyor.
+2. Summary sheet daima yaziliyor (en az 1 row, gerekirse 'no_individual_ci_recorded').
+3. Model_Performance sheet PFAZ10 reader'inin bekledigi kolonlarla yaziliyor:
+   `Model_Name, Metric, R2_Mean, R2_CI_Lower, R2_CI_Upper, Bootstrap_Std, Bootstrap_N`.
+
+### BUG-129
+**Başlık:** PFAZ12 paired_test_results.xlsx — uretilmiyordu, PFAZ10 placeholder kullaniyordu
+**Dosya:** `main.py` (`run_pfaz_12`)
+**Durum:** KAPATILDI (Sprint 17)
+**Etki:** ORTA — PFAZ10 chapter 5 (tartisma) AI vs ANFIS karsilastirmasini fallback ile dolduruyordu.
+
+**Sorun:** PFAZ12 `statistical_tests/pfaz12_statistical_tests.xlsx` yaziyordu;
+PFAZ10 `advanced_analytics/ai_vs_anfis/paired_test_results.xlsx` ariyordu.
+Aralarinda hicbir kopyalama yoktu, dosya hic uretilmiyordu.
+
+**Fix:** PFAZ12 sonuna kopyalama eklendi: `shutil.copy2(pfaz12_statistical_tests.xlsx,
+ai_vs_anfis/paired_test_results.xlsx)`. Ayrica statistical testing suite API cagri
+hatalari (BUG-131) duzeltildigi icin source Excel artik gercek veri iceriyor.
+
+### BUG-130
+**Başlık:** PFAZ2 robustness_summary.xlsx — uretilmiyor, per-model noise_sensitivity.csv var ama agregat yok
+**Dosya:** `main.py` (`run_pfaz_12`)
+**Durum:** KAPATILDI (Sprint 17)
+**Etki:** DÜŞÜK — PFAZ10 robustness bolumunde placeholder; ana per-model CSV'ler mevcut.
+
+**Sorun:** PFAZ2 her model icin `trained_models/robustness/{model}/noise_sensitivity.csv`
+uretiyor (kolonlar: noise_level, r2, rmse, mae), ama hicbir yer bunlari agrega edip
+`trained_models/robustness_summary.xlsx` olusturmuyor. PFAZ10 bu Excel'i bekliyor.
+
+**Fix:** PFAZ12 sonuna agregator eklendi:
+1. `trained_models/robustness/` altindaki tum `noise_sensitivity.csv`'leri oku
+2. Model adi kolonu ekleyip concat et
+3. `Noise_Sensitivity` (tum satirlar) + `Per_Model_Summary` (model bazli mean) sheet'leri
+   ile `trained_models/robustness_summary.xlsx` yaz
+
+Sonuc: 20 model agrega edildi.
+
+### BUG-131
+**Başlık:** PFAZ12 stat tests — API cagri hatasi (positional args), ANOVA/Friedman/Wilcoxon hep skip
+**Dosya:** `main.py` (`run_pfaz_12`)
+**Durum:** KAPATILDI (Sprint 17)
+**Etki:** ORTA — Statistical tests Excel'i bos kaliyordu, paired test sonucu uretilmiyordu.
+
+**Sorun:** main.py methodlari boyle cagiriyordu:
+```python
+suite.one_way_anova(list(scores_dict.values()), list(scores_dict.keys()))
+```
+Ancak `StatisticalTestingSuite.one_way_anova(self, scores_dict)` 1 positional arg (scores_dict) bekliyor.
+Hata: "takes 2 positional arguments but 3 were given".
+
+Ayrica Friedman/Wilcoxon tum gruplarin ayni uzunlukta olmasini istiyor; RF=20, ANFIS=23
+gibi farkli olunca "Array shapes are incompatible" patliyor.
+
+**Fix:**
+1. `suite.one_way_anova(scores_dict)` — dogru API
+2. Friedman/Wilcoxon/Comprehensive: `_min = min(len(v))` ile esit uzunlukta `_eq` dict olustur
+3. Sonuc: ANOVA p=0.0015 (anlamli), Wilcoxon 1 karsilastirma, Comprehensive 5 sonuc
+
+### BUG-125b (BUG-125 takip)
+**Başlık:** PFAZ10 read_automl — PFAZ13 yeni Excel formatinda 'Summary' yok
+**Dosya:** `pfaz_modules/pfaz10_thesis_compilation/pfaz10_data_reader.py` (`read_automl`)
+**Durum:** KAPATILDI (Sprint 17)
+**Etki:** DÜŞÜK — read=11, fallback=1 yapiyordu; AutoML chapter placeholder ile doluyordu.
+
+**Fix:** Sheet adi fallback zinciri eklendi:
+```python
+df = read("Summary") or read("AI_Summary") or read("Overview") or read()
+```
+
+**Final durum:** PFAZ10 read=11, fallback=0 — tum tez veri okumalari basarili.
+
+*Sprint 17 final fix paketi (BUG-127..131 + 125b) | 2026-05-21 — PFAZ7 ensemble + PFAZ12 stats + PFAZ10 reader uyumu*

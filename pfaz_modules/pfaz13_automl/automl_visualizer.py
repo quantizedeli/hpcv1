@@ -103,7 +103,33 @@ class AutoMLVisualizer:
     def _load_data(self):
         """Load data from Excel"""
         logger.info(f"\n-> Loading data from Excel...")
-        
+
+        # BUG-125 fix (Sprint 17): retraining_loop yeni format
+        # ('AI_Summary'/'ANFIS_Summary'/'Overview') yaziyor; eski visualizer
+        # 'Summary'/'All_Trials'/'Best_Trials' bekliyordu. Yeni format gorulurse
+        # gracefully skip et — ana Excel rapor zaten otomatik uretildi.
+        import openpyxl as _xl
+        try:
+            _wb = _xl.load_workbook(self.excel_path, read_only=True)
+            _sheets = set(_wb.sheetnames)
+            _wb.close()
+        except Exception:
+            _sheets = set()
+
+        if 'Summary' not in _sheets:
+            logger.warning(
+                f"  [SKIP] AutoMLVisualizer: 'Summary' sheet bulunamadi "
+                f"(yeni format kullaniliyor: {sorted(_sheets)}). "
+                f"Visualizer gorsel uretmiyor; ana Excel rapor (AI_Summary/ANFIS_Summary) tamamen yazildi."
+            )
+            self.summary = pd.DataFrame()
+            self.all_trials = pd.DataFrame()
+            self.best_trials = pd.DataFrame()
+            self.param_importance = None
+            self.convergence = None
+            self.r2_vs_time = None
+            return
+
         try:
             self.summary = pd.read_excel(self.excel_path, sheet_name='Summary')
             self.all_trials = pd.read_excel(self.excel_path, sheet_name='All_Trials')
@@ -605,11 +631,16 @@ class AutoMLVisualizer:
     
     def generate_all_plots(self) -> List[Path]:
         """Generate all AutoML visualization plots"""
-        
+
         logger.info("\n" + "="*70)
         logger.info("GENERATING ALL AUTOML VISUALIZATIONS")
         logger.info("="*70)
-        
+
+        # BUG-125: yeni format Excel'inde 'Summary'/'All_Trials' yok -> early exit
+        if self.all_trials is None or self.all_trials.empty:
+            logger.info("  [SKIP] all_trials bos; visualizer atlandi (yeni Excel format).")
+            return []
+
         plots = []
         
         # Generate each plot

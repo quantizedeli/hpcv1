@@ -1,5 +1,5 @@
 {
-  "_note": "TRUBA repo — temiz başlangıç. PFAZ 01-02 yeniden çalıştırılacak (HPC'de daha hızlı). 2026-05-07 sıfırlandı.",
+  "_note": "TRUBA repo \u2014 temiz ba\u015flang\u0131\u00e7. PFAZ 01-02 yeniden \u00e7al\u0131\u015ft\u0131r\u0131lacak (HPC'de daha h\u0131zl\u0131). 2026-05-07 s\u0131f\u0131rland\u0131.",
   "pfaz_01": {
     "status": "pending",
     "progress": 0,
@@ -16,9 +16,9 @@
     "last_update": "2026-05-07T00:00:00"
   },
   "pfaz_04": {
-    "status": "pending",
-    "progress": 0,
-    "last_update": "2026-05-07T00:00:00"
+    "status": "completed",
+    "progress": 100,
+    "last_update": "2026-05-21T03:33:43.637151"
   },
   "pfaz_05": {
     "status": "pending",
@@ -26,19 +26,19 @@
     "last_update": "2026-05-07T00:00:00"
   },
   "pfaz_06": {
-    "status": "pending",
-    "progress": 0,
-    "last_update": "2026-05-07T00:00:00"
+    "status": "completed",
+    "progress": 100,
+    "last_update": "2026-05-21T02:57:47.576438"
   },
   "pfaz_07": {
-    "status": "pending",
-    "progress": 0,
-    "last_update": "2026-05-07T00:00:00"
+    "status": "completed",
+    "progress": 100,
+    "last_update": "2026-05-21T04:31:51.760434"
   },
   "pfaz_08": {
-    "status": "pending",
-    "progress": 0,
-    "last_update": "2026-05-07T00:00:00"
+    "status": "completed",
+    "progress": 100,
+    "last_update": "2026-05-21T03:02:12.924133"
   },
   "pfaz_09": {
     "status": "pending",
@@ -46,24 +46,24 @@
     "last_update": "2026-05-07T00:00:00"
   },
   "pfaz_10": {
-    "status": "pending",
-    "progress": 0,
-    "last_update": "2026-05-07T00:00:00"
+    "status": "completed",
+    "progress": 100,
+    "last_update": "2026-05-21T04:46:41.744304"
   },
   "pfaz_11": {
     "status": "skipped",
     "progress": 0,
     "last_update": "2026-05-07T00:00:00",
-    "note": "Production/Docker — kalıcı olarak devre dışı"
+    "note": "Production/Docker \u2014 kal\u0131c\u0131 olarak devre d\u0131\u015f\u0131"
   },
   "pfaz_12": {
-    "status": "pending",
-    "progress": 0,
-    "last_update": "2026-05-07T00:00:00"
+    "status": "completed",
+    "progress": 100,
+    "last_update": "2026-05-21T04:46:06.556754"
   },
   "pfaz_13": {
-    "status": "pending",
-    "progress": 0,
-    "last_update": "2026-05-07T00:00:00"
+    "status": "completed",
+    "progress": 100,
+    "last_update": "2026-05-21T02:34:25.285219"
   }
 }

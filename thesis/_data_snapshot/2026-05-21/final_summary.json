@@ -1,0 +1,655 @@
+{
+  "timestamp": "2026-05-21T02:57:38.370131",
+  "total_ai_configs": 880,
+  "total_anfis_records": 578,
+  "ai_datasets": [
+    "MM_150_S80_AZSB2E_NoScaling_Random",
+    "MM_150_S80_AZSB2E_NoScaling_Stratified",
+    "MM_150_S80_AZSBEPA_NoScaling_Random",
+    "MM_150_S80_AZSBEPA_NoScaling_Stratified",
+    "MM_150_S80_AZSMCB2E_NoScaling_Random",
+    "MM_150_S80_AZSMCB2E_NoScaling_Stratified",
+    "MM_150_S80_AZSMCBEPA_NoScaling_Random",
+    "MM_150_S80_AZSMCBEPA_NoScaling_Stratified",
+    "MM_150_S80_AZSMC_NoScaling_Random",
+    "MM_150_S80_AZSMC_NoScaling_Stratified",
+    "MM_150_S80_AZSNNNP_NoScaling_Random",
+    "MM_150_S80_AZSNNNP_NoScaling_Stratified",
+    "MM_150_S80_AZS_NoScaling_Random",
+    "MM_150_S80_AZS_NoScaling_Stratified",
+    "MM_ALL_S80_AZSB2E_NoScaling_Random",
+    "MM_ALL_S80_AZSB2E_NoScaling_Stratified",
+    "MM_ALL_S80_AZSBEPA_NoScaling_Random",
+    "MM_ALL_S80_AZSBEPA_NoScaling_Stratified",
+    "MM_ALL_S80_AZSMCB2E_NoScaling_Random",
+    "MM_ALL_S80_AZSMCB2E_NoScaling_Stratified",
+    "MM_ALL_S80_AZSMCBEPA_NoScaling_Random",
+    "MM_ALL_S80_AZSMCBEPA_NoScaling_Stratified",
+    "MM_ALL_S80_AZSMC_NoScaling_Random",
+    "MM_ALL_S80_AZSMC_NoScaling_Stratified",
+    "MM_ALL_S80_AZSNNNP_NoScaling_Random",
+    "MM_ALL_S80_AZSNNNP_NoScaling_Stratified",
+    "MM_ALL_S80_AZS_NoScaling_Random",
+    "MM_ALL_S80_AZS_NoScaling_Stratified",
+    "QM_150_S80_AZB2EMCS_NoScaling_Random",
+    "QM_150_S80_AZB2EMCS_NoScaling_Stratified",
+    "QM_150_S80_AZSB2E_NoScaling_Random",
+    "QM_150_S80_AZSB2E_NoScaling_Stratified",
+    "QM_150_S80_AZS_NoScaling_Random",
+    "QM_150_S80_AZS_NoScaling_Stratified",
+    "QM_150_S80_ZB2EMCS_NoScaling_Random",
+    "QM_150_S80_ZB2EMCS_NoScaling_Stratified",
+    "QM_ALL_S80_AZB2EMCS_NoScaling_Random",
+    "QM_ALL_S80_AZB2EMCS_NoScaling_Stratified",
+    "QM_ALL_S80_AZSB2E_NoScaling_Random",
+    "QM_ALL_S80_AZSB2E_NoScaling_Stratified",
+    "QM_ALL_S80_AZS_NoScaling_Random",
+    "QM_ALL_S80_AZS_NoScaling_Stratified",
+    "QM_ALL_S80_ZB2EMCS_NoScaling_Random",
+    "QM_ALL_S80_ZB2EMCS_NoScaling_Stratified"
+  ],
+  "anfis_datasets": [
+    "MM_150_S70_AZMCBEPA_MinMax_Random_NoAnomaly",
+    "MM_150_S70_AZMCBEPA_MinMax_Stratified_NoAnomaly",
+    "MM_150_S70_AZMCBEPA_NoScaling_Random",
+    "MM_150_S70_AZMCBEPA_NoScaling_Random_NoAnomaly",
+    "MM_150_S70_AZMCBEPA_NoScaling_Stratified_NoAnomaly",
+    "MM_150_S70_AZMCBEPA_Standard_Random",
+    "MM_150_S70_AZMCBEPA_Standard_Random_NoAnomaly",
+    "MM_150_S70_AZMCBEPA_Standard_Stratified_NoAnomaly",
+    "MM_150_S70_AZMC_MinMax_Random_NoAnomaly",
+    "MM_150_S70_AZMC_MinMax_Stratified_NoAnomaly",
+    "MM_150_S70_AZMC_NoScaling_Random_NoAnomaly",
+    "MM_150_S70_AZMC_NoScaling_Stratified_NoAnomaly",
+    "MM_150_S70_AZMC_Standard_Random_NoAnomaly",
+    "MM_150_S70_AZMC_Standard_Stratified_NoAnomaly",
+    "MM_150_S70_AZNNP_MinMax_Random_NoAnomaly",
+    "MM_150_S70_AZNNP_MinMax_Stratified_NoAnomaly",
+    "MM_150_S70_AZNNP_NoScaling_Random_NoAnomaly",
+    "MM_150_S70_AZNNP_NoScaling_Stratified_NoAnomaly",
+    "MM_150_S70_AZNNP_Standard_Random_NoAnomaly",
+    "MM_150_S70_AZNNP_Standard_Stratified_NoAnomaly",
+    "MM_150_S70_AZSB2E_NoScaling_Stratified",
+    "MM_150_S70_AZSBEPA_Standard_Random_NoAnomaly",
+    "MM_150_S70_AZSBEPA_Standard_Stratified_NoAnomaly",
+    "MM_150_S70_AZSMCB2E_NoScaling_Random",
+    "MM_150_S70_AZSMCBEPA_MinMax_Random_NoAnomaly",
+    "MM_150_S70_AZSMCBEPA_MinMax_Stratified_NoAnomaly",
+    "MM_150_S70_AZSMC_MinMax_Random_NoAnomaly",
+    "MM_150_S70_AZSMC_MinMax_Stratified_NoAnomaly",
+    "MM_150_S70_AZSMC_NoScaling_Random_NoAnomaly",
+    "MM_150_S70_AZSMC_NoScaling_Stratified_NoAnomaly",
+    "MM_150_S70_AZSMC_Standard_Random_NoAnomaly",
+    "MM_150_S70_AZSMC_Standard_Stratified_NoAnomaly",
+    "MM_150_S70_AZSNNNP_MinMax_Random_NoAnomaly",
+    "MM_150_S70_AZSNNNP_MinMax_Stratified",
+    "MM_150_S70_AZSNNNP_MinMax_Stratified_NoAnomaly",
+    "MM_150_S70_AZSNNNP_NoScaling_Random_NoAnomaly",
+    "MM_150_S70_AZSNNNP_NoScaling_Stratified",
+    "MM_150_S70_AZSNNNP_NoScaling_Stratified_NoAnomaly",
+    "MM_150_S70_AZSNNNP_Standard_Random_NoAnomaly",
+    "MM_150_S70_AZSNNNP_Standard_Stratified",
+    "MM_150_S70_AZSNNNP_Standard_Stratified_NoAnomaly",
+    "MM_150_S70_AZS_MinMax_Random",
+    "MM_150_S70_AZS_MinMax_Random_NoAnomaly",
+    "MM_150_S70_AZS_MinMax_Stratified_NoAnomaly",
+    "MM_150_S70_AZS_NoScaling_Random",
+    "MM_150_S70_AZS_NoScaling_Random_NoAnomaly",
+    "MM_150_S70_AZS_NoScaling_Stratified_NoAnomaly",
+    "MM_150_S70_AZS_Standard_Random",
+    "MM_150_S70_AZS_Standard_Random_NoAnomaly",
+    "MM_150_S70_AZS_Standard_Stratified_NoAnomaly",
+    "MM_150_S80_AMCBEPA_MinMax_Random_NoAnomaly",
+    "MM_150_S80_AMCBEPA_MinMax_Stratified_NoAnomaly",
+    "MM_150_S80_AZBEPA_MinMax_Random_NoAnomaly",
+    "MM_150_S80_AZBEPA_MinMax_Stratified_NoAnomaly",
+    "MM_150_S80_AZMCBEPA_MinMax_Random_NoAnomaly",
+    "MM_150_S80_AZMCBEPA_MinMax_Stratified_NoAnomaly",
+    "MM_150_S80_AZMCBEPA_NoScaling_Random_NoAnomaly",
+    "MM_150_S80_AZMCBEPA_NoScaling_Stratified_NoAnomaly",
+    "MM_150_S80_AZMCBEPA_Standard_Random_NoAnomaly",
+    "MM_150_S80_AZMCBEPA_Standard_Stratified_NoAnomaly",
+    "MM_150_S80_AZMC_MinMax_Random_NoAnomaly",
+    "MM_150_S80_AZMC_MinMax_Stratified_NoAnomaly",
+    "MM_150_S80_AZMC_NoScaling_Random_NoAnomaly",
+    "MM_150_S80_AZMC_NoScaling_Stratified_NoAnomaly",
+    "MM_150_S80_AZMC_Standard_Random_NoAnomaly",
+    "MM_150_S80_AZMC_Standard_Stratified_NoAnomaly",
+    "MM_150_S80_AZSMCB2E_NoScaling_Stratified",
+    "MM_150_S80_AZSMCB2E_Standard_Random_NoAnomaly",
+    "MM_150_S80_AZSMCB2E_Standard_Stratified_NoAnomaly",
+    "MM_150_S80_AZSMCBEPA_MinMax_Random",
+    "MM_150_S80_AZSMCBEPA_MinMax_Random_NoAnomaly",
+    "MM_150_S80_AZSMCBEPA_MinMax_Stratified_NoAnomaly",
+    "MM_150_S80_AZSMCBEPA_NoScaling_Random",
+    "MM_150_S80_AZSMCBEPA_NoScaling_Random_NoAnomaly",
+    "MM_150_S80_AZSMCBEPA_NoScaling_Stratified_NoAnomaly",
+    "MM_150_S80_AZSMCBEPA_Standard_Random",
+    "MM_ALL_S70_AZMCBEPA_MinMax_Random",
+    "MM_ALL_S70_AZMCBEPA_MinMax_Random_NoAnomaly",
+    "MM_ALL_S70_AZMCBEPA_MinMax_Stratified",
+    "MM_ALL_S70_AZMCBEPA_MinMax_Stratified_NoAnomaly",
+    "MM_ALL_S70_AZMCBEPA_NoScaling_Random",
+    "MM_ALL_S70_AZMCBEPA_NoScaling_Random_NoAnomaly",
+    "MM_ALL_S70_AZMCBEPA_NoScaling_Stratified",
+    "MM_ALL_S70_AZMCBEPA_NoScaling_Stratified_NoAnomaly",
+    "MM_ALL_S70_AZMCBEPA_Standard_Random",
+    "MM_ALL_S70_AZMCBEPA_Standard_Random_NoAnomaly",
+    "MM_ALL_S70_AZMCBEPA_Standard_Stratified",
+    "MM_ALL_S70_AZMCBEPA_Standard_Stratified_NoAnomaly",
+    "MM_ALL_S70_AZMC_MinMax_Random_NoAnomaly",
+    "MM_ALL_S70_AZMC_MinMax_Stratified_NoAnomaly",
+    "MM_ALL_S70_AZMC_NoScaling_Random_NoAnomaly",
+    "MM_ALL_S70_AZMC_NoScaling_Stratified_NoAnomaly",
+    "MM_ALL_S70_AZMC_Standard_Random_NoAnomaly",
+    "MM_ALL_S70_AZMC_Standard_Stratified_NoAnomaly",
+    "MM_ALL_S70_AZNNP_MinMax_Random_NoAnomaly",
+    "MM_ALL_S70_AZNNP_MinMax_Stratified_NoAnomaly",
+    "MM_ALL_S70_AZNNP_NoScaling_Random_NoAnomaly",
+    "MM_ALL_S70_AZNNP_NoScaling_Stratified_NoAnomaly",
+    "MM_ALL_S70_AZNNP_Standard_Random_NoAnomaly",
+    "MM_ALL_S70_AZNNP_Standard_Stratified_NoAnomaly",
+    "MM_ALL_S70_AZSBEPA_Standard_Random_NoAnomaly",
+    "MM_ALL_S70_AZSBEPA_Standard_Stratified_NoAnomaly",
+    "MM_ALL_S70_AZSMCBEPA_MinMax_Random",
+    "MM_ALL_S70_AZSMCBEPA_MinMax_Random_NoAnomaly",
+    "MM_ALL_S70_AZSMCBEPA_MinMax_Stratified",
+    "MM_ALL_S70_AZSMCBEPA_MinMax_Stratified_NoAnomaly",
+    "MM_ALL_S70_AZSMCBEPA_NoScaling_Random",
+    "MM_ALL_S70_AZSMCBEPA_NoScaling_Stratified",
+    "MM_ALL_S70_AZSMCBEPA_Standard_Random",
+    "MM_ALL_S70_AZSMCBEPA_Standard_Stratified",
+    "MM_ALL_S70_AZSMC_MinMax_Random_NoAnomaly",
+    "MM_ALL_S70_AZSMC_MinMax_Stratified_NoAnomaly",
+    "MM_ALL_S70_AZSMC_NoScaling_Random_NoAnomaly",
+    "MM_ALL_S70_AZSMC_NoScaling_Stratified_NoAnomaly",
+    "MM_ALL_S70_AZSMC_Standard_Random_NoAnomaly",
+    "MM_ALL_S70_AZSMC_Standard_Stratified_NoAnomaly",
+    "MM_ALL_S70_AZSNNNP_MinMax_Random_NoAnomaly",
+    "MM_ALL_S70_AZSNNNP_MinMax_Stratified_NoAnomaly",
+    "MM_ALL_S70_AZSNNNP_NoScaling_Random_NoAnomaly",
+    "MM_ALL_S70_AZSNNNP_NoScaling_Stratified_NoAnomaly",
+    "MM_ALL_S70_AZSNNNP_Standard_Random_NoAnomaly",
+    "MM_ALL_S70_AZSNNNP_Standard_Stratified_NoAnomaly",
+    "MM_ALL_S70_AZS_MinMax_Random_NoAnomaly",
+    "MM_ALL_S70_AZS_MinMax_Stratified_NoAnomaly",
+    "MM_ALL_S70_AZS_NoScaling_Random_NoAnomaly",
+    "MM_ALL_S70_AZS_NoScaling_Stratified_NoAnomaly",
+    "MM_ALL_S70_AZS_Standard_Random_NoAnomaly",
+    "MM_ALL_S70_AZS_Standard_Stratified_NoAnomaly",
+    "MM_ALL_S80_AMCBEPA_MinMax_Random",
+    "MM_ALL_S80_AMCBEPA_MinMax_Random_NoAnomaly",
+    "MM_ALL_S80_AMCBEPA_MinMax_Stratified",
+    "MM_ALL_S80_AMCBEPA_MinMax_Stratified_NoAnomaly",
+    "MM_ALL_S80_AMCBEPA_NoScaling_Random",
+    "MM_ALL_S80_AMCBEPA_NoScaling_Stratified",
+    "MM_ALL_S80_AMCBEPA_Standard_Random",
+    "MM_ALL_S80_AMCBEPA_Standard_Stratified",
+    "MM_ALL_S80_AZBEPA_MinMax_Random",
+    "MM_ALL_S80_AZBEPA_MinMax_Random_NoAnomaly",
+    "MM_ALL_S80_AZBEPA_MinMax_Stratified",
+    "MM_ALL_S80_AZBEPA_MinMax_Stratified_NoAnomaly",
+    "MM_ALL_S80_AZMCBEPA_MinMax_Random_NoAnomaly",
+    "MM_ALL_S80_AZMCBEPA_MinMax_Stratified_NoAnomaly",
+    "MM_ALL_S80_AZMCBEPA_NoScaling_Random_NoAnomaly",
+    "MM_ALL_S80_AZMCBEPA_NoScaling_Stratified_NoAnomaly",
+    "MM_ALL_S80_AZMCBEPA_Standard_Random_NoAnomaly",
+    "MM_ALL_S80_AZMCBEPA_Standard_Stratified_NoAnomaly",
+    "MM_ALL_S80_AZMC_MinMax_Random_NoAnomaly",
+    "MM_ALL_S80_AZMC_MinMax_Stratified_NoAnomaly",
+    "MM_ALL_S80_AZMC_NoScaling_Random_NoAnomaly",
+    "MM_ALL_S80_AZMC_NoScaling_Stratified_NoAnomaly",
+    "MM_ALL_S80_AZMC_Standard_Random_NoAnomaly",
+    "MM_ALL_S80_AZMC_Standard_Stratified_NoAnomaly",
+    "MM_ALL_S80_AZSMCB2E_Standard_Random_NoAnomaly",
+    "MM_ALL_S80_AZSMCB2E_Standard_Stratified_NoAnomaly",
+    "MM_ALL_S80_AZSMCBEPA_MinMax_Random_NoAnomaly",
+    "MM_ALL_S80_AZSMCBEPA_MinMax_Stratified_NoAnomaly",
+    "MM_ALL_S80_AZSMCBEPA_NoScaling_Random_NoAnomaly",
+    "MM_ALL_S80_AZSMCBEPA_NoScaling_Stratified_NoAnomaly",
+    "MM_ALL_S80_AZSNNNP_MinMax_Random",
+    "MM_ALL_S80_AZSNNNP_MinMax_Stratified",
+    "MM_ALL_S80_AZSNNNP_NoScaling_Random",
+    "MM_ALL_S80_AZSNNNP_NoScaling_Stratified",
+    "MM_ALL_S80_AZSNNNP_Standard_Random",
+    "MM_ALL_S80_AZSNNNP_Standard_Stratified",
+    "QM_100_S70_AZS_MinMax_Random",
+    "QM_100_S70_AZS_NoScaling_Random",
+    "QM_100_S70_AZS_Standard_Random",
+    "QM_150_S70_AZB2EMCS_MinMax_Random_NoAnomaly",
+    "QM_150_S70_AZB2EMCS_MinMax_Stratified_NoAnomaly",
+    "QM_150_S70_AZB2EMCS_NoScaling_Stratified",
+    "QM_150_S70_AZB2EMCS_Standard_Random_NoAnomaly",
+    "QM_150_S70_AZB2EMCS_Standard_Stratified_NoAnomaly",
+    "QM_150_S70_AZB2EMC_NoScaling_Stratified",
+    "QM_150_S70_AZB2E_NoScaling_Random",
+    "QM_150_S70_AZNNPMC_MinMax_Random",
+    "QM_150_S70_AZNNPMC_NoScaling_Random",
+    "QM_150_S70_AZNNPMC_Standard_Random",
+    "QM_150_S70_AZSB2E_MinMax_Random_NoAnomaly",
+    "QM_150_S70_AZSB2E_MinMax_Stratified_NoAnomaly",
+    "QM_150_S70_AZSB2E_NoScaling_Random_NoAnomaly",
+    "QM_150_S70_AZSB2E_NoScaling_Stratified",
+    "QM_150_S70_AZSB2E_NoScaling_Stratified_NoAnomaly",
+    "QM_150_S70_AZSB2E_Standard_Random_NoAnomaly",
+    "QM_150_S70_AZSB2E_Standard_Stratified_NoAnomaly",
+    "QM_150_S70_AZS_MinMax_Random",
+    "QM_150_S70_AZS_MinMax_Random_NoAnomaly",
+    "QM_150_S70_AZS_MinMax_Stratified_NoAnomaly",
+    "QM_150_S70_AZS_NoScaling_Random",
+    "QM_150_S70_AZS_NoScaling_Random_NoAnomaly",
+    "QM_150_S70_AZS_NoScaling_Stratified_NoAnomaly",
+    "QM_150_S70_AZS_Standard_Random",
+    "QM_150_S70_AZS_Standard_Random_NoAnomaly",
+    "QM_150_S70_AZS_Standard_Stratified_NoAnomaly",
+    "QM_150_S70_ZB2EMCS_NoScaling_Random",
+    "QM_150_S70_ZB2EMCS_NoScaling_Stratified",
+    "QM_150_S70_ZB2EMC_NoScaling_Random_NoAnomaly",
+    "QM_150_S70_ZB2EMC_NoScaling_Stratified_NoAnomaly",
+    "QM_150_S70_ZB2EMC_Standard_Random_NoAnomaly",
+    "QM_150_S70_ZB2EMC_Standard_Stratified_NoAnomaly",
+    "QM_150_S80_AZB2EBEA_MinMax_Random_NoAnomaly",
+    "QM_150_S80_AZB2EBEA_MinMax_Stratified_NoAnomaly",
+    "QM_150_S80_AZB2EBEA_NoScaling_Random_NoAnomaly",
+    "QM_150_S80_AZB2EBEA_NoScaling_Stratified_NoAnomaly",
+    "QM_150_S80_AZB2EBEA_Standard_Random_NoAnomaly",
+    "QM_150_S80_AZB2EBEA_Standard_Stratified_NoAnomaly",
+    "QM_150_S80_AZB2EMCS_NoScaling_Stratified",
+    "QM_150_S80_AZB2E_NoScaling_Stratified",
+    "QM_150_S80_AZNNP_MinMax_Random",
+    "QM_150_S80_AZNNP_NoScaling_Random",
+    "QM_150_S80_AZNNP_Standard_Random",
+    "QM_150_S80_AZSB2E_NoScaling_Random",
+    "QM_150_S80_AZSB2E_NoScaling_Stratified",
+    "QM_150_S80_AZS_MinMax_Random",
+    "QM_150_S80_AZS_NoScaling_Random",
+    "QM_150_S80_AZS_Standard_Random",
+    "QM_150_S80_NNPMC_MinMax_Stratified",
+    "QM_150_S80_NNPMC_NoScaling_Stratified",
+    "QM_150_S80_NNPMC_Standard_Stratified",
+    "QM_150_S80_ZB2EMC_NoScaling_Stratified",
+    "QM_ALL_S70_AZB2EMCS_MinMax_Random_NoAnomaly",
+    "QM_ALL_S70_AZB2EMCS_MinMax_Stratified_NoAnomaly",
+    "QM_ALL_S70_AZB2EMCS_Standard_Random_NoAnomaly",
+    "QM_ALL_S70_AZB2EMCS_Standard_Stratified_NoAnomaly",
+    "QM_ALL_S70_AZSB2E_MinMax_Random_NoAnomaly",
+    "QM_ALL_S70_AZSB2E_MinMax_Stratified_NoAnomaly",
+    "QM_ALL_S70_AZSB2E_NoScaling_Random",
+    "QM_ALL_S70_AZSB2E_NoScaling_Random_NoAnomaly",
+    "QM_ALL_S70_AZSB2E_NoScaling_Stratified",
+    "QM_ALL_S70_AZSB2E_NoScaling_Stratified_NoAnomaly",
+    "QM_ALL_S70_AZSB2E_Standard_Random_NoAnomaly",
+    "QM_ALL_S70_AZSB2E_Standard_Stratified_NoAnomaly",
+    "QM_ALL_S70_AZS_MinMax_Random_NoAnomaly",
+    "QM_ALL_S70_AZS_MinMax_Stratified_NoAnomaly",
+    "QM_ALL_S70_AZS_NoScaling_Random_NoAnomaly",
+    "QM_ALL_S70_AZS_NoScaling_Stratified_NoAnomaly",
+    "QM_ALL_S70_AZS_Standard_Random_NoAnomaly",
+    "QM_ALL_S70_AZS_Standard_Stratified_NoAnomaly",
+    "QM_ALL_S70_ZB2EMC_NoScaling_Random_NoAnomaly",
+    "QM_ALL_S70_ZB2EMC_NoScaling_Stratified_NoAnomaly",
+    "QM_ALL_S70_ZB2EMC_Standard_Random_NoAnomaly",
+    "QM_ALL_S70_ZB2EMC_Standard_Stratified_NoAnomaly",
+    "QM_ALL_S80_AZB2EBEA_MinMax_Random_NoAnomaly",
+    "QM_ALL_S80_AZB2EBEA_MinMax_Stratified_NoAnomaly",
+    "QM_ALL_S80_AZB2EBEA_NoScaling_Random_NoAnomaly",
+    "QM_ALL_S80_AZB2EBEA_NoScaling_Stratified_NoAnomaly",
+    "QM_ALL_S80_AZB2EBEA_Standard_Random_NoAnomaly",
+    "QM_ALL_S80_AZB2EBEA_Standard_Stratified_NoAnomaly",
+    "QM_ALL_S80_AZB2EMCS_NoScaling_Random",
+    "QM_ALL_S80_AZB2EMCS_NoScaling_Stratified",
+    "QM_ALL_S80_AZSB2E_NoScaling_Random",
+    "QM_ALL_S80_AZSB2E_NoScaling_Stratified",
+    "QM_ALL_S80_AZS_MinMax_Random",
+    "QM_ALL_S80_AZS_MinMax_Stratified",
+    "QM_ALL_S80_AZS_NoScaling_Random",
+    "QM_ALL_S80_AZS_NoScaling_Stratified",
+    "QM_ALL_S80_AZS_Standard_Random",
+    "QM_ALL_S80_AZS_Standard_Stratified",
+    "QM_ALL_S80_ZB2EMCS_NoScaling_Random",
+    "QM_ALL_S80_ZB2EMCS_NoScaling_Stratified",
+    "QM_ALL_S80_ZB2EMC_NoScaling_Random",
+    "QM_ALL_S80_ZB2EMC_NoScaling_Stratified"
+  ],
+  "targets": [
+    "MM",
+    "QM"
+  ],
+  "phases_completed": [
+    "PFAZ1",
+    "PFAZ2",
+    "PFAZ3",
+    "PFAZ4",
+    "PFAZ5",
+    "PFAZ6"
+  ],
+  "ai_best_val_r2": 0.9138132839432319,
+  "ai_best_test_r2": 0.895706995115967,
+  "anfis_best_val_r2": 0.9218009705782709,
+  "anfis_best_test_r2": 0.87266256529257,
+  "ai_model_types": [
+    "RF",
+    "XGBoost"
+  ],
+  "per_target_best": {
+    "MM": {
+      "AI_best_val_r2": 0.8379,
+      "AI_best_test_r2": 0.7834,
+      "AI_best_model": "XGBoost",
+      "AI_best_feature_set": "AZSNNNP",
+      "ANFIS_best_val_r2": 0.9056,
+      "ANFIS_best_test_r2": 0.5614,
+      "ANFIS_best_config": "CFG_SubClust_8",
+      "ANFIS_best_feature_set": "AZS"
+    },
+    "QM": {
+      "AI_best_val_r2": 0.9138,
+      "AI_best_test_r2": 0.2313,
+      "AI_best_model": "RF",
+      "AI_best_feature_set": "AZSB2E",
+      "ANFIS_best_val_r2": 0.9218,
+      "ANFIS_best_test_r2": 0.0756,
+      "ANFIS_best_config": "CFG_SubClust_8",
+      "ANFIS_best_feature_set": "AZSB2E"
+    }
+  },
+  "feature_abbreviations": {
+    "A": [
+      "A",
+      "Kutle numarasi"
+    ],
+    "Z": [
+      "Z",
+      "Proton sayisi"
+    ],
+    "N": [
+      "N",
+      "Notron sayisi"
+    ],
+    "S": [
+      "SPIN",
+      "Nukleus spini"
+    ],
+    "PAR": [
+      "PARITY",
+      "Parite (+1/-1)"
+    ],
+    "MC": [
+      "magic_character",
+      "Kabuk yapisi skoru (0-1)"
+    ],
+    "BEPA": [
+      "BE_per_A",
+      "Baglanma enerjisi / nukleon"
+    ],
+    "B2E": [
+      "Beta_2_estimated",
+      "Hesaplanan deformasyon beta_2"
+    ],
+    "ZMD": [
+      "Z_magic_dist",
+      "Z magic sayiya uzaklik"
+    ],
+    "NMD": [
+      "N_magic_dist",
+      "N magic sayiya uzaklik"
+    ],
+    "BEA": [
+      "BE_asymmetry",
+      "Asimetri baglanma enerjisi"
+    ],
+    "ZV": [
+      "Z_valence",
+      "Valans proton sayisi"
+    ],
+    "NV": [
+      "N_valence",
+      "Valans notron sayisi"
+    ],
+    "ZSG": [
+      "Z_shell_gap",
+      "Proton shell gap enerjisi (MeV)"
+    ],
+    "NSG": [
+      "N_shell_gap",
+      "Notron shell gap enerjisi (MeV)"
+    ],
+    "BEP": [
+      "BE_pairing",
+      "Pairing enerjisi"
+    ],
+    "SPHI": [
+      "spherical_index",
+      "Kuresellik indeksi (0-1)"
+    ],
+    "CP": [
+      "Q0_intrinsic",
+      "Kolektif/intrinsik kuadrupol"
+    ],
+    "PF": [
+      "P_FACTOR",
+      "P-faktoru"
+    ],
+    "BET": [
+      "BE_total",
+      "Toplam baglanma enerjisi"
+    ],
+    "SN": [
+      "S_n_approx",
+      "Notron ayrilma enerjisi (yaklasik)"
+    ],
+    "SP": [
+      "S_p_approx",
+      "Proton ayrilma enerjisi (yaklasik)"
+    ],
+    "NN": [
+      "Nn",
+      "Valans notron sayisi (aaa2.txt ham sutunu)"
+    ],
+    "NP": [
+      "Np",
+      "Valans proton sayisi (aaa2.txt ham sutunu)"
+    ]
+  },
+  "feature_sets": {
+    "AZS": [
+      "A",
+      "Z",
+      "S"
+    ],
+    "AZMC": [
+      "A",
+      "Z",
+      "MC"
+    ],
+    "AZBEPA": [
+      "A",
+      "Z",
+      "BEPA"
+    ],
+    "ASMC": [
+      "A",
+      "S",
+      "MC"
+    ],
+    "AMCBEPA": [
+      "A",
+      "MC",
+      "BEPA"
+    ],
+    "NNPMC": [
+      "NN",
+      "NP",
+      "MC"
+    ],
+    "AZSMC": [
+      "A",
+      "Z",
+      "S",
+      "MC"
+    ],
+    "AZSBEPA": [
+      "A",
+      "Z",
+      "S",
+      "BEPA"
+    ],
+    "AZMCBEPA": [
+      "A",
+      "Z",
+      "MC",
+      "BEPA"
+    ],
+    "AZSB2E": [
+      "A",
+      "Z",
+      "S",
+      "B2E"
+    ],
+    "AZNNP": [
+      "A",
+      "Z",
+      "NN",
+      "NP"
+    ],
+    "AZSMCBEPA": [
+      "A",
+      "Z",
+      "S",
+      "MC",
+      "BEPA"
+    ],
+    "AZSMCB2E": [
+      "A",
+      "Z",
+      "S",
+      "MC",
+      "B2E"
+    ],
+    "AZSNNNP": [
+      "A",
+      "Z",
+      "S",
+      "NN",
+      "NP"
+    ],
+    "AZB2E": [
+      "A",
+      "Z",
+      "B2E"
+    ],
+    "ZB2EMC": [
+      "Z",
+      "B2E",
+      "MC"
+    ],
+    "B2EMCBEA": [
+      "B2E",
+      "MC",
+      "BEA"
+    ],
+    "AZB2EMC": [
+      "A",
+      "Z",
+      "B2E",
+      "MC"
+    ],
+    "ZB2EMCS": [
+      "Z",
+      "B2E",
+      "MC",
+      "S"
+    ],
+    "AZB2EBEA": [
+      "A",
+      "Z",
+      "B2E",
+      "BEA"
+    ],
+    "ZNNPMC": [
+      "Z",
+      "NN",
+      "NP",
+      "MC"
+    ],
+    "AZB2EMCS": [
+      "A",
+      "Z",
+      "B2E",
+      "MC",
+      "S"
+    ],
+    "AZB2EMCBEA": [
+      "A",
+      "Z",
+      "B2E",
+      "MC",
+      "BEA"
+    ],
+    "AZNNPMC": [
+      "A",
+      "Z",
+      "NN",
+      "NP",
+      "MC"
+    ],
+    "AZN": [
+      "A",
+      "Z",
+      "N"
+    ],
+    "MCZMNM": [
+      "MC",
+      "ZMD",
+      "NMD"
+    ],
+    "AZVNV": [
+      "A",
+      "ZV",
+      "NV"
+    ],
+    "ZMNMBEA": [
+      "ZMD",
+      "NMD",
+      "BEA"
+    ],
+    "MCZMNMZV": [
+      "MC",
+      "ZMD",
+      "NMD",
+      "ZV"
+    ],
+    "MCZMNMBEA": [
+      "MC",
+      "ZMD",
+      "NMD",
+      "BEA"
+    ],
+    "AMCZMNM": [
+      "A",
+      "MC",
+      "ZMD",
+      "NMD"
+    ],
+    "ZVNVZMNM": [
+      "ZV",
+      "NV",
+      "ZMD",
+      "NMD"
+    ],
+    "MCZMNMZVNV": [
+      "MC",
+      "ZMD",
+      "NMD",
+      "ZV",
+      "NV"
+    ],
+    "AMCZMNMBEA": [
+      "A",
+      "MC",
+      "ZMD",
+      "NMD",
+      "BEA"
+    ]
+  }
+}

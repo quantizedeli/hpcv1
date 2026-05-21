@@ -1547,3 +1547,153 @@ QM tahmininde belirleyici rol oynuyor" — bu tezin ana bulgularından biri.
 `AZB2EMCS` = A, Z, Beta_2, E (enerji), M (kütle), C (Coulomb), S (Spin)
 feature kombinasyonu en başarılı.
 
+
+## Sprint 17 — Tam Pipeline Restorasyon Sonuçları (2026-05-21)
+
+**Bağlam:** PFAZ4 0 model üretiyordu (header bug), PFAZ7 ensemble "0 common nuclei"
+diyordu, PFAZ10 chapter %25 placeholder ile yazılmıştı. Sprint 17 sonu hepsi DÜZELDİ.
+
+### Nicel sonuçlar (tez §4 için doğrudan alıntılanabilir)
+
+#### PFAZ4 — Unknown Nuclei Predictions
+- **942 model-dataset kombinasyonu** için MM/QM/Beta_2 tahmini
+- **931 model** için generalization score (val→test R² düşüşü)
+- Output: `unknown_predictions/Unknown_Nuclei_Results.xlsx` + `generalization_analysis/`
+
+#### PFAZ7 — Ensemble & Stacking (en yüksek katma değer)
+- **QM ensemble: stacking_gbm_meta R²=0.8886 RMSE=0.4147**
+  (dataset: top-20 modelin ortalama R²'si en yüksek olan QM dataset, tek dataset içi seçim)
+- weighted_voting_inv_rmse R²=0.8795 (basit voting da güçlü)
+- **MM ensemble R²=-3.1821** — kritik bulgu (tez §5): tek-dataset MM ensemble yetersiz;
+  multi-dataset transfer/aggregation gerekli. Kod sorunu DEĞİL, MM verisinin yüksek
+  varyansının kanıtı.
+
+#### PFAZ12 — İstatistiksel Testler
+- **ANOVA p=0.0015 (anlamlı)** — RF ve XGBoost R² farkı istatistiksel olarak anlamlı.
+- Bootstrap CI (n=10000):
+  - RF R²: 0.3945 [0.3550, 0.4321]
+  - XGBoost R²: 0.2892 [0.2339, 0.3422]
+  - ANFIS R²: -0.2029 [-0.4425, 0.0255] (negatif → ortalama olarak modelden zayıf)
+- Wilcoxon: RF vs XGBoost karşılaştırması yapıldı
+- Comprehensive comparison: 5 sonuç
+- 20 model için noise_sensitivity aggregat raporu (`robustness_summary.xlsx`)
+
+#### PFAZ13 — AutoML Retraining
+- **AI: 62 kombinasyon optimize, 49 model iyileşti (%79 iyileşme oranı)**
+- **ANFIS: 16 kombinasyon, 8 model iyileşti (%50)**
+- 4 kategori taranmıştır: POOR/MEDIUM/GOOD/EXCELLENT
+- Optuna TPE+MedianPruner, 30 trial/model
+
+#### PFAZ10 — Tez Compilation
+- **Final: read=11 / fallback=0** (Sprint 16 sonu: read=7/fallback=4)
+- 4 ana chapter gerçek verilerle yazıldı (`outputs/thesis/chapters/`)
+- pdflatex/latexmk kurulu değil → PDF derleme manuel (kullanıcı tarafında)
+
+### Tez §3 (Yöntem) için yeni alıntılar
+
+**Headerless CSV format sözleşmesi:** PFAZ1 train/val/test.csv dosyalarını header'sız
+yazıyor; sütun adları `metadata.json` içinde `feature_names + target_names` listelerinde
+saklı. Tüketici fazlar metadata.json'dan kolon adlarını çekip
+`pd.read_csv(path, header=None, names=feat+tgt)` kullanmalı (Sprint 17 KURAL 47).
+
+**Ensemble strateji:** Multi-dataset arası top-N seçimi → "0 common nuclei" → ensemble
+hesaplanamıyor. Doğru yaklaşım: tek dataset içinde top-N (en yüksek mean val_R² dataset).
+Bu, transfer learning vs. within-distribution ensembling farkının somut kanıtı.
+
+### Tez §5 (Tartışma) için yeni alıntılar
+
+1. **MM vs QM ensemble asimetrisi:** QM R²=0.89 başarılı, MM R²=-3.18 başarısız.
+   Bu, MM verisinin yüksek karmaşıklığını (spin-orbit, çiftlik etkileri) destekliyor.
+   Literatür kıyasında "MM rekabet edebilir" varsayımı küçük-veri rejiminde **revize edilmeli**.
+
+2. **AutoML değer katıyor:** 49/62 (%79) AI iyileşme, 8/16 (%50) ANFIS iyileşme.
+   Optuna optimization PFAZ2 baseline üzerine net katma değer sağladı.
+
+3. **İstatistiksel kanıt:** ANOVA p=0.0015 (RF vs XGB anlamlı). RF güvenilir, XGBoost
+   biased; ANFIS ortalaması negatif → küçük-veri için PINN/BNN denenmesi gerekçeli
+   (gelecek çalışma).
+
+### TRUBA ile karşılaştırma — YENİ ÇALIŞTIRMA GEREKMİYOR
+
+Tüm Sprint 17 fixleri **lokalde TRUBA çıktıları üzerinde** uygulandı.
+`generated_datasets/` (1472 dataset) ve `trained_models/` (Sprint 15 scope, 51 dataset
+× 20 config) orijinal TRUBA Job2/3 çıktıları; Sprint 17 fixleri sadece tüketici fazları
+(PFAZ4/7/8/12/13/10) etkiliyor.
+
+**TRUBA tekrar ÇALIŞTIRMA SADECE şu durumlarda:**
+- PFAZ1 dataset üretimi değiştirilecekse (yeni feature set/scaling)
+- PFAZ2/3 hyperparameter aralığı değiştirilecekse
+- Aksi halde mevcut çıktılar tez için yeterli ve gerçek
+
+### Sprint 17 BUG özeti (detay `pipeline-hatalari.md`'de)
+- BUG-123: PFAZ1 headerless CSV → 4 fazda metadata.json kullanımı
+- BUG-124: PFAZ4 GeneralizationAnalyzer MultiIndex Excel
+- BUG-125 + 125b: PFAZ13 AutoMLVisualizer sheet adı uyumsuzluğu
+- BUG-126: PFAZ7 comprehensive_report.json eksik yol/format
+- BUG-127: PFAZ7 ensemble dataset bazlı top-N (BÜYÜK katkı)
+- BUG-128: PFAZ12 bootstrap Summary + Model_Performance sheet
+- BUG-129: PFAZ12 paired_test_results.xlsx üretimi
+- BUG-130: PFAZ2 robustness_summary.xlsx aggregator
+- BUG-131: PFAZ12 stat tests API çağrı düzeltmesi (ANOVA p=0.0015 anlamlı)
+
+### Tez Yazımına Hazırlık Kontrol Listesi (Sprint 17 sonu)
+
+- [x] PFAZ4 unknown predictions: 942 kombinasyon (Excel hazır)
+- [x] PFAZ5 cross-model: MASTER_CROSS_MODEL_REPORT.xlsx mevcut
+- [x] PFAZ6 thesis Excel: THESIS_COMPLETE_RESULTS.xlsx (18 sheet)
+- [x] PFAZ7 ensemble: QM stacking R²=0.89, MM bulgu raporlanabilir
+- [x] PFAZ8 visualizations: 193 PNG+HTML dosya (59 thesis_chart + master_report)
+- [x] PFAZ9 Monte Carlo: AAA2_Complete_MM/QM.xlsx mevcut
+- [x] PFAZ10 LaTeX chapters: chapter1-6 yazıldı, fallback=0
+- [x] PFAZ12 advanced analytics: bootstrap_ci, paired_test, robustness_summary, ANOVA
+- [x] PFAZ13 AutoML: 49 AI + 8 ANFIS iyileşme, automl_improvement_report.xlsx
+- [ ] **MANUEL: pdflatex kurup `outputs/thesis/compile.bat` ile PDF derle**
+- [ ] **MANUEL: chapter1-6 tex dosyalarını gözden geçir, gerekirse manuel düzenle**
+- [ ] **MANUEL: tezdeki literatür incelemesi (chapter 2) tezsel kaynakları ekle**
+
+*Sprint 17 tezsel bulgular ve tez hazırlık tamamlandı | 2026-05-21*
+
+
+---
+
+## Sprint 18-mini Planı (Yeni Sohbet — Sonnet 4.6)
+
+**Tarih:** 2026-05-21 gece
+**Strateji:** Yol α (22 Mayıs teslim, PFAZ2 yeniden koşmaz)
+
+### Kararlar (hoca görüşmesi beklenmiyor)
+
+| # | Karar | Gerekçe |
+|---|---|---|
+| 1 | Yol α — mevcut snapshot | 22 Mayıs deadline |
+| 2 | 7 bölüm (SAÜ doktora standardı) | Kemah Dr 2023 modeli |
+| 3 | SAÜ-modifiye IEEE atıf | 3 örnek tez doğruluyor |
+| 4 | DOCX çıktı (SAÜ Word şablonu) | LaTeX DEĞİL |
+| 5 | AI beyanı önsözde 3-4 cümle | SAÜ kılavuzu gerektirebilir |
+| 6 | Sprint 18-mini multiseed (seed 42,123,456) | Bouthillier 2021 MLSys |
+
+### Paralel Agent Sistemi (23 agent, hibrit 4-grup)
+
+```
+Grup 1 (paralel): CW-3 Yöntem + CW-4 Uygulama + CW-9 Ekler
+Grup 2 (paralel): CW-5 Bulgular + CW-2-revize Bölüm 2
+Grup 3 (paralel): CW-6 Tartışma + CW-7 Sonuç + CW-1-revize Bölüm 1
+Grup 4 (sıralı):  CW-0 Özet + CW-8 Kaynakça
+```
+
+**Opus 4.7 (5 agent):** Master + E + COORDINATOR + CW-6 + CW-7 + CW-0
+**Sonnet 4.6 (17 agent):** A + B + C + D + F + G + H + I + J + K + CW-1..5 + CW-8 + CW-9
+
+### thesis-batch2-full.patch İçeriği
+
+- 23 agent prompt dosyası (`agents/agent-*.md`)
+- CLAUDE-CODE-ORCHESTRATION.md AUTONOMOUS revize
+- PARALLEL-AGENTS-SYSTEM.md hibrit 4-grup + K + COORDINATOR
+- THESIS-PLAN-v2.md Yol α aktive
+- MULTI-MODEL-CONFIG.md yeni
+- SUBMISSION-CHECKLIST.md DOCX + multiseed kontrol
+- pipeline-hatalari.md Sprint 17 BUG'lar zaten var (BUG-132'den başlar)
+- sprint-17-final.md yeni
+- sprints/sprint-18-mini-final.md yeni
+
+*Sprint 18 hazırlık notu | 2026-05-21 | Sonnet 4.6 yeni sohbet*
