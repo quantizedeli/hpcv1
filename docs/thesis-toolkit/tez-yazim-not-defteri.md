@@ -1653,3 +1653,47 @@ Tüm Sprint 17 fixleri **lokalde TRUBA çıktıları üzerinde** uygulandı.
 
 *Sprint 17 tezsel bulgular ve tez hazırlık tamamlandı | 2026-05-21*
 
+
+---
+
+## Sprint 18-mini Planı (Yeni Sohbet — Sonnet 4.6)
+
+**Tarih:** 2026-05-21 gece
+**Strateji:** Yol α (22 Mayıs teslim, PFAZ2 yeniden koşmaz)
+
+### Kararlar (hoca görüşmesi beklenmiyor)
+
+| # | Karar | Gerekçe |
+|---|---|---|
+| 1 | Yol α — mevcut snapshot | 22 Mayıs deadline |
+| 2 | 7 bölüm (SAÜ doktora standardı) | Kemah Dr 2023 modeli |
+| 3 | SAÜ-modifiye IEEE atıf | 3 örnek tez doğruluyor |
+| 4 | DOCX çıktı (SAÜ Word şablonu) | LaTeX DEĞİL |
+| 5 | AI beyanı önsözde 3-4 cümle | SAÜ kılavuzu gerektirebilir |
+| 6 | Sprint 18-mini multiseed (seed 42,123,456) | Bouthillier 2021 MLSys |
+
+### Paralel Agent Sistemi (23 agent, hibrit 4-grup)
+
+```
+Grup 1 (paralel): CW-3 Yöntem + CW-4 Uygulama + CW-9 Ekler
+Grup 2 (paralel): CW-5 Bulgular + CW-2-revize Bölüm 2
+Grup 3 (paralel): CW-6 Tartışma + CW-7 Sonuç + CW-1-revize Bölüm 1
+Grup 4 (sıralı):  CW-0 Özet + CW-8 Kaynakça
+```
+
+**Opus 4.7 (5 agent):** Master + E + COORDINATOR + CW-6 + CW-7 + CW-0
+**Sonnet 4.6 (17 agent):** A + B + C + D + F + G + H + I + J + K + CW-1..5 + CW-8 + CW-9
+
+### thesis-batch2-full.patch İçeriği
+
+- 23 agent prompt dosyası (`agents/agent-*.md`)
+- CLAUDE-CODE-ORCHESTRATION.md AUTONOMOUS revize
+- PARALLEL-AGENTS-SYSTEM.md hibrit 4-grup + K + COORDINATOR
+- THESIS-PLAN-v2.md Yol α aktive
+- MULTI-MODEL-CONFIG.md yeni
+- SUBMISSION-CHECKLIST.md DOCX + multiseed kontrol
+- pipeline-hatalari.md Sprint 17 BUG'lar zaten var (BUG-132'den başlar)
+- sprint-17-final.md yeni
+- sprints/sprint-18-mini-final.md yeni
+
+*Sprint 18 hazırlık notu | 2026-05-21 | Sonnet 4.6 yeni sohbet*

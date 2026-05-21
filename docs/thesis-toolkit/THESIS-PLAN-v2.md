@@ -1,10 +1,19 @@
 # THESIS PLAN v2
 ## Karar matrisi, zaman planı, kritik yollar
 
-> **Versiyon:** v2.0 (2026-05-21 gece)
-> **Önceki:** Tez yapısı planı `thesis/tez-yazim-not-defteri.md`'de var (v1, mevcut snapshot)
-> **Strateji:** **İki versiyon paralel hazırla**, Hakan hoca cevabı sonrası varyantı aktive et
+> **Versiyon:** v2.1 (2026-05-21 gece — Sonnet 4.6 aktive)
+> **Önceki:** v2.0 (Opus 4.7, hoca cevabı bekleniyor)
+> **Strateji:** **YOL α AKTİF** — hoca cevabı beklenmez, tüm varsayılanlar aktive
 > **Teslim:** 22 Mayıs 2026
+>
+> **AKTİF KARARLAR (tüm Default'lar uygulandı):**
+> - ✅ Schmidt ekleme YOK (Yol α, sınırlama olarak belgelenir)
+> - ✅ 7-bölüm yapı (SAÜ doktora standardı)
+> - ✅ SAÜ-modifiye IEEE atıf formatı
+> - ✅ AI beyanı önsözde 3-4 cümle
+> - ✅ 22 Mayıs teslim (deadline uzatma yok)
+> - ✅ DOCX çıktı (SAÜ Word şablonu, LaTeX DEĞİL)
+> - ✅ Sprint 18-mini multiseed OPSİYONEL (teslim sonrası)
 
 ---
 

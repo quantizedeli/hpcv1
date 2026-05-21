@@ -1,374 +1,272 @@
 # PARALLEL AGENTS SYSTEM
 ## Claude Code paralel agent mimarisi — tez yazımı için
 
-> **Amaç:** Bu doküman, Claude Code'da paralel olarak çalışacak 11 agent'ın görev tanımlarını, başlatma sırasını, çıktı bağımlılıklarını ve onay kurallarını içerir.
->
-> **Tarih:** 2026-05-21 | Tez teslim: 22 Mayıs
->
-> **Önceki doküman:** `THESIS-RESEARCH-NOTES.md` — bu sistemin **veri kaynağı**, her agent o dosyayı okur.
->
-> **Tetikleyici:** Bu doküman okunduğunda Claude Code, `CLAUDE-CODE-ORCHESTRATION.md` rehberini izleyerek agent'ları **paralel** başlatır.
->
-> **Önemli not:** Bu sistemde her agent için **detaylı prompt dosyası** (`agents/agent-X-*.md`) Claude Code tarafından otomatik olarak üretilir — Claude Desktop sadece bu mimari iskeleti ve §2'deki agent kataloğunu sağlar. Master prompt için bkz. `CLAUDE-CODE-ORCHESTRATION.md`.
+> **Güncelleme:** v2.0 | 2026-05-21 gece | Sonnet 4.6 revize
+> **Değişiklikler:** 11 agent → 23 agent; tek CHAPTER-WRITER → 11 CW; Agent K + COORDINATOR eklendi;
+>   hibrit 4-grup paralel mimari; AUTONOMOUS mod (hoca bekleme yok); LaTeX → DOCX
+> **Teslim:** 22 Mayıs 2026 | Yol α aktif
 
 ---
 
 ## İçindekiler
 
 1. [Mimari özet](#1-mimari-özet)
-2. [Agent katalogu (11 agent)](#2-agent-katalogu)
-3. [Başlatma sırası ve bağımlılıklar](#3-başlatma-sırası-ve-bağımlılıklar)
-4. [Paralel çalışma stratejisi](#4-paralel-çalışma-stratejisi)
-5. [Onay kuralları (Kemal müdahalesi olmadan)](#5-onay-kuralları)
-6. [Çelişki tespit + orchestrator raporu](#6-çelişki-tespit)
-7. [Skill ve agent kullanımı (ECC + superpowers)](#7-skill-ve-agent-kullanımı)
-8. [Hata durumları + recovery](#8-hata-durumları)
+2. [Agent katalogu (23 agent)](#2-agent-katalogu)
+3. [Hibrit 4-grup sırası](#3-hibrit-4-grup)
+4. [Paralel çalışma stratejisi](#4-paralel-çalışma)
+5. [Onay kuralları (AUTONOMOUS)](#5-onay-kuralları)
+6. [Çelişki tespit + COORDINATOR](#6-çelişki-tespit)
+7. [Hata durumları + recovery](#7-hata-durumları)
 
 ---
 
 ## 1. Mimari özet
 
 ```
-┌──────────────────────────────────────────────────────────────┐
-│  Claude Desktop (planlama)                                   │
-│  · THESIS-RESEARCH-NOTES.md (canonical bilgi havuzu)         │
-│  · HAKAN-HOCA-SORULAR.md (yarın hoca cevabı sonrası)         │
-│  · Bu dosya (agent sistem mimarisi)                          │
-└────────────────────────┬─────────────────────────────────────┘
-                         │ commit → push (Kemal)
+┌──────────────────────────────────────────────────────────────────────────┐
+│  Claude Desktop — Sonnet 4.6 (bu sohbet)                                │
+│  · 23 agent prompt dosyası üretildi (TIER B)                            │
+│  · Master kontrol dosyaları revize edildi (TIER D)                      │
+│  · thesis-batch2-full.patch → Kemal git am ile uygular                  │
+└────────────────────────┬─────────────────────────────────────────────────┘
+                         │ git am → push (Kemal)
                          ▼
-┌──────────────────────────────────────────────────────────────┐
-│  Claude Code (VS Code, lokal)                                │
-│  · hpcv1/ klonu + hpcv1_outputs/ (~13 GB veri)               │
-│  · agents/*.md dosyaları her birinin görev tanımı            │
-└──────┬──────┬──────┬──────┬──────┬──────┬──────┬──────┬─────┘
-       │      │      │      │      │      │      │      │
-       ▼      ▼      ▼      ▼      ▼      ▼      ▼      ▼
-    AGENT A  AGENT B  AGENT C  AGENT D  AGENT F  AGENT G  CHAPTER  AGENT I
-    phases   SAÜ stil Excel    Viz      Lit      Eco      WRITER   LaTeX
-    update   analizi  envanter katalog  tarama   metod    (★)      derleme
-       │       │        │       │       │       │         │         │
-       └───────┴────────┴───────┴───────┴───────┴─────────┴─────────┘
-                                  │
-                                  ▼
-                         ┌──────────────────┐
-                         │  AGENT E         │
-                         │  Orchestrator    │
-                         │  (sentez + rapor)│
-                         └──────────────────┘
-                                  │
-                                  ▼
-                       ORCHESTRATOR_REPORT.md
-                       (Kemal sabah okuyor)
+┌──────────────────────────────────────────────────────────────────────────┐
+│  Claude Code — VS Code, lokal (Master: Opus 4.7)                        │
+│  · hpcv1/ klonu + hpcv1_outputs/ (~13 GB veri)                          │
+│  · agents/*.md — 23 agent prompt dosyası                                │
+│  · $env:CLAUDE_CODE_SUBAGENT_MODEL = "claude-sonnet-4-6"               │
+└──┬──────┬──────┬──────┬──────┬──────┬──────┬──────┬──────┬──────┬───────┘
+   │      │      │      │      │      │      │      │      │      │
+   ▼      ▼      ▼      ▼      ▼      ▼      ▼      ▼      ▼      ▼
+  A(S)  B(S)  C(S)  D(S)  F(S)  G(S)  H(S)  I(S)  J(S)  K(S)
+  faz   stil  excel  viz  lit   eco   skill  docx sched kilavuz
+   │      │      │      │      │      │   │
+   └──────┴──────┴──────┴──────┴──────┴───┘
+                          │
+              ┌───────────┴──────────┐
+              │                      │
+         AGENT E (O)           AGENT COORDINATOR (O)
+         Orchestrator          Sayısal kalite kapısı
+         Sabah raporu          Grup kalkış onayları
+              │                      │
+              └───────────┬──────────┘
+                          ▼
+        ┌─────────────────────────────────────────────────┐
+        │  CHAPTER WRITER GRUPLARI (hibrit 4-grup)        │
+        │                                                 │
+        │  Grup 1 (paralel): CW-3(S) CW-4(S) CW-9(S)     │
+        │  Grup 2 (paralel): CW-5(S) CW-2r(S)            │
+        │  Grup 3 (paralel): CW-6(O) CW-7(O) CW-1r(S)   │
+        │  Grup 4 (sıralı):  CW-0(O) → CW-8(S)           │
+        └────────────────────────┬────────────────────────┘
+                                 │
+                            Agent I(S)
+                          DOCX Derleme
+                         tez-draft.docx
 ```
+
+**(O) = Opus 4.7 | (S) = Sonnet 4.6**
 
 ---
 
-## 2. Agent katalogu
+## 2. Agent katalogu (23 agent)
 
-### Agent A — `phases/` ve eski döküman güncelleyici
-- **Görev:** `phases/faz-01..13.md` Sprint 17 güncel duruma göre yenile
-- **Girdi:** `THESIS-RESEARCH-NOTES.md` (gerçek sayılar), snapshot xlsx
-- **Çıktı:** 12 güncellenmiş faz md + glossary güncellemesi
-- **Süre tahmini:** 30-45 dk
-- **Komşu:** Agent C (Excel envanter) çıktısı yardımcı, ama bağımsız çalışabilir
-- **Prompt:** `agents/agent-A-phases-update.md`
+### Destek agent'ları (11 agent, model: sonnet)
 
-### Agent B — SAÜ örnek tez stil analizi
-- **Görev:** 14 örnek tez (özellikle 484495, 651082, 841762) yapısal analiz
-- **Girdi:** `sau tez format/örnek tez/*.pdf` (14 dosya, ~40 MB)
-- **Çıktı:** `docs/thesis-toolkit/sau-thesis-style-guide.md` + `sau-citation-format-rules.md`
-- **Süre tahmini:** 45-60 dk
-- **Kritik:** Bu agent'ın çıktısı **Chapter Writer ve Agent H (skill güncelleme)**'nin girdisidir
-- **Prompt:** `agents/agent-B-sau-style.md`
+| Agent | Görev | Çıktı | Süre | Bağımlılık |
+|---|---|---|---|---|
+| **A** | phases/ Sprint 17 senkron | 12 faz md güncelleme | 30-45 dk | — |
+| **B** | SAÜ örnek tez stil analizi | sau-thesis-style-guide.md | 45-60 dk | — |
+| **C** | Snapshot Excel envanteri | excel-inventory-and-pivots.md | 30-45 dk | — |
+| **D** | 193 PNG+68 HTML katalog | figure-catalog-mapping.md | 60-90 dk | — |
+| **F** | DOI doğrulama + indirme | citations-log-v2.md | 60-120 dk | — |
+| **G** | Eco metodoloji §5 ekleme | UMBERTO-ECO-METODOLOJI.md | 20-30 dk | — |
+| **H** | Skill rehberi SAÜ uyumu | academic-writing-pro-v2.md | 20-30 dk | B |
+| **I** | Pandoc → DOCX derleme | tez-draft-YYYYMMDD.docx | 45-60 dk | CW-0..9 |
+| **J** | Windows Task Scheduler | SCHEDULER-SETUP.md + bat | 15-20 dk | — |
+| **K** | SAÜ Kılavuz PDF okuma | sau-kilavuz-ozeti.md | 20-30 dk | — |
 
-### Agent C — Excel envanteri + pivot önerileri
-- **Görev:** Snapshot xlsx'lerin tüm sayfaları, sütunları, kısaltmaları
-- **Girdi:** `thesis/_data_snapshot/2026-05-21/*.xlsx` (10 dosya)
-- **Çıktı:** `docs/thesis-toolkit/excel-inventory-and-pivots.md` + `06-FIGURE-TABLE-CATALOG.md`'ye T-NNN tablo girişleri
-- **Süre tahmini:** 30-45 dk
-- **Prompt:** `agents/agent-C-excel-inventory.md`
+### Koordinatör agent'lar (2 agent, model: opus)
 
-### Agent D — Görselleştirme katalog + bölüm eşleştirme
-- **Görev:** 193 PNG + 68 HTML görseli kategorize et, bölüm/şekil numarasına ata
-- **Girdi:** `hpcv1_outputs/visualizations/` (22 alt dizin)
-- **Çıktı:** `docs/thesis-toolkit/figure-catalog-mapping.md` + `06-FIGURE-TABLE-CATALOG.md`'ye S-NNN şekil girişleri + caption taslakları
-- **Süre tahmini:** 60-90 dk (görsel sayısı çok)
-- **Prompt:** `agents/agent-D-viz-catalog.md`
+| Agent | Görev | Çıktı | Süre | Bağımlılık |
+|---|---|---|---|---|
+| **E** | Sabah raporu + sentez | ORCHESTRATOR_REPORT.md | 30-45 dk | A..K |
+| **COORDINATOR** | Sayısal kalite kapısı + grup onayları | COORDINATOR_REPORT.md | Sürekli | E, B, C, D, K |
 
-### Agent E — Orchestrator
-- **Görev:** A/B/C/D/F/G çıktılarını topla, çelişki tespit et, sabah raporu
-- **Girdi:** Tüm diğer agent çıktıları
-- **Çıktı:** `ORCHESTRATOR_REPORT_YYYY-MM-DD.md`
-- **Süre tahmini:** 15-20 dk (diğerlerinin bitiminden sonra)
-- **Prompt:** `agents/agent-E-orchestrator.md`
+### Chapter Writer'lar (10 agent)
 
-### Agent F — Literatür tarama + kaynak doğrulama (Gemini + Sci-Hub)
-- **Görev:** `THESIS-RESEARCH-NOTES.md §3.2`'deki 8 yeni kaynağı indir, DOI doğrula, eksik kaynak ara
-- **Girdi:** `THESIS-RESEARCH-NOTES.md` + `02-literatur-incelemesi-v2.md`
-- **Çıktı:** `docs/thesis-toolkit/references/citations-log-v2.md` + `references-pdf/{slug}.pdf` dizini
-- **Strateji:** Gemini Deep Research (eğer Kemal aboneliği varsa) → kaynak listesi; Claude Code → indirme + doğrulama
-- **Süre tahmini:** 60-120 dk
-- **Prompt:** `agents/agent-F-literature.md`
-
-### Agent G — Umberto Eco metodoloji uyarlayıcı
-- **Görev:** "Tez Nasıl Yazılır" tavsiyelerini özet doküman
-- **Çıktı:** `docs/thesis-toolkit/UMBERTO-ECO-METODOLOJI.md`
-- **Süre tahmini:** 30-45 dk
-- **Prompt:** `agents/agent-G-eco-methodology.md`
-
-### Agent H — Skill rehberi güncelleyici
-- **Görev:** `skills/academic-shield-rehber.md` + `academic-writing-pro-rehber.md` + `humanizer-rehber.md`'yi SAÜ tezlerinden çıkardığı stil ile güncelle
-- **Girdi:** Agent B çıktısı (SAÜ stil rehberi)
-- **Çıktı:** `skills/academic-shield-v2.md`, `academic-writing-pro-v2.md`, `humanizer-thesis-mode.md`
-- **Süre tahmini:** 45 dk
-- **Bağımlılık:** Agent B bitmeden başlayamaz
-- **Prompt:** `agents/agent-H-skill-update.md`
-
-### Agent I — Pandoc/LaTeX derleme + final PDF
-- **Görev:** Tüm MD bölümleri + snapshot LaTeX'leri birleştir, PDF derle
-- **Girdi:** Tüm `thesis/*.md` + Chapter Writer çıktıları
-- **Çıktı:** `thesis/output/tez.pdf` + `.tex` + `.bib`
-- **Süre tahmini:** 30 dk + LaTeX kurulum süresi
-- **Bağımlılık:** Chapter Writer bitmeden başlayamaz
-- **Prompt:** `agents/agent-I-latex-compile.md`
-
-### Agent J — Windows Task Scheduler kurulum
-- **Görev:** Sen uyurken çalışabilen iş kuyruğu
-- **Çıktı:** `docs/thesis-toolkit/SCHEDULER-SETUP.md` + PowerShell script
-- **Süre tahmini:** 30 dk
-- **Prompt:** `agents/agent-J-scheduler.md`
-
-### ★ Agent CHAPTER-WRITER — Tez bölüm yazıcı
-- **Görev:** `thesis/03-yontem.md`, `04-uygulama.md`, `05-bulgular.md`, `06-tartisma.md`, `07-sonuc.md`, `00-ozet-tr-en.md`, `08-kaynakca.md`, `09-ekler.md` yaz
-- **Girdi:** Tüm önceki agent çıktıları + `THESIS-RESEARCH-NOTES.md` + snapshot LaTeX'leri (Sprint 14 sayıları → güncel sayılara çevir)
-- **Çıktı:** 8 yeni MD dosyası
-- **Süre tahmini:** 90-150 dk (en uzun + en kritik agent)
-- **Strateji:** Sırayla yazar (Yöntem → Uygulama → Bulgular → Tartışma → Sonuç → Özet → Kaynakça → Ekler) — Eco metodolojisi
-- **Bağımlılık:** Agent A, B, C, D çıktılarına ihtiyaç duyar
-- **Prompt:** `agents/agent-CHAPTER-WRITER.md`
+| Agent | Model | Bölüm | Grup | Bağımlılık |
+|---|---|---|---|---|
+| **CW-0** | opus | Özet TR+EN | 4-serial | CW-1..9 |
+| **CW-1-revize** | sonnet | §1 Giriş (küçük revize) | 3-parallel | B, K |
+| **CW-2-revize** | sonnet | §2 Literatür (atıf güncelle) | 2-parallel | F |
+| **CW-3** | sonnet | §3 Yöntem | 1-parallel | A, C |
+| **CW-4** | sonnet | §4 Uygulama | 1-parallel | A |
+| **CW-5** | sonnet | §5 Bulgular | 2-parallel | C, D |
+| **CW-6** | opus | §6 Tartışma | 3-parallel | CW-5 |
+| **CW-7** | opus | §7 Sonuç | 3-parallel | CW-5, CW-6 |
+| **CW-8** | sonnet | Kaynakça | 4-serial | CW-0, F |
+| **CW-9** | sonnet | Ekler A-D | 1-parallel | A, C, D |
 
 ---
 
-## 3. Başlatma sırası ve bağımlılıklar
+## 3. Hibrit 4-grup
 
-### Aşama 1 — Hazırlık (bağımsız, paralel) — 60-90 dk
 ```
-Agent A (phases) ──┐
-Agent B (SAÜ stil) ─┤
-Agent C (Excel)   ─┼─→ Paralel başlat (4'ü aynı anda)
-Agent D (Viz)     ─┤
-Agent F (Literatür) ┘
-Agent G (Eco)      ─→ Bağımsız, dilersen burada
-```
+[ÖN HAZIRLIK — paralel, ~2-3 saat]
+A + B + C + D + F + G + J + K → paralel
+     ↓
+     H (B bittikten sonra)
+     E + COORDINATOR başlatılır
 
-### Aşama 2 — Skill güncellemesi — 45 dk
-```
-(Aşama 1 sonrası)
-Agent H (skill) ← Agent B çıktısı gerekli
-```
+[GRUP 1 — paralel, ~2 saat]
+CW-3 (Yöntem) + CW-4 (Uygulama) + CW-9 (Ekler)
+  Önkoşul: A + C tamamlandı + COORDINATOR onayı
 
-### Aşama 3 — Tez metni — 90-150 dk
-```
-(Aşama 1 + 2 sonrası)
-Agent CHAPTER-WRITER ← Agent A, B, C, D, F çıktıları gerekli
-                    ← Skill v2'ler (Agent H çıktısı) gerekli
-```
+[GRUP 2 — paralel, ~2-3 saat]
+CW-5 (Bulgular) + CW-2-revize (Literatür atıf)
+  Önkoşul: C + D tamamlandı + F tamamlandı
 
-### Aşama 4 — Derleme — 30 dk
-```
-(Aşama 3 sonrası)
-Agent I (LaTeX/Pandoc) ← Chapter Writer çıktısı gerekli
-```
+[GRUP 3 — paralel, ~2 saat]
+CW-6 (Tartışma) + CW-7 (Sonuç) + CW-1-revize (Giriş)
+  Önkoşul: CW-5 tamamlandı + B tamamlandı
 
-### Aşama 5 — Orchestrator + scheduler — 30 dk
-```
-(Tüm aşamalar sonrası)
-Agent E (Orchestrator) → sabah raporu
-Agent J (Scheduler) → gece çalışma kurulumu
+[GRUP 4 — sıralı, ~1 saat]
+CW-0 (Özet TR+EN) → CW-8 (Kaynakça)
+  Önkoşul: CW-1..7 + CW-9 hepsi tamamlandı
+
+[SON — ~1 saat]
+Agent I (DOCX derleme)
+  Önkoşul: CW-0..9 hepsi tamamlandı
 ```
 
-**Toplam süre tahmini:** 4-6 saat lokal işlem (paralel ile)
+**Toplam tahmini süre:** 8-12 saat (gece boyunca lokal, Task Scheduler ile)
 
 ---
 
 ## 4. Paralel çalışma stratejisi
 
-### 4.1 Paralel başlatma (VS Code'da)
+### Task tool ile subagent başlatma
 
-**Yöntem 1: Birden fazla VS Code chat sekmesi**
-- Sekme 1: Agent A
-- Sekme 2: Agent B
-- Sekme 3: Agent C
-- Sekme 4: Agent D
-- ...
-
-Her sekme bağımsız bir Claude Code instance. Birbirini bilmezler ama **aynı dosya sistemine** yazarlar. Orchestrator (Agent E) sentezler.
-
-**Yöntem 2: Tek Claude Code, Task tool ile alt-agent**
 ```
-"Aşağıdaki 4 agent'ı paralel başlat:
-Task: Agent A — phases/ güncelleme. Prompt: agents/agent-A-phases-update.md oku.
-Task: Agent B — SAÜ stil. Prompt: agents/agent-B-sau-style.md oku.
-..."
+# Master prompt içinde (CLAUDE-CODE-ORCHESTRATION.md'den kopyala):
+
+Task("Agent K", prompt="agents/agent-K-sau-kilavuz-reader.md oku, sau-kilavuz-ozeti.md yaz")
+Task("Agent A", prompt="agents/agent-A-phases-update.md oku, phases/ güncelle")
+Task("Agent B", prompt="agents/agent-B-sau-style.md oku, sau-thesis-style-guide.md yaz")
+Task("Agent C", prompt="agents/agent-C-excel-inventory.md oku, excel-inventory-and-pivots.md yaz")
+Task("Agent D", prompt="agents/agent-D-viz-catalog.md oku, figure-catalog-mapping.md yaz")
+Task("Agent F", prompt="agents/agent-F-literature.md oku, citations-log-v2.md yaz")
+Task("Agent G", prompt="agents/agent-G-eco-methodology.md oku, UMBERTO-ECO-METODOLOJI.md güncelle")
+Task("Agent J", prompt="agents/agent-J-scheduler.md oku, SCHEDULER-SETUP.md güncelle")
 ```
 
-Bu yöntem Claude Code'un kendi **subagent** özelliğini kullanır (ECC plugin'inin sağladığı). Her subagent isolated context'te çalışır, sonuç ana context'e döner.
+### Dosya yazma çakışması önlemi
 
-**Önerim: Yöntem 2** (Task tool) çünkü:
-- Tek konsol, tek log
-- Orchestrator otomatik tetiklenir
-- Manuel sekme değiştirmeye gerek yok
+Her agent **kendi dosyasına** yazar. `06-FIGURE-TABLE-CATALOG.md` için:
+- Agent C → `06-FIGURE-TABLE-CATALOG.md`'ye T-NNN satırları ekler (append)
+- Agent D → `06-FIGURE-TABLE-CATALOG.md`'ye S-NNN satırları ekler (append)
+- COORDINATOR tutarlılığı kontrol eder
 
-### 4.2 Eş zamanlı dosya yazma çakışmaları
+### Model atama
 
-Sorun: İki agent aynı dosyaya yazmak isteyebilir (ör. `06-FIGURE-TABLE-CATALOG.md` hem Agent C hem Agent D yazmak ister).
-
-Çözüm:
-- Her agent **kendi alt-dosyasını** yazar:
-  - Agent C → `06-FIGURE-TABLE-CATALOG-tables.md`
-  - Agent D → `06-FIGURE-TABLE-CATALOG-figures.md`
-- Orchestrator (Agent E) bunları **birleştirir** → `06-FIGURE-TABLE-CATALOG.md`
-
-### 4.3 Git çakışmaları
-
-Her agent **kendi branch'inde** çalışır:
-```
-git checkout -b agent-A-phases-update
-git checkout -b agent-B-sau-style
-...
-```
-
-Orchestrator (Agent E) bunları **squash merge** eder → `thesis-writing` ana branch.
+`MULTI-MODEL-CONFIG.md` dosyasına bak. Her agent frontmatter `model:` belirliyor.
+Master session → Opus 4.7. Subagent'lar → `$env:CLAUDE_CODE_SUBAGENT_MODEL = "claude-sonnet-4-6"`.
 
 ---
 
-## 5. Onay kuralları (Kemal müdahalesi olmadan)
+## 5. Onay kuralları (AUTONOMOUS mod)
 
-> **Kural:** Kemal sabaha kadar uyuyor olabilir. Agent'lar onay almadan ilerlemeli ama **hata yapmamalı**.
+**Yol α aktif — hoca cevabı beklenmez.**
 
 ### Otomatik (onay gerektirmez)
 
-✅ Yeni MD dosyası oluşturma
-✅ Mevcut MD dosyasını düzenleme (eski versiyon `_archive/`'e taşınır)
-✅ `06-FIGURE-TABLE-CATALOG.md` gibi katalog dosyalarına satır ekleme
-✅ Skill rehberi v2 oluşturma (eski v1 silinmez)
-✅ Git commit + push **lokal branch'e** (ana branch'e değil)
-✅ Pipeline çıktılarını okuma (read-only)
+- Yeni MD dosyası oluşturma
+- Mevcut MD dosyasına ekleme/düzeltme
+- Katalog dosyalarına (06-FIGURE-TABLE-CATALOG.md) satır ekleme
+- Skill rehberi güncelleme
+- Git commit + push (thesis-batch-merge branch)
 
-### Onay zorunlu (Kemal sabah görür, onaylar)
+### Otomatik ama loglanır (COORDINATOR'a bildir)
 
-⛔ Pipeline yeniden çalıştırma (PFAZ yeniden eğitim)
-⛔ `aaa2.txt` veri değişikliği
-⛔ `pfaz_status.json` değişikliği
-⛔ Ana branch'e (`thesis-writing`) doğrudan push
-⛔ Tezin yapısal kararı (4-bölüm mü 7-bölüm mü) — hoca cevabı bekleniyor
-⛔ Sprint 18 başlatma (Schmidt eklenmesi)
+- Sayısal değer güncellemesi (kanon §4 ile uyumlu ise)
+- Chapter Writer çıktısındaki atıf ekleme/düzenleme
+- Bölüm yapısı küçük değişikliği (yeni alt başlık)
 
-### Onay isteme yöntemi
+### Kemal onayı zorunlu
 
-Agent karar gereken bir noktaya gelirse:
-1. **Bekleme dosyası** oluşturur: `docs/thesis-toolkit/pending-decisions/PD-YYYY-MM-DD-N.md`
-2. Sorularını yazar + olası varyantları sunar
-3. **Default eylemi** belirler (varsayılan tercih)
-4. Default'a göre ilerler ama not düşer
-5. Kemal sabah `pending-decisions/` dizinini kontrol eder
+- Pipeline yeniden çalıştırma (PFAZ)
+- Ana branch'e push (thesis-writing → sadece thesis-batch-merge'e push)
+- Sprint 18-mini başlatma
+- `aaa2.txt` değişikliği
+- DOCX → tez-FINAL.docx adlandırma (draft yerine)
+
+### Bekleme dosyası protokolü
+
+Karar gerekince:
+```
+docs/thesis-toolkit/pending-decisions/PD-2026-05-22-N.md
+```
+Agent devam eder, Kemal sabah okur.
 
 ---
 
-## 6. Çelişki tespit + orchestrator raporu
+## 6. Çelişki tespit + COORDINATOR
 
-Agent E (Orchestrator), tüm agent çıktılarını okuyup şunları kontrol eder:
+### COORDINATOR'ın sayısal kontrol listesi
 
-1. **Sayısal çelişki:** Agent A "267 çekirdek" diyor, Agent C "266 çekirdek" diyorsa hata.
-2. **Atıf çelişkisi:** Agent F "Yuan 2021 DOI doğrulandı" diyor, Agent CHAPTER-WRITER farklı DOI kullanıyorsa hata.
-3. **Sürüm çelişkisi:** Agent A faz md'leri Sprint 17 sayılarıyla, Chapter Writer Sprint 14 sayılarıyla yazıyorsa hata.
-4. **Dosya konum çelişkisi:** İki agent aynı dosyaya yazmış mı?
+Her CW çıktısında şu sayıları THESIS-RESEARCH-NOTES.md §4 ile karşılaştırır:
 
-Çıktı: `ORCHESTRATOR_REPORT_YYYY-MM-DD.md` şu yapıda:
+| Sayı | Beklenen | Sorun türü |
+|---|---|---|
+| MM val R² | 0,8379 | Virgül formatı + değer |
+| MM test R² | 0,7834 | — |
+| QM ensemble R² | 0,8886 | "0.9794" eski değer riski |
+| MM ensemble R² | −3,1821 | Negatif işaret kritik |
+| ANOVA p | 0,0015 | — |
+| AutoML AI | 49/62 = %79 | Paydayı da kontrol et |
+| n çekirdek | 267 | Tek başına 267 riski — "odd-odd" ekle |
 
+### Çelişki tipleri
+
+1. **Sayısal çelişki:** Eski değer (0.9794) vs yeni (0,8886)
+2. **Odd-odd eksikliği:** "267 çekirdek" → "267 odd-odd çekirdek" eksik
+3. **Atıf formatı:** SAÜ-IEEE vs başka format
+4. **Bölüm tutarsızlığı:** CW-3 ile CW-6 çelişen metodoloji iddiası
+
+### Raporlama
+
+`COORDINATOR_REPORT.md` her kontrol turunda güncellenir:
 ```markdown
-# Orchestrator Raporu — YYYY-MM-DD HH:MM
-
-## 1. Tamamlanan agent'lar
-- [x] Agent A: 12 phase md güncelledi (commit abc1234)
-- [x] Agent B: 14 SAÜ tez analiz, çıktı yazıldı
-...
-
-## 2. Çelişki tespit
-- ⚠ Çelişki #1: Agent A "267 çekirdek" / Agent C "266"
-  - Kök neden: ...
-  - Önerim: ...
-
-## 3. Tamamlanamadı / bekleyen
-- [ ] Agent F: 2 kaynak indirilemedi (DOI hatası: ...)
-
-## 4. Pending decisions (Kemal'in onayı gerekli)
-- PD-2026-05-22-01: ...
-
-## 5. Otomatik düzeltilen
-- 23 sayısal hata düzeltildi (yanlış 18-sheet → 25-sheet)
-
-## 6. Önerilen sonraki adım
-- ...
+## Kontrol Turu N — HH:MM
+- CW-3 Yöntem: 15/15 sayı ✅ | Atıf ✅ | Odd-odd ✅
+- CW-5 Bulgular: 12/15 sayı ⚠ | MM ensemble -3.18 doğru ama virgül hatası
+  → Düzeltme: CW-5'e bildir, "−3,1821" yaz
 ```
 
 ---
 
-## 7. Skill ve agent kullanımı (ECC + superpowers)
+## 7. Hata durumları + recovery
 
-Her agent prompt'unda **hangi skill/agent'i çağıracağı** açıkça yazılı. Genel kurallar:
-
-### Skill öncelikleri
-1. **academic-shield (Mod B):** Tez metni yazımında ZORUNLU. AI izi temizleme + SAÜ format.
-2. **academic-writing-pro:** Bölüm bölüm yazımda destek (Fen/Müh profili).
-3. **literature-review:** Agent F'in iç pipeline'ı (5-aşama tarama).
-4. **humanizer:** SADECE son pass. Tek mesajda iki kez kullanma.
-5. **superpowers:writing-plans:** Karmaşık bölüm öncesi plan.
-6. **superpowers:verification-before-completion:** Her agent çıktısının son kontrolü.
-
-### ECC agent öncelikleri (Task tool ile)
-- `code-explorer` — pipeline kodunu anlama (Agent A için)
-- `python-reviewer` — kod örneği üretilirse
-- `code-reviewer` — son pass
-- `comment-analyzer` — eski dökümanlarda kalmış yorum/notları temizleme
-
-### Çakışma çözümü (RESEARCH-NOTES'ta da yazılı)
-- `superpowers:code-reviewer` ≠ `everything-claude-code:code-reviewer`
-- Her zaman **prefix ile çağır**
-
-### Skill aktivasyon mekaniği (Claude Code'da)
-```
-Kullanıcı: "Bölüm 3 Yöntem yazımına başla. academic-shield Mod B kullan, 
-            superpowers:writing-plans ile plan yap, 
-            sonra writing-plans çıktısı üzerinden yaz."
-            
-Claude Code: [skill auto-discovery yapar, sırayla başlatır]
-```
+| Hata | Recovery |
+|---|---|
+| Agent crash | Diğerleri devam, Orchestrator işaretler, Kemal tek agent yeniden başlatır |
+| API kota bitti | Scheduler (Agent J) bekler, yenileme saatinde devam |
+| DOI doğrulanamadı | missing-dois.md'ye yaz, Kemal manuel |
+| Dosya çakışması | Git diff kontrol, manuel merge (Kemal) |
+| CW çıktısında yanlış sayı | COORDINATOR düzeltme talebi gönderir → CW yeniden çalışır |
+| Agent I DOCX hatası | Pandoc log kontrol, python-docx fallback dene |
 
 ---
 
-## 8. Hata durumları + recovery
+## Versiyonlama
 
-### Hata 1: Bir agent crash etti
-- Diğer agent'lar bağımsız çalışmaya devam eder
-- Orchestrator raporda işaretler
-- Kemal sabah ilgili agent'ı yeniden başlatır (idempotent prompt)
-
-### Hata 2: API kotası bitti
-- Claude Code otomatik bekleme moduna geçer
-- Scheduler (Agent J) kotanın yenileneceği saati hesaplar
-- Saat geldiğinde otomatik devam
-
-### Hata 3: Dosya yazma çakışması
-- Git rebase ile çözülür (otomatik)
-- Çözülemezse pending-decision olarak işaretlenir
-
-### Hata 4: DOI doğrulama başarısız (Agent F)
-- 3 alternatif kaynaktan dene (arXiv → OpenAlex → Sci-Hub)
-- Hepsi başarısızsa kaynağı `citations-log-v2.md`'ye "❌ doğrulanamadı" notuyla yaz
-- Kemal sabah manuel kontrol eder
+| Versiyon | Tarih | Değişiklik |
+|---|---|---|
+| v1.0 | 2026-05-21 | İlk oluşturma — 11 agent, tek CHAPTER-WRITER |
+| v2.0 | 2026-05-21 | 23 agent, hibrit 4-grup, Agent K + COORDINATOR, AUTONOMOUS mod, DOCX çıktı (Sonnet 4.6 revize) |
 
 ---
 
-*Sistem v1.0 | 2026-05-21*
+*PARALLEL-AGENTS-SYSTEM v2.0 | 2026-05-21 | 23 agent | Hibrit 4-grup | AUTONOMOUS*

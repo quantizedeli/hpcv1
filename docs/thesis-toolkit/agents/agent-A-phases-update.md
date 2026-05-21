@@ -1,5 +1,13 @@
 # AGENT A — phases/ ve eski dokümanları güncelle
 
+---
+model: sonnet
+agent_id: A
+group: support
+priority: 1
+depends_on: []
+---
+
 > **Görev tipi:** Sayısal düzeltme + Sprint 17 senkronizasyon
 > **Tahmini süre:** 30-45 dk
 > **Bağımsız:** Diğer agent'ları beklemiyor

@@ -26,9 +26,11 @@
 | Sprint 13 | `sprint-13-final.md` | Codex audit + tez plani (BUG-85..99): PIPESTATUS fix, run_all RuntimeError, optuna/lightgbm REQUIRED, strict_truba, PFAZ2 fail→PFAZ3 skip, MC random_state, RobustnessTester aktif, PFAZ12 BootstrapCI+ANFIS, PFAZ5 AI_vs_ANFIS sheet, automl_trials_details.xlsx, KURAL 29-33 | KRITIK | **TAMAMLANDI** 2026-05-14 |
 | Sprint 14 | `sprint-14-pfaz10-rewrite-plan.md` | PFAZ10 rewrite (MM/QM odakli, 6 bolum, LaTeX-PDF) | YUKSEK | **TAMAMLANDI** 2026-05-14 |
 | Sprint 15 | `sprint-15-truba-kriz-ve-iyilestirme.md` | TRUBA kriz yonetimi: BUG-101..108 + KURAL 34..40. Resume bozuk (54k model yeniden egitildi), feature seti kalite haritasi, DNN/LGB/CB/SVR cikar, 9 iyi FS, S80+vanilla+NoScaling, config 50->20. Is hacmi 360k -> 1440 (~250x). 10 tezsel bulgu (anomali cikarmak performans dusurur, B2E+S kritik). | KRITIK | **TAMAMLANDI** 2026-05-20 |
-| Sprint 16 | `sprint-16-son-sprint.md` | SON SPRINT: BUG-109 dokumante (kasitli tasarim karari, kod yorum), BUG-110 fix (ExcelStandardizer utils/'e tasindi, soft circular import kirildi), KURAL 41-42, Sprint 15 audit raporu, TRUBA submit checklist. KAPSAMLI QA: 25/25 test gecti. **BU SON SPRINTTIR.** | KRITIK | **TAMAMLANDI** 2026-05-20 |
+| Sprint 16 | `sprint-16-son-sprint.md` | SON SPRINT: BUG-109 dokumante (kasitli tasarim karari, kod yorum), BUG-110 fix (ExcelStandardizer utils/'e tasindi, soft circular import kirildi), KURAL 41-42, Sprint 15 audit raporu, TRUBA submit checklist. KAPSAMLI QA: 25/25 test gecti. | KRITIK | **TAMAMLANDI** 2026-05-20 |
+| Sprint 17 | `sprint-17-final.md` | Lokal entegrasyon: BUG-111..131 (PFAZ10 path fix, headerless CSV, PFAZ7 ensemble, PFAZ12 stats). KURAL 43-50. PFAZ10 read=11/fallback=0. Tez altyapısı: THESIS-RESEARCH-NOTES.md + Bölüm 1-2 + agent sistem (Opus 4.7). 942 PFAZ4 kombinasyon, QM ensemble R²=0.8886, MM ensemble R²=-3.18 (keşif). | KRITIK | **TAMAMLANDI** 2026-05-21 |
+| Sprint 18-mini | `sprint-18-mini-automl-multiseed.md` | AutoML multiseed doğrulama: seed 42/123/456 (Bouthillier 2021). PFAZ13+PFAZ6/8/10 tetiklenir. Snapshot bozmaz. Yan dizin: hpcv1_outputs_multiseed/. | ORTA | **OPSİYONEL** (22 Mayıs teslim sonrası) |
 
-**Uygulama sırası:** Sprint 1-13 TAMAMLANDI. **TRUBA AKMAYA HAZIR.** Acik adaylar (TRUBA sonrasi): v10 sync (BUG-65..99, notlar `docs/thesis-toolkit/v10-todo.md`), PFAZ10 rewrite (Sprint 14 plan: `sprint-14-pfaz10-rewrite-plan.md`), tez sonrasi PFAZ11.
+**Uygulama sırası:** Sprint 1-17 TAMAMLANDI. **YOL α AKTİF** (22 Mayıs teslim, mevcut snapshot). Sprint 18-mini opsiyonel (multiseed doğrulama, deadline sonrası). Acik: v10 sync (`v10-todo.md`), PFAZ11 (tez sonrası).
 
 ---
 

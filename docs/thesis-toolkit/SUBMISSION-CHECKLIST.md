@@ -337,3 +337,38 @@ Tezin tamamlanması **mükemmellik değil**, **teslim edilebilir kalite**dir.
 ---
 
 *v1.0 | 2026-05-21 | SAÜ Fen Bilimleri Enstitüsü teslim checklist*
+
+---
+
+## v2.0 Eklentisi — DOCX + Multiseed Kontroller (Sonnet 4.6 güncelleme)
+
+### DOCX Kontrol (LaTeX yerine)
+
+- [ ] `thesis/output/tez-draft-YYYYMMDD.docx` mevcut
+- [ ] SAÜ Word şablonu stilleri korunmuş (Heading1, Heading2, Normal)
+- [ ] Türkçe karakterler doğru (ç, ş, ğ, ü, ö, ı)
+- [ ] Sayfa numaralandırma: ön sayfalar Romen (i, ii...), ana metin Arap (1, 2...)
+- [ ] Şekiller listesi otomatik (Word içindekiler tablosu)
+- [ ] Tablolar listesi otomatik
+- [ ] Kaynakça [1]-[N] numaralandırması sıralı
+- [ ] Tüm şekil/tablo referansları metin içinde var (Şekil 5.3, Tablo 4.1...)
+- [ ] DOCX dosya boyutu < 30 MB
+
+### Sayısal Tutarlılık (THESIS-RESEARCH-NOTES.md §4 ile)
+
+- [ ] MM ensemble R² = **−3,1821** (negatif işaret, virgüllü)
+- [ ] QM ensemble R² = **0,8886**
+- [ ] QM test R² = **0,2313** (düşük test, uyarı ile)
+- [ ] ANOVA p = **0,0015**
+- [ ] AutoML AI = **49/62 = %79**
+- [ ] n = **267 odd-odd çekirdek** (her yerde "odd-odd" ekli)
+
+### Sprint 18-mini Kontrol (teslim sonrası — opsiyonel)
+
+- [ ] `hpcv1_outputs_multiseed/` dizini oluşturuldu
+- [ ] Seed 42, 123, 456 için PFAZ13 çalıştırıldı
+- [ ] Sonuçlar `combined_report.xlsx`'te
+- [ ] §5.13 multiseed bölümü gerçek sayılarla güncellendi
+- [ ] Bouthillier 2021 [X] kaynakçaya eklendi
+
+*v2.0 ek | 2026-05-21 | DOCX + multiseed | Sonnet 4.6*

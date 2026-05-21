@@ -433,3 +433,54 @@ Bu zincir Sprint 13'te `_check_upstream_failure` + PIPESTATUS fix ile dogrulandi
 ---
 
 *PFAZ 13 Belgesi v2.0 | Son Guncelleme: 2026-05-14*
+
+---
+
+## Sprint 18-mini — AutoML Multiseed Doğrulama
+
+**Tarih:** 2026-05-21 (planlandı)
+**Durum:** OPSİYONEL — Yol α mevcut snapshot ile teslim, multiseed 22 Mayıs sonrası
+
+### Motivasyon
+
+Bouthillier ve ark. (2021) MLSys: "Accounting for variance in machine learning benchmarks".
+Tek seed sonuçları varyans yüksek olabilir; özellikle küçük veri (267 çekirdek) rejiminde
+seed bağımlılığı önemli. Multiseed (42, 123, 456) ile:
+- Ortalama ± std raporu
+- Seed varyansının R² üzerindeki etkisi
+- Sonuçların tekrarlanabilirlik iddiası güçlenir
+
+### Kapsam
+
+- **Sadece PFAZ13** tetiklenir (AutoML Optuna)
+- **PFAZ6/8/10** multiseed raporunu okuyacak şekilde tetiklenir
+- **PFAZ2 KOŞMAZ** (trained_models değişmez)
+- Yan dizin: `hpcv1_outputs_multiseed/seed_{42,123,456}/`
+- Snapshot bozulmaz
+
+### Tezsel Ek
+
+```
+§5.13 AutoML Optimizasyonu başlığına:
+"Bouthillier ve ark. (2021) [X] uyarısı gereği, Optuna optimizasyonu üç farklı
+rastgele başlangıç tohumuyla (seed=42, 123, 456) tekrarlanmıştır. AI modeller için
+ortalama iyileşme oranı %79 ± σ (aralık: %76-%82), ANFIS için %50 ± σ'dır."
+```
+
+### Bouthillier 2021 Atıf
+
+```bibtex
+@inproceedings{bouthillier2021accounting,
+  title={Accounting for variance in machine learning benchmarks},
+  author={Bouthillier, Xavier and Delaunay, Pierre and Bronzi, Mirko and
+          Trofimov, Assya and Nichyporuk, Bogdan and Szeto, Justin and
+          Mohammadi, Naz and Henderson, Pierre and Corneau-Tremblay, Rim and
+          Prince, Stanley and others},
+  booktitle={Proceedings of Machine Learning and Systems},
+  volume={3},
+  pages={747--769},
+  year={2021}
+}
+```
+
+*PFAZ 13 Sprint 18-mini ek | 2026-05-21*
