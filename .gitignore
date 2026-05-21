@@ -85,6 +85,10 @@ visualizations/
 !thesis/_data_snapshot/**/*.xlsx
 !thesis/_data_snapshot/**/*.csv
 
+# SAÜ tez format — referans kılavuz + örnek tezler
+!saü tez format/**/*.pdf
+!saü tez format/**/*.docx
+
 # LaTeX
 *.aux
 *.log
