@@ -34,3 +34,12 @@
 ---
 
 *[CLAUDE.md](../CLAUDE.md) · [PLAYBOOK.md](../PLAYBOOK.md) · [Ana İndeks](../INDEX.md)*
+
+
+## v2.0 Skill'leri (2026-05-21, tez yazımı için eklendi)
+
+- `academic-shield-v2.md` — SAÜ tez stiliyle genişletilmiş, odd-odd nükleer fizik bağlamına ayarlı (AI-iz temizleme Mod B)
+- `academic-writing-pro-v2.md` — Fen Bilimleri tez yazımı, bölüm bazlı ses + SAÜ-IEEE atıf disiplini
+- `humanizer-thesis-mode.md` — Tez-spesifik humanizer (SON pass, tek kullanım)
+
+Versiyon stratejisi: v1 dosyaları (mevcut akademik kullanım) silinmedi, v2 paralel yüklü. Tez bağlamında v2 tercih edilir.
