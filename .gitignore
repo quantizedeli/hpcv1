@@ -81,6 +81,9 @@ visualizations/
 *.csv
 !PFAZ7_Ensemble_Results.xlsx
 !PFAZ7_Ensemble_Results.csv
+# Tez snapshot — donmuş tez veri çıktıları commit edilir
+!thesis/_data_snapshot/**/*.xlsx
+!thesis/_data_snapshot/**/*.csv
 
 # LaTeX
 *.aux

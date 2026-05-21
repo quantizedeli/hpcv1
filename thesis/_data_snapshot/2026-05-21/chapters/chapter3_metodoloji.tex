@@ -1,0 +1,24 @@
+% Bolum 3: Yontem -- Sprint 14 REWRITE
+\chapter{Yontem}
+\label{ch:yontem}
+
+\section{Veri Seti}
+Bu calismada Stone (2005) derlemesi ve guncelleyici tablolarindan (2016, 2019) elde edilen 267 izotoplik bir veri seti kullanilmaktadir. Her bir kayit; proton sayisi (Z), notron sayisi (N), kutle numarasi (A), spin (J), parite ve deneysel olarak olculen MM ile QM degerlerini icermektedir.
+
+\section{Ozellik Muhendisligi}
+Ham 12 sutunlu veri, fizik tabanli ozellik mhendisligi katmaniyla 44 ozellige genisletilmektedir. SEMF (Bethe-Weizsacker) terimleri (hacim, yuzey, Coulomb, asimetri, ciftlenme), nukleer yaricap $R = R_0 A^{1/3}$, notron ve proton ayrilma enerjileri $S_n, S_p$, kabuk model ozellikleri (magic\_character, $d_{Z,\mathrm{magic}}$, $d_{N,\mathrm{magic}}$), deformasyon parametresi $\beta_2$ ve Schmidt moment degerleri girdi vektorune dahil edilir. Bu ozellikler sihirli sayi (2, 8, 20, 28, 50, 82, 126) cevresindeki suremsizlikleri modele dogrudan tanitir; aksi takdirde standart makine ogrenmesi algoritmalari yerel sureklilik varsayimi nedeniyle bu bolgelerde sistematik hata yapacaktir.
+
+\section{Yapay Zeka Modelleri}
+Alti makine ogrenmesi algoritmasi sistematik olarak karsilastirilmistir: Random Forest (RF), XGBoost, LightGBM, CatBoost, Support Vector Regression (SVR) ve Derin Sinir Aglari (DNN). Toplam 50 konfigurasyon (20 RF + 15 XGBoost + 15 DNN) ve uc varsayilan model (LightGBM, CatBoost, SVR) 848 farkli veri seti varyaninda egitilmistir. Model kabul kriteri olarak cift R\textsuperscript{2} filtresi uygulanmistir: $\mathrm{val}\_R^2 \geq 0.5$, $\mathrm{cv}\_R^2 \geq 0.0$ ve $\mathrm{train}\_R^2 - \mathrm{cv}\_R^2 < 0.6$ esiklerini saglayan modeller kaydedilmistir. Bu filtre asiri uyumun erken tespitini saglar (Shang ve ark., 2022; Utama ve ark., 2016).
+
+\section{ANFIS Modeli}
+Birinci dereceden Takagi-Sugeno ANFIS yapisi, dort uyelik fonksiyonu tipi (ucgen, Gauss-2, Gauss-3, Bell) ve iki baslangic stratejisi (grid partitioning, K-Means tabanli subtractive clustering) kombinasyonunda sekiz farkli konfigurasyon olarak uygulanmistir. Hibrit ogrenme algoritmasi olarak en kucuk kareler tahmini (EKKT) konsekant parametrelerin kapali form cozumunu, L-BFGS-B optimizasyonu ise premis parametrelerinin gradyan tabanli iyilestirmesini yapar.
+
+\section{Adaptif Dataset Secimi}
+ANFIS egitiminde tier tabanli adaptif veri seti secimi kullanilmistir: PFAZ02 R\textsuperscript{2} sonuclarina gore Top ($R^2 \geq 0.90$), Mid ($0.80 \leq R^2 < 0.90$) ve Low ($R^2 < 0.80$) katmanlari belirlenip her bir hedef icin Top=50, Mid=50, Low=100 olmak uzere 200 veri seti secilmistir. Kotalarin doldurulamadigi durumlarda eksik kapasite round-robin esasiyla diger katmanlara dagitilarak hedef secim sayisi garanti altina alinir.
+
+\section{Ensemble Yontemler}
+Bireysel model performansini asmak amaciyla dort agirlikli oylama (Simple, WeightedR\textsuperscript{2}, WeightedRMSE, WeightedInvError) ve dort yiglama varyanti (Ridge, Lasso, RF, GBM meta-modelleri) karsilastirilmistir. Yiglama yontemi out-of-fold (OOF) tahminler uretmek icin 5-katli capraz dogrulama kullanir; bu sayede meta-model egitim setine hic dokunmamis tahminlerle egitilir.
+
+\section{Istatistiksel Dogrulama}
+Model karsilastirmasi paired t-test ve Wilcoxon signed-rank test ile yapilir. Etki buyuklugu Cohen's d ile olculur; $\alpha = 0.05$ anlamlilik esigi uygulanir. Belirsizlik niceleme K=1000 Monte Carlo Bootstrap ile gerceklestirilir; tum modeller icin %95 guven aralig $[P_{2.5}, P_{97.5}]$ yuzdelik dilim yontemiyle raporlanir (Efron ve Tibshirani, 1993). MC Dropout DNN modelleri icin 100 ornek ile uygulanir (Gal ve Ghahramani, 2016).
