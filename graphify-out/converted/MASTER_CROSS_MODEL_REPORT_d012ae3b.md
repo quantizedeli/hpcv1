@@ -1,0 +1,50 @@
+<!-- converted from MASTER_CROSS_MODEL_REPORT.xlsx -->
+
+## Sheet: AI_vs_ANFIS_Comparison
+| Dataset_Name | Target | Nucleus_Count | Scenario | Feature_Code | NoAnomaly | AI_Best_Model | AI_Val_R2 | AI_Test_R2 | AI_Val_RMSE | AI_R2_Category | ANFIS_Config | ANFIS_MF_Type | ANFIS_Method | ANFIS_N_Rules | ANFIS_Val_R2 | ANFIS_Test_R2 | ANFIS_Val_RMSE | ANFIS_R2_Category | ANFIS_N_Outliers | ANFIS_Cleaned | Delta_Val_R2 | Winner |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MM_150_S80_AZSB2E_NoScaling_Random | MM | 150 | S80 | AZSB2E | No | XGBoost/XGB_029 | 0.6335144639015198 | 0.7078073620796204 | 1.073804259300232 | Low (0.5-0.7) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| MM_150_S80_AZSB2E_NoScaling_Stratified | MM | 150 | S80 | AZSB2E | No | XGBoost/XGB_030 | 0.752181351184845 | 0.03017354011535645 | 0.7098549604415894 | Medium (0.7-0.85) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| MM_150_S80_AZSBEPA_NoScaling_Random | MM | 150 | S80 | AZSBEPA | No | RF/RF_012 | 0.4145311640692736 | 0.5689272514684736 | 1.079395003042598 | Poor (0-0.5) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| MM_150_S80_AZSBEPA_NoScaling_Stratified | MM | 150 | S80 | AZSBEPA | No | RF/RF_012 | 0.6510847863349702 | 0.5777020046494481 | 1.107713620709609 | Low (0.5-0.7) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| MM_150_S80_AZSMCB2E_NoScaling_Random | MM | 150 | S80 | AZSMCB2E | No | XGBoost/XGB_033 | 0.7405489683151245 | 0.8275694251060486 | 0.6766971945762634 | Medium (0.7-0.85) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| MM_150_S80_AZSMCB2E_NoScaling_Stratified | MM | 150 | S80 | AZSMCB2E | No | RF/RF_015 | 0.5335259626409239 | 0.6352246538500368 | 1.368944588903367 | Low (0.5-0.7) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| MM_150_S80_AZSMCBEPA_NoScaling_Random | MM | 150 | S80 | AZSMCBEPA | No | XGBoost/XGB_025 | 0.7792735695838928 | 0.3271541595458984 | 0.8581867218017578 | Medium (0.7-0.85) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| MM_150_S80_AZSMCBEPA_NoScaling_Stratified | MM | 150 | S80 | AZSMCBEPA | No | RF/RF_013 | 0.6270313967183541 | 0.0400903640594753 | 1.078878362331079 | Low (0.5-0.7) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| MM_150_S80_AZSMC_NoScaling_Random | MM | 150 | S80 | AZSMC | No | RF/RF_005 | 0.4566450021797717 | 0.5130975356195522 | 1.284295879619411 | Poor (0-0.5) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| MM_150_S80_AZSMC_NoScaling_Stratified | MM | 150 | S80 | AZSMC | No | RF/RF_008 | 0.5375308196434854 | 0.14924693515531 | 0.963317875539493 | Low (0.5-0.7) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| MM_150_S80_AZSNNNP_NoScaling_Random | MM | 150 | S80 | AZSNNNP | No | XGBoost/XGB_021 | 0.2001456022262573 | 0.5966547727584839 | 1.463537693023682 | Poor (0-0.5) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| MM_150_S80_AZSNNNP_NoScaling_Stratified | MM | 150 | S80 | AZSNNNP | No | RF/RF_005 | 0.4292580091422956 | 0.325074662526245 | 0.8349199768480333 | Poor (0-0.5) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| MM_150_S80_AZS_NoScaling_Random | MM | 150 | S80 | AZS | No | RF/RF_001 | 0.7123142648626918 | 0.3266298817609979 | 0.9710976797689516 | Medium (0.7-0.85) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| MM_150_S80_AZS_NoScaling_Stratified | MM | 150 | S80 | AZS | No | RF/RF_015 | 0.02628258120831906 | 0.580959198316229 | 1.41671761732426 | Poor (0-0.5) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| MM_ALL_S80_AZSB2E_NoScaling_Random | MM | ALL | S80 | AZSB2E | No | RF/RF_004 | 0.5500919896707162 | 0.5361069188088267 | 1.238857967038908 | Low (0.5-0.7) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| MM_ALL_S80_AZSB2E_NoScaling_Stratified | MM | ALL | S80 | AZSB2E | No | RF/RF_004 | 0.5500919896707162 | 0.5361069188088267 | 1.238857967038908 | Low (0.5-0.7) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| MM_ALL_S80_AZSBEPA_NoScaling_Random | MM | ALL | S80 | AZSBEPA | No | XGBoost/XGB_025 | 0.5758613348007202 | 0.7080991268157959 | 1.235089778900146 | Low (0.5-0.7) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| MM_ALL_S80_AZSBEPA_NoScaling_Stratified | MM | ALL | S80 | AZSBEPA | No | XGBoost/XGB_025 | 0.5758613348007202 | 0.7080991268157959 | 1.235089778900146 | Low (0.5-0.7) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| MM_ALL_S80_AZSMCB2E_NoScaling_Random | MM | ALL | S80 | AZSMCB2E | No | XGBoost/XGB_021 | 0.4499842524528503 | 0.3075881004333496 | 1.294418931007385 | Poor (0-0.5) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| MM_ALL_S80_AZSMCB2E_NoScaling_Stratified | MM | ALL | S80 | AZSMCB2E | No | XGBoost/XGB_021 | 0.4499842524528503 | 0.3075881004333496 | 1.294418931007385 | Poor (0-0.5) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| MM_ALL_S80_AZSMCBEPA_NoScaling_Random | MM | ALL | S80 | AZSMCBEPA | No | RF/RF_001 | 0.5430592879074236 | 0.05374076026720753 | 1.303283592363058 | Low (0.5-0.7) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| MM_ALL_S80_AZSMCBEPA_NoScaling_Stratified | MM | ALL | S80 | AZSMCBEPA | No | RF/RF_001 | 0.5430592879074236 | 0.05374076026720753 | 1.303283592363058 | Low (0.5-0.7) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| MM_ALL_S80_AZSMC_NoScaling_Random | MM | ALL | S80 | AZSMC | No | XGBoost/XGB_030 | 0.7324596643447876 | 0.0239836573600769 | 0.8847923278808594 | Medium (0.7-0.85) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| MM_ALL_S80_AZSMC_NoScaling_Stratified | MM | ALL | S80 | AZSMC | No | XGBoost/XGB_030 | 0.7324596643447876 | 0.0239836573600769 | 0.8847923278808594 | Medium (0.7-0.85) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| MM_ALL_S80_AZSNNNP_NoScaling_Random | MM | ALL | S80 | AZSNNNP | No | XGBoost/XGB_030 | 0.8379260301589966 | 0.7834491729736328 | 0.8366574645042419 | Medium (0.7-0.85) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| MM_ALL_S80_AZSNNNP_NoScaling_Stratified | MM | ALL | S80 | AZSNNNP | No | XGBoost/XGB_030 | 0.8379260301589966 | 0.7834491729736328 | 0.8366574645042419 | Medium (0.7-0.85) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| MM_ALL_S80_AZS_NoScaling_Random | MM | ALL | S80 | AZS | No | XGBoost/XGB_024 | 0.7920801043510437 | 0.6957310438156128 | 0.846855878829956 | Medium (0.7-0.85) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| MM_ALL_S80_AZS_NoScaling_Stratified | MM | ALL | S80 | AZS | No | XGBoost/XGB_024 | 0.7920801043510437 | 0.6957310438156128 | 0.846855878829956 | Medium (0.7-0.85) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| QM_150_S80_AZB2EMCS_NoScaling_Random | QM | 150 | S80 | AZB2EMCS | No | XGBoost/XGB_025 | 0.3954476714134216 | 0.575302243232727 | 0.9528675079345703 | Poor (0-0.5) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| QM_150_S80_AZB2EMCS_NoScaling_Stratified | QM | 150 | S80 | AZB2EMCS | No | RF/RF_008 | 0.7354332830879179 | 0.895706995115967 | 0.6540164165894831 | Medium (0.7-0.85) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| QM_150_S80_AZSB2E_NoScaling_Random | QM | 150 | S80 | AZSB2E | No | XGBoost/XGB_025 | 0.7947949171066284 | 0.004973351955413818 | 0.5566601157188416 | Medium (0.7-0.85) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| QM_150_S80_AZSB2E_NoScaling_Stratified | QM | 150 | S80 | AZSB2E | No | RF/RF_017 | 0.7660026450015829 | 0.5575627586571642 | 0.83435079267338 | Medium (0.7-0.85) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| QM_150_S80_AZS_NoScaling_Random | QM | 150 | S80 | AZS | No | XGBoost/XGB_030 | 0.5866458415985107 | 0.8322998881340027 | 0.5694054365158081 | Low (0.5-0.7) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| QM_150_S80_AZS_NoScaling_Stratified | QM | 150 | S80 | AZS | No | RF/RF_004 | -0.01284441754415178 | 0.2771644531766619 | 1.800257539362222 | Failed (<0) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| QM_150_S80_ZB2EMCS_NoScaling_Random | QM | 150 | S80 | ZB2EMCS | No | XGBoost/XGB_028 | -1.093057155609131 | 0.1076839566230774 | 1.381606936454773 | Failed (<0) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| QM_150_S80_ZB2EMCS_NoScaling_Stratified | QM | 150 | S80 | ZB2EMCS | No | XGBoost/XGB_022 | -0.7898303270339966 | 0.7349339723587036 | 1.473657369613647 | Failed (<0) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| QM_ALL_S80_AZB2EBEA_Standard_Stratified_NoAnomaly | QM | ALL | S80 | AZB2EBEA | Yes |  |  |  |  |  | CFG_SubClust_5 | gaussian | subclust | 5 | 0.7932843899978992 | 0.2603281317635237 | 0.3242951086447503 | Medium (0.7-0.85) | 4 | 0 |  | ANFIS_Only |
+| QM_ALL_S80_AZB2EMCS_NoScaling_Random | QM | ALL | S80 | AZB2EMCS | No | XGBoost/XGB_025 | 0.5814027786254883 | 0.6702335476875305 | 0.9528661966323853 | Low (0.5-0.7) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| QM_ALL_S80_AZB2EMCS_NoScaling_Stratified | QM | ALL | S80 | AZB2EMCS | No | XGBoost/XGB_025 | 0.5814027786254883 | 0.6702335476875305 | 0.9528661966323853 | Low (0.5-0.7) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| QM_ALL_S80_AZSB2E_NoScaling_Random | QM | ALL | S80 | AZSB2E | No | RF/RF_012 | 0.9138132839432319 | 0.2313253005793274 | 0.3315278058337047 | Good (0.85-0.95) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| QM_ALL_S80_AZSB2E_NoScaling_Stratified | QM | ALL | S80 | AZSB2E | No | RF/RF_012 | 0.9138132839432319 | 0.2313253005793274 | 0.3315278058337047 | Good (0.85-0.95) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| QM_ALL_S80_AZS_NoScaling_Random | QM | ALL | S80 | AZS | No | RF/RF_001 | 0.6595183946631736 | -0.9549185589653655 | 0.9667139178819947 | Low (0.5-0.7) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| QM_ALL_S80_AZS_NoScaling_Stratified | QM | ALL | S80 | AZS | No | RF/RF_001 | 0.6595183946631736 | -0.9549185589653655 | 0.9667139178819947 | Low (0.5-0.7) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| QM_ALL_S80_ZB2EMCS_NoScaling_Random | QM | ALL | S80 | ZB2EMCS | No | RF/RF_012 | 0.604662069162557 | 0.8197723495108757 | 0.5938319529070458 | Low (0.5-0.7) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |
+| QM_ALL_S80_ZB2EMCS_NoScaling_Stratified | QM | ALL | S80 | ZB2EMCS | No | RF/RF_012 | 0.604662069162557 | 0.8197723495108757 | 0.5938319529070458 | Low (0.5-0.7) |  |  |  |  |  |  |  |  |  |  |  | AI_Only |

@@ -1,0 +1,6108 @@
+ 
+ 
+ 
+ 
+T.C. 
+SAKARYA ÜNİVERSİTESİ 
+FEN BİLİMLERİ ENSTİTÜSÜ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+TEK-A’LI 153-179Yb İZOTOPLARININ TABAN 
+DURUM MANYETİK MOMENTLERİNİN 
+ARAŞTIRILMASI 
+ 
+ 
+ 
+ 
+ 
+ 
+YÜKSEK LİSANS TEZİ 
+ 
+Öznur SARIBAŞ 
+ 
+ 
+ 
+ 
+ 
+Enstitü Anabilim Dalı 
+: 
+FİZİK 
+Tez Danışmanı 
+: 
+Doç. Dr. Emre TABAR 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Ağustos 2020 
+
+--- PAGE BREAK ---
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+BEYAN 
+ 
+ 
+Tez içindeki tüm verilerin akademik kurallar çerçevesinde tarafımdan elde edildiğini, 
+görsel ve yazılı tüm bilgi ve sonuçların akademik ve etik kurallara uygun şekilde 
+sunulduğunu, kullanılan verilerde herhangi bir tahrifat yapılmadığını, başkalarının 
+eserlerinden yararlanılması durumunda bilimsel normlara uygun olarak atıfta 
+bulunulduğunu, tezde yer alan verilerin bu üniversite veya başka bir üniversitede 
+herhangi bir tez çalışmasında kullanılmadığını beyan ederim. 
+ 
+ 
+ 
+Öznur SARIBAŞ 
+31.08.2020 
+
+--- PAGE BREAK ---
+ 
+ 
+i 
+ 
+ 
+ 
+ 
+TEŞEKKÜR 
+ 
+ 
+Yüksek lisans eğitimim boyunca değerli bilgi ve deneyimlerinden yararlandığım, her 
+konuda bilgi ve desteğini almaktan çekinmediğim, araştırmanın planlanmasından 
+yazılmasına kadar tüm aşamalarında yardımlarını esirgemeyen, teşvik eden, aynı 
+titizlikte beni yönlendiren değerli hocalarım Doç. Dr. Emre TABAR’a ve Doç. Dr. 
+Hakan YAKUT’a teşekkürlerimi sunarım. 
+ 
+Çalışmam boyunca bana yardımcı olan her türlü konuda desteğini, bilgisini 
+esirgemeyen Gamze HOŞGÖR’e, Elif KEMAH’a, Hüseynqulu QULIYEV’e, Osman 
+KAPTAN’a teşekkür ederim. 
+ 
+Hayatımın her alanında olduğu gibi lisansüstü eğitimim boyunca beni yalnız 
+bırakmayan, desteklerinin hissettiğim, varlıklarıyla güç veren, bana koşulsuz güvenen 
+aileme teşekkür ederim. 
+ 
+ 
+ 
+
+--- PAGE BREAK ---
+ 
+ 
+ii 
+ 
+ 
+ 
+ 
+İÇİNDEKİLER 
+ 
+ 
+TEŞEKKÜR .................................................................................................................    i 
+İÇİNDEKİLER ............................................................................................................   ii 
+SİMGELER VE KISALTMALAR LİSTESİ ...............................................................  iii 
+ŞEKİLLER LİSTESİ ...................................................................................................  iv 
+TABLOLAR LİSTESİ .................................................................................................   v 
+ÖZET............................................................................................................................  vi 
+SUMMARY ................................................................................................................. vii 
+ 
+BÖLÜM 1. 
+GİRİŞ ...........................................................................................................................   1 
+ 
+BÖLÜM 2. 
+TEK-A’LI DEFORME ÇEKİRDEKLERİN İÇİN KUAZİPARÇACIK FONON 
+NÜKLEER MODEL (QPNM) .....................................................................................   5 
+2.1. QPNM’in Tek-A’lı Deforme Çekirdeklerin Taban Durum Manyetik 
+Özelliklerine Uygulanması ........................................................................   8 
+2.2. Manyetik Moment ve Efektif Jiromanyetik Faktörler ................................ 13 
+ 
+BÖLÜM 3. 
+SAYISAL HESAPLAMALAR .................................................................................... 16 
+ 
+BÖLÜM 4. 
+SONUÇLAR ................................................................................................................ 33 
+ 
+KAYNAKLAR ............................................................................................................. 35 
+ÖZGEÇMİŞ ................................................................................................................. 41 
+
+--- PAGE BREAK ---
+ 
+ 
+iii 
+ 
+ 
+ 
+ 
+SİMGELER VE KISALTMALAR LİSTESİ 
+ 
+ 
+A 
+: Kütle numarası 
+a+(a) 
+: Parçacık üretme (yok etme) operatörü 
+α+ (α) 
+: Kuaziparçacık üretme (yok etme) operatörü 
+β 
+: Çekirdeğin Deformasyon parametresi 
+∆ 
+: Gap Parametresi 
+δ 
+: Ortalama Alan Potansiyelinin Deformasyon Parametresi 
+Yb 
+: İterbiyum 
+gs 
+: Spin jiromanyetik fakörü 
+gl 
+: Yörünge jiromanyetik faktörü 
+gseff. 
+: Efektif spin jiromanyetik faktörü 
+gR 
+: Dönme jiromanyetik faktörü 
+I 
+: Spin 
+K 
+: Toplam Açıcal Momentumun Simetri Eksenindeki İzdüşümü 
+KPM 
+: Kuliev- Pyatov Modeli 
+λ 
+: Kimyasal Potansiyel 
+π 
+: Parite 
+Q+(Q) 
+: Fonon üretme (yok etme) operatörü 
+QPNM 
+: Kuaziparçacık Fonon Nükleer Model 
+QTDA 
+: Kuaziparçacık Tamm-Dancoff Yaklaşımı 
+σ 
+: Spin Operatörü 
+µ 
+: Manyetik moment  
+ 
+ 
+
+--- PAGE BREAK ---
+ 
+ 
+iv 
+ 
+ 
+ 
+ 
+ŞEKİLLER LİSTESİ 
+ 
+ 
+Şekil 3.1. 167Yb çekirdeğinin teorik gK ve 
+.
+eff
+s
+s
+g
+g faktörlerinin κ’ya göre değişimi. ...   18 
+Şekil 3.2. (a) Korun Kπ=0+ uyarılmalarının 
+.
+eff
+s
+s
+g
+g faktöre katkısı. (b) 168Yb 
+çekirdeğinde Kπ=0+ uyarılmalarının 1 MeV enerji aralığında QRPA ile 
+hesaplanan toplam M1 gücü. ....................................................................   25 
+Şekil 3.3. 170Yb çekirdeğinde Iπ=1+ uyarılmalarının K=0 ve K=1 dallarına ait 
+seviye yoğunluğu. ....................................................................................   27 
+Şekil 3.4. (a) Korun Kπ=0+ uyarılmalarının 
+.
+z
+eff
+s
+s
+g
+g
+ faktöre katkısı. (b) Korun Kπ=1+ 
+uyarılmalarının 
+.
+eff
+s
+s
+g
+g
+
++
+faktöre katkısı. (c) 168Yb çekirdeğinde Kπ=0+ 
+uyarılmalarının 1 MeV enerji aralığında QRPA ile hesaplanan toplam 
+M1 gücü. (d) 168Yb çekirdeğinde Kπ=1+ uyarılmalarının 1 MeV enerji 
+aralığında QRPA ile hesaplanan toplam M1 gücü. ..................................   28 
+Şekil 3.5. 
+z
+eff
+s
+s
+g
+g, 
+eff
+s
+s
+g
+g
++
+, gK, a’nın q ve κ’ya bağlılığı. .........................................   29 
+Şekil 3.6. 171,177Yb çekirdeklerinde
+(
+)
+0
+K
+R
+b
+g
+g
+−
+, gR ve gK faktörlerin taban durum 
+manyetik momente katkısı.  .....................................................................   30 
+Şekil 3.7. 153-179Yb çekirdeklerinin farklı gR faktör değerleriyle elde edilen teorik 
+manyetik moment sonuçlarının deneysel verilerle karşılaştırılması. .......   31 
+ 
+ 
+
+--- PAGE BREAK ---
+ 
+ 
+v 
+ 
+ 
+ 
+ 
+TABLOLAR LİSTESİ 
+ 
+ 
+Tablo 3.1. Tek-A’lı 153-179Yb çekirdeklerinin taban durum hesaplamalarında 
+kullanılan taban durum Nilsson konfigürasyonları, Δn ve Δp çiftlenim 
+etkileşme sabitleri, deneysel manyetik moment değerleri (µden.), 
+p
+ ve 
+n
+ 
+kimyasal 
+potansiyelleri 
+ile 
+ortalama 
+alan 
+deformasyon 
+parametreleri (2).  ....................................................................................   17 
+Tablo 3.2. 153-179Yb çekirdeklerinin QPNM ile hesaplanan taban durum seviye 
+yapıları. Burada (
+)
+2
+Kv
+ij
+G
+’nın normalizasyon şartına katkısı 0.01’den 
+büyük olan seviyeler ile iki-kuaziparçacık (2qp) genliklerinin (
+'
+ss
+
+) 
+fonon dolga fonksiyonuna katkısı % 1.5’ten büyük olan seviyeler 
+alınmıştır. .................................................................................................   18 
+Tablo 3.3. Çalışmada ele alınan tek kütle numaralı çekirdekler için QPNM 
+kullanılarak hesaplanan taban durum 
+.
+eff
+s
+s
+g
+g ve 
+K
+g  değerlerinin 
+QTDA, KPM, SPM hesapları ve deneysel veriler ile karşılaştırılması.  ..   23 
+Tablo 3.4. 171,179Yb çekirdeklerinin QPNM model ile hesaplanan 
+z
+eff
+s
+s
+g
+g, 
+eff
+s
+s
+g
+g
++
+, 
+gK ve 
+(
+)
+0
+K
+R
+b
+g
+g
+−
+ faktörlerinin farklı modeller ile karşılaştırılması. ......   26 
+ 
+ 
+
+--- PAGE BREAK ---
+ 
+ 
+vi 
+ 
+ 
+ 
+ 
+ÖZET 
+ 
+ 
+Anahtar kelimeler: Tek-A, Deforme Çekirdek, Manyetik Moment, Spin Polarizasyon, 
+QPNM 
+Bu tez çalışmasında, periyodik tablonun nadir toprak bölgesinde yer alan tek A’lı 153-
+179Yb deforme çekirdeklerinin taban durumu manyetik özellikleri ve manyetik dipol 
+uyarılmaları QPNM (Kuaziparçacık Fonon Nükleer Model) bazında teorik olarak ilk 
+kez incelenmiştir. K=1/2 bir çekirdek içinde QPNM yöntem aracılığıyla hesaplama 
+yapılmıştır.  
+ 
+Taban durumlarına ait teorik iç manyetik moment (gK), efektif spin jiromanyetik faktör 
+(gseff.) ve manyetik moment (µ) değerleri deneysel verilerle karşılaştırılmış olup her 
+bir çekirdek için spin-spin etkileşme güç parametresi belirlenmiştir. QPNM 
+(Kuaziparçacık Fonon Nükleer Model) çerçevesinde yapılan hesaplamalar KPM 
+(Kuliev-Pyatov Metodu) ve QTDA (Kuaziparçacık Tamm-Dancoff Yaklaşımı) 
+modelleri ile de karşılaştırılmıştır. 
+ 
+ 
+
+--- PAGE BREAK ---
+ 
+ 
+vii 
+ 
+ 
+ 
+ 
+INVESTIGATIONS OF THE GROUND-STATE MAGNETIC 
+MOMENTS OF THE ODD-MASS 153-179Yb ISOTOPES 
+ 
+SUMMARY 
+ 
+ 
+Keywords: Odd-Mass, Deformed Nucleus, Spin-Flip, QPNM 
+In this thesis, the ground state magnetic properties and magnetic dipole excitations of 
+the single A 153-179Yb deformed nuclei located in the rare earth region of the periodic 
+table were theoretically investigated for this first time in tha framework of QPNM 
+(Quasiparticle Phonon Nuclear Model). K=1/2 is calculated in a core by the QPNM 
+method. 
+The theoretical values of the ground state magnetic properties such as intrinsic 
+magnetic moment (gK), effective spin gyromagnetic factor (gseff.) and magwntic 
+moment (µ) were compared with the available experimental data and the spin-spin 
+interaction parameter was determined for each nuclei under investigation. The results 
+of QPNM calculations were also compared with the results of KPM (Kuliev-Pyatov 
+Method) and QTDA (Quasiparticle Tamm-Dancoff Approximation). 
+
+--- PAGE BREAK ---
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+BÖLÜM 1. GİRİŞ 
+ 
+ 
+Atomik çekirdeklerin manyetik özellikler sergilediği 1924 yılında Pauli’nin nükleer 
+spin kavramını ortaya atmasından bu yana bilinmektedir [1]. 1930’lu yıllarda nötronun 
+keşfiyle birlikte çekirdeğin nötron-proton teorisinin önerilmesi, nükleer yapı 
+alanındaki öncü çalışmaların özellikle bu iki parçacığın [2-5] ve bazı hafif 
+çekirdeklerin [6-10] manyetik momentlerinin belirlenmesi üzerine yoğunlaşmasına 
+neden olmuştur. 1945 yılına kadar manyetik moment ölçümleri optik spektroskopi ya 
+da moleküler teknikler ile yapılmaktaydı [11]. 1946 yılında Purcell vd. [12] tarafından 
+nükleer manyetik rezonans tekniğine dayalı bir ölçüm metodunun önerilmesi ve takip 
+eden yıllarda farklı tekniklerin de geliştirilmesiyle birlikte nükleer moment ölçümleri 
+yeni bir ivme kazanmış oldu [11]. 1951 yılında ilk kez 111Cd çekirdeğinin kısa yarı 
+ömürlü uyarılmış durumlarının manyetik momenti ölçüldü [13]. 1958 yılında 
+Mossbauer tarafından geri tepmesiz rezonans soğurmanın keşfiyle [14] birlikte kısa 
+yarı ömürlü uyarılmaların ölçülmesine olanak sağlayan yeni bir teknik bulunmuş oldu 
+[15,16]. Özellikle 1957 yılında Roger Blin-Stoyle’nin “Nükleer Momentlerin Teorisi” 
+[17] adı altında kaleme aldığı monografi ile birlikte çekirdeklerin taban durum 
+manyetik momentleri üzerine yapılan deneysel çalışmalarda muazzam bir artış 
+olmuştur [11]. Periyodik tablonun farklı bölgelerinde yer alan tek-A’lı çekirdeklerin 
+taban durumları için ölçülen manyetik moment değerlerine değişik dönemlerde 
+yazılmış derlemelerde ulaşılabilir [18,19]. 
+Bugün çekirdek manyetik momentlerinin ölçülmesinde 40 civarında metodun var 
+olduğu bilinmektedir [20]. Bu metodların neredeyse tamamı çekirdeğin uygulanan dış 
+bir manyetik alan veya atomik ya da moleküler alan ile etkileşmesine dayanmaktadır 
+[11]. Bu deneylerde çoğunlukla ölçülen büyüklük nükleer jiromanyetik faktör olarak 
+adlandırılan g-faktördür. Sonrasında 𝑔= 𝜇𝐼
+⁄  (I spin olmak üzere) ilişkisinden 
+ilgilenilen seviyenin manyetik momenti belirlenir [21,22]. 
+
+--- PAGE BREAK ---
+2 
+ 
+ 
+ 
+Çekirdeklerin manyetik momentlerine olan ilginin bunca yıl boyunca güncelliğini hiç 
+kaybetmemesinin temelinde, karmaşık nükleer yapı hakkında başka fiziksel 
+gözlenebilirler ile elde edilemeyecek değerli bilgiler sunması yatmaktadır. Bu yönüyle 
+manyetik momentler nükleer modeller için önemli bir test alanı oluşturmaktadır. 
+Çekirdeğin karmaşık yapısını anlamaya yönelik geliştirilen modeller gözlenen pek çok 
+nükleer özelliği açıklamada başarılı olmalarına rağmen bu modellerin çekirdek 
+manyetik momentlerine uygulanmasıyla deney ve teori arasında tatmin edici bir uyum 
+yakalandığı söylenemez. 
+Çekirdek manyetik momentleri üzerine ilk kapsamlı teorik çalışma 1934 yılında, 
+atomik momentler konusundaki öncü çalışmalarıyla bilinen Lande tarafından 
+gerçekleştirilmiştir [23]. Lande’nin önerdiği model oldukça basit bir kabule 
+dayanmaktaydı. Buna göre, sadece tek bir parçacık, nötron veya proton, çekirdeğin 
+toplam spin ve manyetik özelliklerinden sorumludur, geri kalan parçacıklar ise genel 
+olarak kapalı bir kabuk oluşturmaktadır [23]. 1937 yılına gelindiğinde yaklaşık 50 tane 
+tek-A’lı çekirdeğin manyetik momenti ölçülmüştü. Bu dönemde Schmidt, hassas 
+ölçümlerle -2,0 n.m. ve 2,85 n.m. olarak belirlenen nötron ve proton manyetik 
+momentlerini Lande’nin modelinde kullanarak hesapladığı manyetik momentleri 
+çekirdek spininin bir fonksiyonu olarak çizmiş ve kendi adıyla anılan diyagramları 
+oluşturmuştur. Schmidt diyagramları çekirdek manyetik momentlerinin limit 
+değerlerini göstermesi bakımında nükleer fizik tarihinde önemli yer tutmasına rağmen 
+ölçülen manyetik momentlerin çok büyük bir kısmı bu eğrilerden sapmaktadır [24]. 
+Deney ve teori arasındaki bu uyumsuzluğu açıklamak özellikle 1950 yıllardan sonra 
+nükleer teorinin önemli bir problemi olmuştur. 1954 yılında Arima ve Horie, teoride 
+gözardı edilen yüksek mertebeli etkileşmelerin hesaplanan manyetik moment 
+değerlerinin Schmidt diyagramlarından sapmasına neden olabileceğini göstermişlerdir 
+[24]. Buna göre tek kalan nükleon ile kordaki nükleonlar arasındaki etkileşmenin spine 
+bağlı kısmı aynı nükleonların spinlerini tek kalan nükleonun spini ile anti-paralel, 
+farklı nükleonların spinlerini de tek kalan nükleonun spini ile paralel yapma eğilimi 
+göstermektedir [25]. Arima-Horie etkisi veya kor polarizasyon olarak isimlendirilen 
+bu olayın tek kütleli çekirdeklerde tek kalan nükleonun, korun manyetik dipol 
+uyarılmaları ile etkileşimi ile ortaya çıktığı bilinmektedir [26]. Kor polarizasyon 
+dışında mezonik etkilerin manyetik momentler üzerindeki etkisi de pek çok 
+
+--- PAGE BREAK ---
+3 
+ 
+ 
+ 
+araştırmacı tarafından tartışılmış olup bu etkinin orbital jiromanyetik faktörün 
+renormalizasyonunda önemli olduğu bilinmektedir [27,28]. Bu nedenle mezonik 
+etkilerin, özellikle manyetik momente esas katkısının orbital jiromanyetik kısımdan 
+geldiği büyük spinli seviyeler için dikkate alınması gerekir [29]. 
+Kor polarizasyonu nedeniyle manyetik dipol operatörünün spin kısmının manyetik 
+momente katkısı azalmakta, böylece deneysel olarak gözlenen manyetik moment (𝝁) 
+değerleri teorik hesaplamalardan sapmaktadır [30-35]. De Boer, teorik hesaplamalarda 
+serbest nükleon spin jiromanyetik faktör (
+sg ) değeri yerine 
+.
+0.6
+0.7
+eff
+s
+s
+g
+g
+
+
+ olacak 
+şekilde seçilen efektif spin jiromanyetik faktörün kullanılmasıyla bu sorunun 
+çözülebileceğini ortaya koymuştur [32]. Ancak teori ve deney arasındaki uyumsuzluğu 
+gidermek için önerilen bu özel 
+sg  değerinin ortaya çıkmasına neden olan fiziksel 
+mekanizmayı teorik olarak açıklayamamışlardır. Kor polarizasyonun teorik izahına 
+yönelik ilk mikroskobik çalışmalar Bochnacki ve Ogaza tarafından tek parçacık spin 
+matris elemanlarının renormalizasyonundan spin-spin etkileşmelerinin sorumlu 
+olduğu kabulü altında pertürbasyon metodu kullanılarak yürütülmüştür [25,31]. Ancak 
+kuaziparçacıklar arasındaki spin-spin etkileşmeleri zayıf olmadığından pertürbasyon 
+metodu kuaziparçacık etkileşimini ve manyetik momentleri uygun şekilde 
+açıklayamaz [36]. Daha sonraki yıllarda spin polarizasyon olayı Kuliev ve Pyatov 
+tarafından çekirdekteki manyetik dipol momentin titreşimleri varsayımından yola 
+çıkılarak Tamm-Dancoff yaklaşımı (TDA) çerçevesinde Nilsson potansiyeli 
+kullanılarak incelenmiştir [30,33,36]. Bu titreşimler çift-çift çekirdeklerde enerji 
+aralığının (gap) üzerindeki 1+ uyarılmalarını üretir. Bu varsayım üzerine tek-A 
+çekirdeklerindeki spin polarizasyon etkiler, çift korun 1+ uyarılmaları üzerinden korun 
+dışındaki tek nükleonun saçılmasının bir sonucu olarak yorumlanmıştır [30,33,36]. 
+Daha modern bir yaklaşım, deforme çekirdeklerin yapısını ve çok kutuplu geçiş 
+özelliklerini açıklamada oldukça başarılı olan Kuaziparçacık Fonon Nükleer Model 
+(QPNM) kapsamında H. Yakut tarafından geliştirilmiş ve taban durumu K>1/2 olan 
+yöntem, 137-145Ce [37], 151-159Eu [38], 151-161Gd [38], 155-165Dy [39], 155-169Ho [40], 157-
+167Er [41], 165-179Hf [35], 181Ta [42], 183,185W [43], 185,187Re [43], 187,189Os [43] ve 239Pu 
+[44] çekirdeklerinin manyetik özelliklerinin açıklanmasında başarı ile uygulanmıştır. 
+Bu metodun TDA’ya (veya onun kuaziparçacık versiyonu olan QTDA’ya) göre 
+
+--- PAGE BREAK ---
+4 
+ 
+ 
+ 
+üstünlüğü baz aldığı Kuaziparçacık Rastgele Faz Yaklaşımından (QRPA) ileri 
+gelmektedir. QRPA ile, QTDA’da taban durum için göz ardı edilen kuaziparçacık 
+etkileşmeleri dikkate alınmaktadır. Böylece QTDA hesaplamalarında ortaya çıkan 
+taban durum ile uyarılmış durumlar arasındaki asimetrik davranış ortadan kaldırılmış 
+olur. Son olarak, H. Yakut’un K>1/2 olan tek-A’lı çekirdeklerin manyetik 
+özelliklerinin hesabı için geliştirdiği metod E. Tabar tarafından K=1/2 olan tek-A’lı 
+çekirdeklere genelleştirilmiştir. Bu yöntem, tek kütle numaralı çekirdeklerin hem taban 
+hem de uyarılma durum manyetik momentlerinin deney ile uyumlu olarak hesabına 
+olanak vermektedir ve bu yöntem ile K=1/2 olan 169Er [45], 167-169Tm [45], 171Yb [45] 
+çekirdeklerinin taban durum manyetik özellikleri başarıyla incelenmiştir. 
+Bu tez çalışmasında periyodik tablonun nadir toprak bölgesinde yer alan 153-179Yb 
+çekirdeklerinin taban durum manyetik özellikleri yukarıda bahsedilen metot 
+kullanılarak teorik olarak incelenmiş ve sonuçlar literatürde bulunan mevcut deneysel 
+verilerle karşılaştırılmıştır. 
+ 
+
+--- PAGE BREAK ---
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+BÖLÜM 2. TEK-A’LI 
+DEFORME 
+ÇEKİRDEKLERİN 
+İÇİN 
+KUAZİPARÇACIK 
+FONON 
+NÜKLEER 
+MODEL 
+(QPNM) 
+ 
+ 
+Deforme çekirdeklerin karmaşık yapılarının anlaşılmasında dönme seviyelerinin keşfi 
+ve Nilsson Modelinin önerilmesi önemli bir dönüm noktası olmuştur [46]. Nilsson 
+modelinin önerilmesinin ardından nükleer teoride yaşanan çok sayıdaki gelişmeden 
+ikisi tek kütle numaralı deforme çekirdeklerin karmaşık yapısının anlaşılmasında 
+büyük rol oynamıştır. Bunlardan ilki, Bardeen, Cooper, ve Schrieffer’in geliştirdiği ve 
+metallerin süperiletkenliğini başarılı biçimde açıklayan BCS teorisinin Bohr’un 
+önerisiyle Belyaev (1959) [47] ve Soloviev (1958) [48] tarafından farklı metotlar 
+kullanılarak nükleer yapı problemine uygulanması olmuştur. Bu teori hem çift-çift hem 
+de tek kütle numaralı deforme çekirdeklerin mikroskobik yapısının incelenmesinde bir 
+temel oluşturmaktadır. İkinci önemli gelişme ise tek-A’lı çekirdeklerin uyarılma 
+spetrumlarında ortaya çıkan kollektif titreşim seviyelerinin yapısının ve bunların tek 
+parçacık seviyeleri ile karışım mekanizmalarının anlaşılmasıdır. Yarı deneysel 
+çalışmalar, bu karışım nedeniyle tek-A’lı çekirdeklerde 1 MeV civarında gözlenen pek 
+çok seviyelenin saf tek parçacık veya saf titreşim olarak sınıflandırılamayacağını 
+göstermiştir [49]. 
+Tek-A’lı çekirdeklerde Nilsson modeline göre tek parçacık dalga fonksiyonları ile 
+temsil edilen nükleer seviyeler BCS teorisinin kullanılmasıyla birlikte kuaziparçacık 
+dalgafonksiyonlarıyla tanımlanır [49]. Bağımsız kuaziparçacıklar modeli olarak 
+adlandırılan bu modele göre tek-A’lı çekirdeğin taban durumu ile bazı düşük enerjili 
+uyarılma seviyeleri saf tek kuaziparçacık yapısındadır. Uyarılma enerjisi arttıkça 
+seviyelerin yapısı daha karmaşık hale gelmektedir [50]. 1 MeV’in üzerindeki 
+enerjilerde iki kuaziparçacık seviyelerinin tek kalan kuaziparçacık ile birleşmesi 
+sonucu üç kuaziparçacıklı (3-qp) uyarılma durumları meydana gelir [51]. Üç 
+
+--- PAGE BREAK ---
+6 
+ 
+ 
+ 
+kuaziparçacıklı seviyelerin tek kütleli çekirdeğin taban durum tek kuaziparçacık 
+konfigürasyonu ile komşu çift kütle numaralı çekirdeklerin iki kuaziparçacık 
+uyarılmalarının birleşimi sonucu oluştuğuna dair en net kanıt çift kütle numaralı 
+çekirdeğin iki kuaziparçacık uyarılmalarına ait deneysel enerji sistematikleridir. 
+Örneğin tek kütleli Hf çekirdeğinde gözlenen üç kuaziparçacık seviyelerinin enerji ve 
+dönme bantları komşu çift-çift kütleli Hf çekirdeğindeki iki kuaziparçacık uyarılmaları 
+için gözlenene çok yakındır [52]. Üç kuaziparçacık seviyelerinin enerjileri ilk olarak 
+1963 yılında Soloviev tarafından hesaplanmıştır [53]. Daha detaylı teorik çalışmalar 
+ise Pyatov ve Chernyshev (1964) tarafından spin-spin kuvvetleri kullanılarak 
+gerçekleştirilmiştir [54]. Aynı yöntem Kuliev ve Pyatov (1969) tarafından tek kütleli 
+çekirdeğin taban durum manyetik özelliklerinin araştırılması için kullanılarak üç 
+kuaziparçacık karışımlarının taban durum manyetik özelliklerini kuvvetli biçimde 
+etkilediği gösterilmiştir [30]. Ancak uyarılma durumları için teorik sonuçlar ile 
+deneysel veri arasındaki uyum zayıf ve yetersizdir [53,54]. Bu nedenle üç 
+kuaziparçacık seviyeleri ve bunların titreşim seviyeleri ile karışımları hala açık bir 
+problem olarak durmaktadır [51]. 
+BCS teorisinin çekirdeğe uygulanmasının bir sonucu olarak ortaya çıkan Bağımsız 
+Kuaziparçacıklar Modelinde kuaziparçacıklar arasındaki karşılıklı etkileşimler ve tek 
+kuaziparçacık seviyeleri ile dönme ve titreşim durumları arasındaki çiftlenimler göz 
+ardı edilmektedir [50]. Titreşim seviyelerinin çift kütle numaralı çekirdekler için 
+önemli bir sistematik olması gerçeği benzer kolektif uyarılmaların tek kütle numaralı 
+çekirdeklerde de bulunması gerektiği fikrinin ortaya atılmasına neden olmuştur [55]. 
+Aslında bu tür seviyelerin varlığı ilk olarak 1953 yılında Bohr ve Mottelson tarafından 
+teorik olarak öngörülmüştür [46,49]. Deneysel olarak da tek kütle numaralı 
+çekirdeklerin düşük enerjili dönmesiz seviyelerinin büyük bölümünün güçlü kolektif 
+özellikler gösterdiği bilinmektedir [56,57]. Bu durum Bağımsız Kuaziparçacıklar 
+Modelinde ele alınan kısa menzilli çekici çiftlenim etkileşmelerinin yanı sıra artık 
+etkileşmelerin uzun menzilli bileşeninin de tek kütle numaralı çekirdeklerin seviye 
+yapılarının açıklanmasında önemli rol oynadığını göstermektedir [51]. Artık 
+etkileşmelerin bu kısmı, tek kütle numaralı çekirdeklerde, tek kuaziparçacık seviyesi 
+ile çift korun titreşim uyarılmalarının (fononlar) çok kutup- çok kutup kuvvetleri 
+aracılığı ile çiftlenimi olarak ortaya çıkmaktadır. Bilindiği gibi çift korun fonon 
+
+--- PAGE BREAK ---
+7 
+ 
+ 
+ 
+uyarılmaları λ ve μ kuantum sayıları ile karakterize edilmektedir. Burada λ, titreşimin 
+çok kutup derecesini belirlerken, μ titreşim açısal momentumunun simetri ekseni 
+üzerindeki iz düşümünü temsil etmektedir. Bu durumda 𝐾0 (taban durum) kuantum 
+seviyesinde bulunan tek bir kuaziparçacığın kor fononları ile birleşimi sonucu spini 
+𝐾= 𝐾0 ± 𝜇 olan titreşim seviyeleri oluşacaktır [51]. Tek kütle numaralı çekirdeklerin 
+düşük enerji spektrumlarında çok sayıda tek kuaziparçacık bulunduğu ve yine çift 
+kütle numaralı çekirdeklerde de çok sayıda fonon titreşim modları olduğu göz önüne 
+alınırsa tek kütle numaralı çekirdeklerde çok sayıda kolektif titreşim seviyesinin 
+olması beklenmektedir [49]. Deneysel çalışmalar tek-A’lı nadir toprak ve aktinit 
+bölgesi çekirdeklerinde bu türlü kolektif titreşimlerin varlığını ortaya koymaktadır 
+[51]. Ancak bu seviyelerin davranışları yukarıda özetlediğimiz ve basit kolektif model 
+olarak nitelendirebileceğimiz bu metotla tam doğrulukla açıklanamamaktadır. Bu 
+seviyelerin yapısının ve davranışlarının tam olarak açıklanabilmesi için tek 
+kuaziparçacık seviyeleri ile fonon titreşimleri arasındaki karışımlar da hesaba 
+katılmalıdır [49].  
+Deforme çekirdeklerde kuaziparçacıklar ile fononlar arasındaki etkileşimler ilk olarak 
+Soloviev (1965) [58] ve Bes ve Cho Yi-Chung (1966) [56] tarafından çalışılmıştır. 
+Periyodik tablonun nadir toprak bölgesinde, 153≤A≤175 kütle aralığında yer alan tek-
+A’lı deforme çekirdeklerin dönmesiz seviye yapılarının ve enerjilerinin detaylı 
+hesaplamaları Soloviev vd. tarafından rapor edilmiştir [59-61]. Benzer hesaplamalar 
+aktinit bölgesi çekirdekleri için de yapılmıştır [62]. Bu ilk çalışmaların sonuçlarına 
+dayanılarak Soloviev ve çalışma grubu tarafından daha genel bir metot olan 
+Kuaziparçacık Fonon Nükleer Model (QPNM) matematiksel olarak formülüze 
+edilmiştir [50]. Model, tek kuaziparçacık seviyelerinin parçalı yapısını, bir fononlu 
+seviyeleri ve kuaziparçacık fonon seviyelerini geniş sayıda nükleer seviye üzerinden 
+hesaplayabilmektedir [50]. QPNM tek kütle numaralı küresel çekirdeklerin seviye 
+yapılarının ve manyetik momentlerinin teorik olarak incelenmesinde başarı ile 
+uygulanmıştır [63-66]. Bunun yanı sıra ilk kez Yakut vd. tarafından geliştirilen 
+yaklaşım ile tek kütle numaralı deforme çekirdeklerin taban durum manyetik 
+özelliklerinin ve spin polarizasyon olayının açıklanmasında da QRPA bazındaki 
+QPNM’in iyi sonuçlar verdiği gösterilmiştir [34,36-38,40,41,43,67]. 
+
+--- PAGE BREAK ---
+8 
+ 
+ 
+ 
+2.1. QPNM’in Tek-A’lı Deforme Çekirdeklerin Taban Durum Manyetik 
+Özelliklerine Uygulanması 
+Tek kütle numaralı deforme çekirdeklerde manyetik özelliklerin ortaya çıkmasında 
+artık spin-spin etkileşİmlerin etkin rol oynadığı bilinmektedir [25,30]. Bu nedenle tek-
+A’lı çekirdeklerin taban durum manyetik özelliklerinin hesabında kullanacağımız 
+çekirdek Hamiltoniyeni artık spin-spin etkileşmelerini içerecek biçimde aşağıdaki gibi 
+seçilebilir [36]: 
+sp
+pair
+H
+H
+H
+V
+
+
+
+                                                                                             (2.1) 
+Burada 
+sp
+H
+ ele alınan çekirdekteki nükleonların tek parçacık hareketini, 
+pair
+H
+ 
+nükleonlar arasındaki çiftlenim etkileşmelerini, V ise spin-spin etkileşmelerini temsil 
+etmektedir ve bu terimler tek parçacık tasvirinde sırasıyla 
+
+
+
+0 ( )
+( )
+( )
+( )
+( )
+sp
+s
+s
+s
+s
+s
+H
+E q
+a
+a
+a
+a
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     (2.2) 
+'
+'
+'
+( )
+( )
+( )
+( )
+pair
+s
+s
+s
+s
+ss
+H
+G
+a
+a
+a
+a
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                   (2.3) 
+( )
+,
+'
+'
+, '
+0, 1
+'
+( )
+( ')
+s
+s
+s
+s
+ss
+V
+T
+T
+T
+a a
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                            (2.4) 
+olarak ifade edilirler. Burada 
+0 ( )
+E
+q
+
+ nükleonların ortalama alan potansiyelindeki tek 
+parçacık enerjileridir. 
+sa 
+ ve 
+sa  operatörleri sırası ile q durumunda parçacık üretme 
+(yok etme) operatörleridir ve anti-komütasyon kurallarına uyarlar. s  deforme 
+alanda hareket eden tek parçacık dalga fonksiyonunun ( s ) zaman tersiniridir. 
+ 
+Lagrange 
+çarpanı 
+veya 
+kimyasal 
+potansiyel 
+olarak 
+isimlendirilir. 
+( )
+,
+'
+'
+s
+s
+s
+s
+
+
+
+
+
+
+
+
+
+
+ Pauli spin matrisleri, 
+
+
+ ise spin-spin etkileşme sabitidir. 
+Bogolyubov kanonik dönüşümleri kullanılarak (2.1) Hamiltoniyeni kuaziparçacık 
+tasvirinde yazılırsa Hamiltoniyeninin üç terime ayrıldığı görülür: 
+
+--- PAGE BREAK ---
+9 
+ 
+ 
+ 
+int.
+sqp
+coll
+H
+H
+H
+H
+
+
+
+ 
+ 
+ 
+                                                          (2.5) 
+burada 
+
+
+,
+( )
+( )
+( )
+( )
+( )
+sqp
+s
+s
+s
+s
+s
+s
+H
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                        (2.6) 
+
+
+
+
+'
+'
+'
+'
+1
+[
+].
+[
+'
+' ]
+4
+coll
+ss
+ss
+ss
+ss
+tt
+tt
+tt
+tt
+ss
+tt
+H
+L
+C
+C
+L C
+C
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+               (2.7) 
+
+
+(
+)
+int
+'
+'
+(
+)
+(
+)
+1
+( )
+( )
+( )
+2
+( )
+( )
+( )
+ss
+ss
+ss
+tt
+tt
+ss
+tt
+tt
+tt
+ss
+ss
+ss
+tt
+tt
+ss
+ss
+tt
+H
+M
+L
+L D
+C
+C
+L
+M
+C
+C
+D
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                (2.8) 
+şeklindedir. İlk terim 
+sqp
+H
+ çekirdekteki kuaziparçacık hareketini temsil eder ve 
+eksenel simetrik deforme Woods-Saxon potansiyeli içerir, 
+.
+coll
+H
+ çekirdekteki kolektif 
+hareketleri, 
+int.
+H
+ ise tek parçacık hareketi ile kolektif hareketler arasındaki ilişkiyi 
+ifade etmektedir. Yukarıdaki ifadelerde yer alan 
+)
+(
+s
+ nükleonların tek-kuaziparçacık 
+enerjisi olup 
+( ')
+ss tt
+
+ toplamı nötron (proton) sisteminin tek parçacık ortalama alanı 
+üzerinden alınmıştır. 
+ss
+M
+ ve 
+ss
+L
+ ifadeleri Bogolyubov kanonik dönüşüm 
+parametreleri (us ve vs) cinsinden sırası ile 
+s
+s
+s
+s
+ss
+v
+v
+u
+u
+M
+
+
+
+
+
+ ve 
+s
+s
+s
+s
+ss
+v
+u
+v
+u
+L
+
+
+
+
+
+ 
+olarak ifade edilir. 
+
+
+
+ spin-spin etkileşme parametresidir, 
+
+
+
+,
+ proton-proton, 
+nötron-nötron 
+(
+nn
+pp
+
+
+
+
+
+) 
+ve 
+proton-nötron 
+(
+np
+q
+
+
+
+,q  
+spin-spin 
+etkileşmelerinin 
+izovektör 
+ve 
+izoskaler 
+karakteristiğini 
+ifade 
+etmektedir) 
+etkileşmelerini temsil etmektedir. Spin etkileşme parametreleri (
+,
+,
+nn
+pp
+np
+
+
+) spin 
+etkileşme gücüne () bağlı olarak, 
+MeV
+A
+
+
+ şeklinde ifade edilir [34,36-
+38,40,41,43,67].  
+ 
+ 
+ 
+
+--- PAGE BREAK ---
+10 
+ 
+ 
+ 
+(2.6)-(2.8) ifadelerinde yer alan 
+,
+,
+1
+1
+;
+;
+2
+2
+ss
+s
+s
+ss
+s
+s
+ss
+s
+s
+C
+C
+D
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                (2.9) 
+operatörler iki kuaziparçacık operatörleri olup aşağıdaki özelliğe sahiptirler: 
+
+
+( ),
+( )
+(
+)
+1
+2
+ss
+s
+s
+s
+s
+s
+s
+s
+s
+s
+s
+s
+s
+C
+C
+B
+B
+B
+B
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+                    (2.10) 
+Kuaziparçacık etkileşimi çift-çift çekirdeklerde taban hale etki etmektedir. Taban halin 
+dalga fonksiyonu kuaziparçacık vakumuna eşit değildir ve dalga fonksiyonu 
+kuaziparçacıkların sayısının farklı (fakat daima çift) olduğu küçük bileşenleri de içine 
+alır. Fakat burada sadece taban haldeki ortalama kuaziparçacık sayısının küçük olduğu 
+durumlar hesaba katılacaktır. Bu temel bir varsayımdır. Matematiksel olarak bu 
+varsayım, 
+0
+0
+0
+s
+s
+
+
+
+
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+                         (2.11) 
+olması anlamına gelir. Bu temel varsayım kullanılırsa (2.10) bağıntısındaki 
+s
+B 
+terimlerini içeren ifadeler ihmal edilebilir. Bu sonuçla 
+ss
+C
+ operatörü bozon 
+komütasyon bağıntıları ile tanımlanmış olur. Bundan dolayı bu metoda zaman zaman 
+“kuazi-bozon” yaklaşımı da denir. Artık, (2.10) ifadesinin yerine, 
+
+
+t
+s
+ts
+t
+s
+st
+tt
+ss
+C
+C
+
+
+
+
+
+
+
+
+
+
+
+
+,
+ 
+     
+ 
+ 
+ 
+ 
+                    (2.12) 
+ifadesi yazılabilir. Fonon operatörleri de, 
+
+
+
+
+
+
+
+
+
+
+
+ss
+ss
+i
+ss
+ss
+i
+ss
+i
+C
+C
+Q
+
+
+2
+1
+ 
+ 
+ 
+ 
+ 
+                   (2.13) 
+
+
+
+
+
+
+
+
+
+
+
+
+ss
+ss
+i
+ss
+ss
+i
+ss
+i
+C
+C
+Q
+
+
+2
+1
+ 
+ 
+ 
+ 
+ 
+                         (2.14) 
+
+--- PAGE BREAK ---
+11 
+ 
+ 
+ 
+şeklinde ifade edilecektir. Buradaki 
+)
+,
+(
+s
+s
+ indisleri belli seçim kuralları ile birbirlerine 
+bağlı tek parçacık hallerinin çiftlerini göstermektedir. i = 1,2,3,...indisi de bir fononlu 
+hallerin dizisini ifade eder. Doğal olarak 
+)
+,
+(
+s
+s
+ çiftlerinin sayısı ve i hallerinin sayısı 
+eşittir. Bu yüzden 
+i
+ss 
+
+ ve 
+i
+ss 
+
+ matrisleri kare matrislerdir. 
+(2.13) ve (2.14) fonon operatörleri (2.7) ve (2.8) hamiltoniyenlerinde yerine yazılırsa 
+eksenel simetrik ortalama alanda nükleonların çiftlenim ve spin-spin kuvvetleri ile 
+etkileştiği bir sistem için QPNM hamiltonyeni aşağıdaki formda elde edilir: 
+.
+.
+sqp
+coll
+int
+H
+H
+H
+H
+
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+                    (2.15) 
+burada 
+,
+( )
+sqp
+s
+s
+s
+s
+H
+
+
+
+
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+         (2.16) 
+
+
+
+
+(
+)
+(
+)
+.
+0, 1
+,
+1
+2
+i
+i
+coll
+ss
+ss
+ss
+i
+i
+mm
+mm
+mm
+i
+i
+ss
+mm
+H
+L g
+Q
+Q
+L
+g
+Q
+Q
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ (2.17) 
+
+
+
+
+(
+)
+(
+)
+int.
+(
+)
+(
+)
+0, 1
+,
+( )
+( )
+i
+ss
+ss
+mm
+mm
+mm
+ss
+i
+i
+i
+mm
+ss
+mm
+mm
+ss
+ss
+ss
+i
+i
+mm
+M
+L
+g
+D
+Q
+Q
+H
+M
+L g
+Q
+Q
+D
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+       (2.18) 
+olarak verilir. 
+Tek-A’lı bir çekirdeğin verilen bir K taban durumu için dalga fonksiyonu 
+aşağıdaki gibi seçilmiştir [34-37,39-45,68]. 
+'
+0
+,1/2
+'
+1
+0
+'
+( )
+( )
+( )
+( )
+K
+j
+j
+K
+i j
+K
+K
+K
+ij
+i
+K
+i
+i
+i
+N
+G
+Q
+G
+Q
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ (2.19) 
+Burada ilk terim kuziparçacık ikinci ve üçüncü terimler ise kuaziparçacıkfonon 
+karışımlarını ifade etmektedir. Üçüncü terim sadece K=1/2 olan çekirdeklerde katkı 
+vermektedir.  𝜓0 çift kor çekirdeğinin taban durum dalga fonksiyonu (fonon vakumu), 
+
+--- PAGE BREAK ---
+12 
+ 
+ 
+ 
+j
+K
+N  tek kuaziparçacık genliği ve 
+
+
+'
+K
+K
+i j
+ij
+G
+G
+
+
+ ise kuaziparçacıkfonon karışım 
+genliğini ifade eder. Dalga fonksiyonuna normalizasyon şartını uygularsak; 
+
+
+
+
+
+
+2
+2
+2
+'
+,1/2
+'
+( )
+( )
+1
+i
+j
+j
+j
+i
+j
+K
+j
+K
+K
+K
+i
+i
+N
+G
+G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+                    (2.20) 
+( )
+j
+K 
+
+ dalga fonsiyonu üzerinden denklem (2.15)’te verilen hamiltoniyeninin 
+beklenen değeri alınıp varyasyon prensibi  
+
+
+
+
+
+
+2
+2
+2
+'
+,1/2
+'
+( )
+( )
+1
+0
+i
+j
+j
+j
+j
+i
+j
+K
+K
+K
+K
+j
+K
+i
+i
+H
+N
+G
+G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      (2.21) 
+kullanılırsa ele alınan Tek-A’lı çekirdeğin taban durum enerjisini veren  
+
+
+
+
+
+
+
+
+
+
+
+
+
+2
+2
+0
+1
+2
+2
+2
+2
+,1/2
+2
+2
+'
+'
+'
+'
+1
+1
+0
+(
+)
+(
+)
+1
+1
+Kv
+Kv
+K v
+K v
+K
+K
+K
+i
+i
+iv
+i v
+i
+i
+p
+i
+K
+p
+i
+K
+q
+M
+q
+M
+F
+F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+             (2.22) 
+seküler denklem elde edilir [34-37,39-45,68]. Burada 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+2
+2
+'
+'
+'
+2
+2
+2
+2
+1
+1
+,
+1
+1
+n
+p
+i
+n
+i
+p
+i
+i
+i
+i
+n
+p
+n
+p
+q
+q
+Z
+Y
+Y
+Z
+Y
+Y
+F
+F
+F
+F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    (2.23) 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+2
+2
+0
+1
+2
+2
+'
+2
+2
+2
+2
+2
+2
+'
+2
+2
+0
+1
+2
+2
+2
+2
+2
+2
+'
+4
+,
+4
+2
+,
+2
+ss
+ss
+ss
+ss
+ss
+ss
+i
+i
+ss
+ss
+ss
+i
+ss
+i
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+i
+ss
+i
+L
+L
+Y
+Y
+L
+L
+F
+F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                         (2.24) 
+şeklindedir. (2.22) ifadesinde 
+i
+ ve 
+'i
+ sırasıyla korun 0+ ve 1+ fonon uyarılma 
+enerjileridir [34-37,39-45,68]. Dalga fonksiyonun normalizasyon koşulu ve seküler 
+denklem kullanılarak dalga fonksiyonunun 
+j
+K
+N , 
+K
+ij
+G  ve 
+'
+K
+i j
+G
+ genlikleri için analitik 
+ifadeler 
+
+--- PAGE BREAK ---
+13 
+ 
+ 
+ 
+
+
+
+
+
+
+
+
+
+2
+2
+1
+0
+2
+,1/2
+'
+1
+1
+1
+(
+)
+(
+)
+1
+1
+Kv
+K
+K
+K
+K
+K
+p
+i
+i
+p
+i
+K
+i
+K
+q
+M
+q
+M
+N
+Z
+Z
+F
+F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+(2.25) 
+
+
+
+
+0
+( )
+(
+)
+1
+K
+K
+K
+K
+i
+i
+p
+i
+K
+N
+q
+M
+G
+Z
+F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+ 
+ 
+                    (2.26) 
+
+
+
+
+
+1
+'
+'
+( )
+(
+)
+1
+K
+K
+K
+K
+i
+p
+i
+i
+K
+q
+M
+N
+G
+Z
+F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+ 
+ 
+ 
+         (2.27) 
+olarak bulunabilir.  
+2.2. Manyetik Moment ve Efektif Jiromanyetik Faktörler 
+Bohr ve Mottelson [46] Kolektif Modeline göre Tek-A’lı deforme bir çekirdeğin bir K 
+≥1/2 seviyesine ait manyetik moment  
+
+
+
+
+
+
+2
+1/2
+0
+1
+2
+1
+1
+1
+K
+R
+K
+R
+K
+g K
+g
+g
+K
+b
+K
+
+
+
+
+
+
+
+
+
+
+
+
+
+                            (2.28) 
+olarak ifade edilir [43,45]. Burada 
+
+
+1
+2
+K
+s
+z
+z
+g
+g
+g
+K
+K
+g
+K J
+K
+K
+
+
+
+
+
+
+
+
+
+
+
+                                                  (2.29) 
+
+
+
+
+
+
+0
+0
+1
+2
+K
+R
+l
+R
+s
+l
+g
+g
+b
+g
+g
+a
+g
+g
+K
+K
+
+
+
+
+
+
+
+
+
+
+                                       (2.30) 
+olarak verilir. Kolektif faktör olarak adlandırılan 
+R
+g  çekirdeğin kolektif hareketinin 
+manyetik momente katkısını ifade etmekteyken, 
+K
+g  faktör ise çekirdeğin iç 
+hareketinin manyetik momente katkısını ifade etmektedir. (2.29) ve (2.30) ifadelerinde 
+yer alan 
+s
+g ve g (
+,n p
+
+) sırasıyla spin ve orbital jiromanyetik faktörlerin serbest 
+nükleon değerleridir [43,45]. (2.30)’daki dönme çiftlenim parametresi (a), ‘‘Coriolis’’ 
+
+--- PAGE BREAK ---
+14 
+ 
+ 
+ 
+teriminin K=1/2’li seviyelerin enerjisine doğrudan katkı vermesi sebebiyle oluşur ve 
+bu terim  
+1/ 2
+1/ 2
+a
+K
+J
+K
+
+
+
+
+
+                                                                              (2.31) 
+olarak verilir. Burada 𝐾̃, K durumunun zaman tersiniridir [43,45]. Aynı denklemde yer 
+alan 
+0b  terimi ise dönme çiftlenim parametresi (a) ile ilişkili olan manyetik çiftlenim 
+parametresidir. Her iki parametre de K=1/2 olan seviyelere mahsus özelliklerdir.  
+İç manyetik moment olarak biline 
+K
+Kg küresel harmoniklerden yararlanılarak daha 
+genel olarak aşağıdaki gibi ifade edilebilir: 
+
+
+1
+0, 1
+2
+intr.
+sg
+g
+g J
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                               (2.32) 
+(2.19) dalga fonksiyonu üzerinden (2.32) ile verilen manyetik dipol operatörünün 
+ortalama değeri alınarak 
+0
+ ve 
+1
+ bileşenleri QPNM bazında[43,45]: 
+
+
+
+
+
+
+
+
+2
+.
+(0)
+(0)
+0
+'
+'
+2
+1
+2
+( )
+1
+2
+2
+( )
+i
+q
+s
+K
+i
+K
+i
+K
+intr
+p
+K
+KK
+KK
+i
+i
+q
+j
+s
+K
+i
+K
+i
+K
+g
+g
+N
+Z
+Kg
+g J
+L
+g
+g
+N
+Z
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+L
+L
+                                  (2.33) 
+
+
+
+
+
+
+
+
+2
+.
+( 1)
+( 1)
+1
+'
+'
+2
+1
+2
+( )
+1
+2
+2
+( )
+i
+q
+s
+K
+i
+K
+i
+K
+intr
+p
+K K
+K K
+i
+i
+q
+j
+s
+K
+i
+K
+i
+K
+g
+g
+N
+Z
+g J
+L
+g
+g
+N
+Z
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+L
+L
+                                          (2.34) 
+olarak elde edilebilir. Burada 
+
+
+
+
+
+
+
+
+1
+1
+i
+i
+q
+i
+q
+i
+i
+i
+q
+i
+q
+i
+qL
+q
+L
+Tek
+N için
+Tek
+Z için
+qL
+q
+L
+
+
+
+
+
+
+
+
+
+
+L
+L
+L
+L
+                       (2.35) 
+1
+1
+n
+n
+i
+i
+n
+n
+F
+F
+L
+L
+q F
+q F
+
+
+
+
+
+
+
+
+                                                 (2.36) 
+
+--- PAGE BREAK ---
+15 
+ 
+ 
+ 
+şeklindedir. QPNM bazında elde edilen (2.33) ve (2.34) ifadeleri sırasıyla 
+0
+ ve 
+1
+
+’in tek parçacık ifadeleriyle karşılaştırılırsa kor polarizasyonunun bir sonucu olarak 
+ortaya çıkan efektif gs faktörler [43,45]: 
+
+
+
+
+
+
+.
+2
+2
+( )
+(
+) 1
+2
+( )
+(
+) 2
+z
+eff
+i
+s
+q
+s
+K
+i
+s
+s
+s
+K
+i
+K
+i
+i
+q
+s
+K
+i
+s
+K
+i
+K
+g
+Z
+g
+g
+g
+N
+g
+g
+g
+Z
+L
+g
+g
+N
+g
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+L
+L
+          (2.37) 
+
+
+
+
+
+
+.
+2
+2
+(
+)
+( )
+1
+2
+(
+)
+( )
+2
+i
+eff
+q
+s
+s
+K
+i
+s
+s
+s
+K
+i
+K
+i
+i
+q
+s
+K
+i
+s
+K
+i
+K
+g
+g
+g
+g
+Z
+N
+g
+g
+g
+g
+g
+Z
+L
+N
+g
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+L
+L
+          (2.38) 
+olarak elde edilir. (2.37) ve (2.38) ifadelerinde parantez içerisindeki ikinci ve üçüncü 
+terim, kuaziparçacıkfonon bileşenlerinin tek parçacık seviyelerine karışımı sonucu 
+ortaya çıkan spin polarizasyonu temsil eder. (2.37)’de polarizasyon etkisi, tek 
+kuaziparçacığın korun 1+0 kolektif spin titreşimleri ile çiftlenimden kaynaklanırken, 
+(2.26)’da ise bu etki, tek kuaziparçacığın korun 1+1 kolektif spin titreşimleri ile 
+çiftleniminin bir sonucu olarak ortaya çıkmaktadır. (2.38) ifadesi sadece K=1/2 olan 
+tek-A’lı çekirdeklerde katkı vermektedir.  
+ 
+
+--- PAGE BREAK ---
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+BÖLÜM 3. SAYISAL HESAPLAMALAR 
+ 
+ 
+Tek-A’lı deforme çekirdeklerin manyetik moment (μ), iç manyetik moment (gK) ve 
+efektif spin jiromanyetik faktör (𝑔𝑠
+𝑒𝑓𝑓.) gibi manyetik özelliklerinin teorik olarak 
+incelenmesi çekirdek içinde meydana gelen nükleer etkileşimlerin doğasının 
+aydınlatılmasında 
+ve 
+nükleer 
+modellerin 
+manyetik 
+moment 
+problemine 
+uygulanabilirliğinin test edilmesinde büyük önem taşımaktadır. Bu nedenle tek kütle 
+numaralı deforme çekirdeklerin taban durum manyetik özelliklerinin araştırılması 
+nükleer yapı fiziğinin ilk günlerinden buyana bu alanda çalışan bilim insanlarının 
+ilgisini çeken konuların başında gelmektedir.  
+Bu tez çalışmasında tek nötronlu 153-179Yb çekirdeklerinin taban durum manyetik 
+özellikleri bir önceki bölümde analitik ifadelerini verdiğimiz QPNM ile ilk kez teorik 
+olarak kapsamlı biçimde araştırılacaktır.  
+Çalışmada ele alınan tek-A’lı deforme 153-179Yb çekirdeklerinde manyetik dipol 
+özelliklerin nükleonlar arasındaki spin-spin etkileşimleri sonucu oluştuğu kabul 
+edilmiştir. Spin-spin etkileşmelerinin deforme çekirdeklerin manyetik hareketindeki 
+önemi bugüne kadar yapılan pek çok çalışma ile gösterilmiştir [35-37,39-44]. 
+Tek-A’lı 153-179Yb izotopları için hem nötron hem de proton tek parçacık seviyeleri 
+eksenel simetrik deforme Woods-Saxon potansiyelinin çözümünden elde edilmiştir 
+[69]. Bu hesaplamalarda, deneysel kuadrupol moment (Q2) değerlerinden bulunan 
+kuadrupol 
+deformasyon 
+parametresi 
+(2) 
+[70] 
+kullanılarak 
+2 3
+2
+2
+2
+2
+0,945
+1 2,56
+0,34
+A
+
+
+
+
+
+
+
+
+
+
+
+ denklemi [46] yardımıyla hesaplanan nükleer 
+deformasyon parametreleri (2) kullanılmıştır. Tek parçacık uzayından kuaziparçacık 
+uzayına geleneksal Bolgolyubov dönüşümleri ile geçilmiş, nükleonlar arası 
+çiftlenimler BCS teorisi ile hesaba katılmıştır. Bu aşamada kullanılan nötron ve proton 
+çiftlenim sabitleri (Δn ve Δp) Moller vd. (1995) [71] tarafından yapılan çalışmadan 
+
+--- PAGE BREAK ---
+17 
+ 
+ 
+ 
+alınmış, kimyasal potansiyeller (
+p
+ ve 
+n
+) ise Soloviev [50] tarafından önerilen 
+prosedüre 
+uygun 
+olarak 
+hesaplanmıştır. 
+İncelenen 
+çekirdeklerin 
+manyetik 
+özelliklerinin hesabında kullanılan taban durum Nilsson konfigürasyonları, ortalama 
+alan deformasyon parametreleri (2), deneysel manyetik moment değerleri (µden.), Δn ve 
+Δp çiftlenim sabitleri ile 
+p
+ ve 
+n
+ kimyasal potansiyelleri Tablo 3.1.’de verilmiştir. 
+Tabloda yer alan deneysel manyetik moment değerleri (µden.) Stone (2014) tarafından 
+yapılan çalışmadan alınmıştır [18]  
+Tablo 3. 1. Tek-A’lı 153-179Yb çekirdeklerinin taban durum hesaplamalarında kullanılan taban durum Nilsson 
+konfigürasyonları, Δn ve Δp çiftlenim etkileşme sabitleri, deneysel manyetik moment değerleri (µden.), 
+p
+ ve 
+n
+ kimyasal potansiyelleri ile ortalama alan deformasyon parametreleri (2). 
+*[72]  
+Daha önce yapmış olduğumuz çalışmalar spin-spin etkileşim güç parametresinin tek 
+nötronlu deforme çekirdekler için κ=20-30 MeV aralığında, tek protonlu deforme 
+çekirdekler için ise κ=40-50 MeV aralığında değiştiğini göstermektedir [34,35,37-
+45,68]. Bu nedenle çalışmada ele alınan tek nötronlu 153-179Yb izotopları için ortalama 
+bir değer olan κ=25 MeV değeri seçilmiştir. Spin-spin etkileşme parametresinin bu 
+değeri daha önce çift beta bozunmasından elde edilen sonuçlarla da uyumludur [73]. 
+Şekil 3.1.’de bir örnek olarak 167Yb izotopu için hesaplanan 
+.
+eff
+s
+s
+g
+g ve gK 
+faktörlerinin, κ ve q’ya göre değişimi gösterilmiştir.  
+Çekirdek 
+K𝝅[NnZΛ]Σ 
+δ2 
+β2 
+∆n 
+(MeV) 
+∆p 
+(MeV) 
+λn 
+(MeV) 
+λp 
+(MeV) 
+µden. 
+153Yb 
+7/2-[503]↑ 
+0.223 
+0.257 
+1.074 
+1.259 
+-11.40 
+-0.84 
+-1.05(3) 
+155Yb 
+7/2-[523]↑ 
+0.224 
+0.258 
+0.977 
+1.192 
+-10.92 
+-1.47 
+-0.913(22) 
+157Yb 
+7/2-[523]↑ 
+0.226 
+0.260 
+0.984 
+1.112 
+-10.45 
+-2.08 
+-0.639(8) 
+159Yb 
+5/2-[512]↑ 
+0.167 
+0.193 
+1.004 
+1.047 
+-9.68 
+-3.00 
+-0.366(8) 
+161Yb 
+3/2-[521]↑ 
+0.191 
+0.2202 
+1.017 
+1.008 
+-9.27 
+-3.50 
+-0.327(8) 
+163Yb 
+3/2-[521]↑ 
+0.229 
+0.2627 
+1.002 
+1.005 
+-9.03 
+-3.89 
+-0.374(8) 
+165Yb 
+5/2-[523]↑ 
+0.251 
+0.2886 
+0.982 
+0.099 
+-8.78 
+-4.37 
++0.478(8) 
+167Yb 
+5/2-[523]↑ 
+0.274 
+0.3137 
+0.961 
+0.983 
+-8.47 
+-4.88 
++0.623(8) 
+169Yb 
+7/2+[633]↓ 
+0.281 
+0.3221 
+0.916 
+0.989 
+-8.06 
+-5.44 
+-0.635(8) 
+171Yb 
+1/2-[521]↑ 
+0.285 
+0.3243 
+0.888 
+0.987 
+-7.59 
+-5.99 
++0.49367(1) 
+173Yb 
+5/2-[512]↑ 
+0.288 
+0.3298 
+0.867 
+0.995 
+-7.13 
+-6.55 
+-0.67989(3) 
+175Yb 
+7/2-[514]↑ 
+0.284 
+0.3250 
+0.842 
+0.998 
+-6.64 
+-7.10 
++0.58(8) 
+177Yb 
+9/2+[624]↓ 
+0.264 
+0.3014 
+0.830 
+1.001 
+-6.21 
+-7.68 
+-0.695(15) 
+179Yb 
+1/2-[510]↑ 
+0.244 
+0.279* 
+0.800 
+1.012 
+-5.82 
+-8.28 
+- 
+
+--- PAGE BREAK ---
+18 
+ 
+ 
+ 
+ 
+Şekil 3. 1.167Yb çekirdeğinin teorik gK ve 
+.
+eff
+s
+s
+g
+g
+ faktörlerinin κ’ya göre değişimi. 
+Görüldüğü gibi deney ve teori arasında en iyi uyuma κ=25 MeV ve q=-1 olduğunda 
+ulaşılır. Bu durum bize κ=25 MeV değerinin tutarlı bir seçim olduğunu 
+göstermektedir. Eğri, manyetik momentin izovektör karakteri nedeniyle, beklendiği 
+gibi q=-1’de deneysel değerlerle kesişmektedir. Ele alınan izotop zincirinin diğer 
+çekirdekleri için de aynı spin-spin etkileşme güç parametresi ve q=-1 değeri 
+kullanılmıştır.  
+Tablo 3.2.’de incelenen çekirdeklerinin QPNM ile hesaplanan taban durum seviye 
+yapıları verilmiştir.  
+Tablo 3. 2. 153-179Yb çekirdeklerinin QPNM ile hesaplanan taban durum seviye yapıları. Burada 
+
+2
+Kv
+ij
+G
+’nın 
+normalizasyon şartına katkısı 0.01’den büyük olan seviyeler ile iki-kuaziparçacık (2qp) genliklerinin (
+'
+ss
+
+) fonon dolga fonksiyonuna katkısı % 1.5’ten büyük olan seviyeler alınmıştır. 
+Çekirdek 
+Seviye Yapısı 
+Çift Korun Fonon Yapısı 
+
+
+2
+%
+z
+j
+K
+Nn
+N
+
+
+
+
+
+ 
+
+
+2
+%
+z
+Kv
+ij
+i
+G
+Q
+Nn
+
+
+
+
+
+
+ 
+ 
+(MeV) 
+'
+ss
+
+ 
+2qp yapısı 
+153Yb 
+% 99.8 [503] ↑ 
+%0.013 Q1 ⨂ [503] ↑ 
+2.448 
+0.707 
+nn 301↓-501↓ 
+%0.014 Q11 ⨂ [503] ↑ 
+5.872 
+0.630 
+-0.212 
+0.152 
+nn 101↑-312↓ 
+pp 530↑-550↑ 
+pp 541↑-532↓ 
+%0.032 Q20 ⨂ [503] ↑ 
+6.702 
+0.234 
+0.222 
+-0.492 
+-0.218 
+-0.150 
+nn 101↓-301↓ 
+nn 211↓-411↓ 
+pp 530↑-530↑ 
+pp 541↑-532↓ 
+pp 532↑-523↓ 
+%0.010 Q22 ⨂ [503] ↑ 
+6.916 
+-0.643 
+nn 101↓-301↓ 
+%0.033 Q28 ⨂ [503] ↑ 
+7.523 
+0.378 
+-0.392 
+0.358 
+nn 422↓-402↓ 
+pp 541↑-521↑ 
+pp 532↑-523↓ 
+%0.019 Q29 ⨂ [503] ↑ 
+7.722 
+-0.374 
+0.150 
+0.521 
+0.159 
+nn 211↑-402↓ 
+nn 422↓-402↓ 
+pp 541↑-521↑ 
+pp 532↑-523↓ 
+ 
+ 
+
+--- PAGE BREAK ---
+19 
+ 
+ 
+ 
+Tablo 3.2. (Devamı). 
+Çekirdek 
+Seviye Yapısı 
+Çift Korun Fonon Yapısı 
+
+
+2
+%
+z
+j
+K
+Nn
+N
+
+
+
+
+
+ 
+
+
+2
+%
+z
+Kv
+ij
+i
+G
+Q
+Nn
+
+
+
+
+
+
+ 
+ 
+(MeV) 
+'
+ss
+
+ 
+2qp yapısı 
+155Yb 
+% 99.8 [523] ↑ 
+%0.010 Q2 ⨂ [523] ↑ 
+2.829 
+0.707 
+nn 101↓-521↓ 
+%0.012 Q9 ⨂ [523] ↑ 
+5.679 
+-0.662 
+pp 530↑-550↑ 
+%0.014 Q16 ⨂ [523] ↑ 
+6.495 
+0.370 
+0.277 
+0.383 
+-0.277 
+nn 301↓-550↑ 
+nn 202↓-411↑ 
+pp 530↑-530↑ 
+pp 541↑-532↓ 
+%0.030 Q27 ⨂ [523] ↑ 
+7.490 
+0.234 
+0.336 
+0.269 
+-0.423 
+nn 321↓-321↓ 
+nn 411↑-402↓ 
+pp 541↑-521↑ 
+pp 532↑-523↓ 
+%0.010 Q31 ⨂ [523] ↑ 
+7.794 
+-0.341 
+-0.249 
+0.519 
+nn 202↓-402↓ 
+pp 541↑-521↑ 
+pp 422↑-402↑ 
+%0.016 Q32 ⨂ [523] ↑ 
+7.815 
+-0.326 
+-0.272 
+-0.478 
+0.191 
+nn 202↓-402↓ 
+pp 541↑-521↑ 
+pp 422↑-402↑ 
+pp 413↑-404↓ 
+%0.035 Q44 ⨂ [523] ↑ 
+8.932 
+-0.183 
+0.304 
+0.553 
+nn 402↓-651↑ 
+pp 532↑-512↑ 
+pp 523↑-514↓ 
+157Yb 
+% 99.8 [523] ↑ 
+%0.019 Q1 ⨂ [523] ↑ 
+2.550 
+0.706 
+nn 101↓-521↓ 
+%0.016 Q3 ⨂ [523] ↑ 
+3.846 
+0.698 
+nn 530↑-521↓ 
+%0.017 Q10 ⨂ [523] ↑ 
+5.675 
+-0.679 
+pp 530↑-550↑ 
+%0.019 Q20 ⨂ [523] ↑ 
+6.694 
+-0.216 
+0.173 
+0.199 
+-0.510 
+0.182 
+nn 101↑-312↓ 
+nn 321↓-321↓ 
+nn 202↓-411↑ 
+pp 530↑-530↑ 
+pp 541↑-532↓ 
+%0.024 Q31 ⨂ [523] ↑ 
+7.504 
+-0.355 
+0.301 
+-0.233 
+-0.357 
+nn 532↓-501↑ 
+nn 402↓-651↑ 
+pp 541↑-521↑ 
+pp 532↑-523↓ 
+%0.013 Q35 ⨂ [523] ↑ 
+7.809 
+-0.180 
+0.380 
+0.303 
+-0.361 
+-0.228 
+nn 301↓-530↑ 
+nn 202↓-402↓ 
+pp 541↑-521↑ 
+pp 422↑-402↑ 
+pp 413↑-404↓ 
+%0.022 Q38 ⨂ [523] ↑ 
+8.007 
+0.621 
+pp 413↑-404↓ 
+%0.019 Q47 ⨂ [523] ↑ 
+8.910 
+0.394 
+0.359 
+0.389 
+nn 530↑-501↓ 
+pp 532↑-512↑ 
+pp 523↑-514↓ 
+%0.012 Q48 ⨂ [523] ↑ 
+8.937 
+-0.586 
+0.217 
+0.261 
+nn 530↑-501↓ 
+pp 532↑-512↑ 
+pp 523↑-514↓ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- PAGE BREAK ---
+20 
+ 
+ 
+ 
+Tablo 3.2. (Devamı). 
+Çekirdek 
+Seviye Yapısı 
+Çift Korun Fonon Yapısı 
+
+
+2
+%
+z
+j
+K
+Nn
+N
+
+
+
+
+
+ 
+
+
+2
+%
+z
+Kv
+ij
+i
+G
+Q
+Nn
+
+
+
+
+
+
+ 
+ 
+(MeV) 
+'
+ss
+
+ 
+2qp yapısı 
+159Yb 
+%99.9 [512] ↑ 
+%0.011 Q4 ⨂ [512] ↑ 
+3.486 
+0.693 
+nn 530↑-521↓ 
+%0.013 Q34 ⨂ [512] ↑ 
+7.546 
+-0.266 
+-0.268 
+0.290 
+0.337 
+0.237 
+0.157 
+nn 301↓-530↑ 
+nn 530↑-501↓ 
+nn 651↑-642↓ 
+pp 541↑-521↑ 
+pp 532↑-523↓ 
+pp 413↑-404↓ 
+ 
+ 
+%0.022 Q40 ⨂ [512] ↑ 
+7.913 
+0.268 
+0.226 
+-0.385 
+0.161 
+-0.272 
+nn 530↑-541↓ 
+nn 402↓-651↑ 
+nn 651↑-642↓ 
+pp 532↑-523↓ 
+pp 413↑-404↓ 
+%0.023 Q49 ⨂ [512] ↑ 
+8.597 
+0.244 
+-0.188 
+0.566 
+nn 202↓-642↓ 
+pp 532↑-512↑ 
+pp 523↑-514↓ 
+161Yb 
+% 99.9 [521] ↑ 
+%0.010 Q3 ⨂ [521] ↑ 
+3.473 
+-0.700 
+nn 530↑-501↓ 
+%0.010 Q50 ⨂ [521] ↑ 
+8.779 
+-0.562 
+0.168 
+0.291 
+nn 301↓-550↑ 
+pp 532↑-512↑ 
+pp 523↑-514↓ 
+163Yb 
+% 99.9 [521] ↑ 
+%0.010 Q3 ⨂ [521] ↑ 
+3.641 
+0.701 
+nn 530↑-501↓ 
+%0.012 Q30 ⨂ [521] ↑ 
+7.557 
+-0.191 
+-0.152 
+0.321 
+-0.196 
+0.435 
+nn 431↓-660↑ 
+nn 101↑-532↓ 
+nn 411↓-651↓ 
+pp 541↑-521↑ 
+pp 532↑-523↓ 
+165Yb 
+% 99.9 [523] ↑ 
+%0.010 Q3 ⨂ [523] ↑ 
+3.781 
+-0.701 
+nn 550↓-501↓ 
+%0.010 Q14 ⨂ [523] ↑ 
+5.694 
+-0.611 
+0.244 
+pp 530↓-550↓ 
+pp 411↓-402↓ 
+%0.010 Q55 ⨂ [523] ↑ 
+9.110 
+-0.208 
+0.183 
+-0.274 
+-0.517 
+nn 301↓-521↓ 
+nn 312↓-312↓ 
+pp 532↑-512↑ 
+pp 523↑-514↓ 
+167Yb 
+% 99.9 [523] ↑ 
+%0.013 Q21 ⨂ [523] ↑ 
+6.604 
+-0.419 
+-0.196 
+0.239 
+-0.386 
+nn 431↓-660↑ 
+nn 321↓-321↓ 
+pp 530↑-530↑ 
+pp 541↑-532↓ 
+%0.010 Q37 ⨂ [523] ↑ 
+7.951 
+-0.175 
+0.176 
+0.480 
+0.157 
+-0.220 
+-0.166 
+-0.210 
+nn 501↓-761↓ 
+nn 202↓-422↓ 
+nn 202↓-642↓ 
+nn 651↓-651↓ 
+nn 312↓-312↓ 
+pp 541↑-521↑ 
+pp 532↑-523↓ 
+%0.010 Q60 ⨂ [523] ↑ 
+9.351 
+-0.264 
+0.422 
+-0.170 
+-0.172 
+0.169 
+0.348 
+nn 301↓-521↓ 
+nn 550↓-530↓ 
+nn 651↓-651↓ 
+nn 312↓-752↓ 
+pp 532↑-512↑ 
+pp 523↑-514↓ 
+ 
+ 
+ 
+
+--- PAGE BREAK ---
+21 
+ 
+ 
+ 
+Tablo 3.2. (Devamı). 
+Çekirdek 
+Seviye Yapısı 
+Çift Korun Fonon Yapısı 
+
+
+2
+%
+z
+j
+K
+Nn
+N
+
+
+
+
+
+ 
+
+
+2
+%
+z
+Kv
+ij
+i
+G
+Q
+Nn
+
+
+
+
+
+
+ 
+ 
+(MeV) 
+'
+ss
+
+ 
+2qp yapısı 
+169Yb 
+% 99.9 [633] ↓ 
+%0.018 Q1 ⨂ [633] ↓ 
+2.619 
+-0.706 
+nn 202↓-651↑ 
+%0.010 Q6 ⨂ [633] ↓ 
+4.178 
+0.609 
+-0.345 
+nn 550↓-750↑ 
+pp 413↓-402↑ 
+%0.010 Q14 ⨂ [633] ↓ 
+5.665 
+-0.660 
+pp 530↑-550↑ 
+%0.021 Q22 ⨂ [633] ↓ 
+6.594 
+0.267 
+0.391 
+-0.419 
+nn 431↓-660↑ 
+nn 321↓-321↓ 
+pp 541↑-532↓ 
+%0.014 Q40 ⨂ [633] ↓ 
+7.930 
+-0.486 
+-0.226 
+-0.257 
+-0.240 
+nn 431↓-431↓ 
+nn 431↑-422↓ 
+nn 312↑-303↓ 
+pp 532↑-523↓ 
+ 
+ 
+%0.018 Q52 ⨂ [633] ↓ 
+8.784 
+0.494 
+0.355 
+-0.150 
+nn 431↓-651↓ 
+nn 651↓-651↓ 
+pp 523↑-514↓ 
+%0.020 Q59 ⨂ [633] ↓ 
+9.394 
+0.180 
+0.209 
+0.562 
+nn 301↓-521↓ 
+nn 303↓-512↑ 
+pp 523↑-514↓ 
+173Yb 
+% 99.9 [512] ↑ 
+%0.015 Q2 ⨂ [512] ↑ 
+3.320 
+0.705 
+nn 550↑-521↓ 
+%0.013 Q32 ⨂ [512] ↑ 
+7.327 
+0.335 
+0.524 
+0.189 
+nn 321↓-501↓ 
+nn 501↓-761↓ 
+pp 532↑-523↓ 
+%0.015 Q42 ⨂ [512] ↑ 
+7.945 
+0.251 
+0.486 
+0.322 
+nn 651↓-651↓ 
+nn 312↑-303↓ 
+pp 532↑-523↓ 
+%0.015 Q51 ⨂ [512] ↑ 
+8.714 
+0.508 
+0.232 
+0.163 
+0.288 
+nn 431↓-651↓ 
+nn 202↓-411↑ 
+nn 651↓-651↓ 
+pp 413↑-404↓ 
+%0.016 Q61 ⨂ [512] ↑ 
+9.514 
+0.404 
+0.515 
+nn 550↓-530↓ 
+pp 523↑-514↓ 
+175Yb 
+% 99.9 [514] ↑ 
+%0.016 Q2 ⨂ [514] ↑ 
+3.183 
+-0.626 
+0.315 
+nn 550↑-521↓ 
+nn 312↓-512↓ 
+%0.014 Q34 ⨂ [514] ↑ 
+7.293 
+0.160 
+0.502 
+0.288 
+0.153 
+0.182 
+nn 550↓-550↓ 
+nn 501↓-761↓ 
+nn 761↓-761↓ 
+pp 530↑-530↑ 
+pp 532↑-523↓ 
+%0.012 Q44 ⨂ [514] ↑ 
+8.269 
+0.531 
+0.152 
+0.285 
+-0.140 
+nn 651↓-651↓ 
+nn 312↑-303↓ 
+pp 541↑-521↑ 
+pp 413↑-404↓ 
+%0.016 Q51 ⨂ [514] ↑ 
+8.671 
+0.407 
+-0.308 
+0.164 
+-0.160 
+0.350 
+nn 431↓-651↓ 
+nn 321↓-301↓ 
+nn 651↓-651↓ 
+pp 541↑-521↑ 
+pp 413↑-404↓ 
+%0.019 Q60⨂ [514] ↑ 
+9.496 
+0.640 
+pp 523↑-514↓ 
+177Yb 
+%99.8 [624] ↑ 
+%0.013 Q1 ⨂ [624] ↑ 
+2.408 
+-0.706 
+nn 312↓-512↓ 
+%0.026 Q2 ⨂ [624] ↑ 
+3.034 
+-0.705 
+nn 550↑-521↓ 
+%0.011 Q22 ⨂ [624] ↑ 
+6.261 
+0.554 
+0.272 
+-0.263 
+nn 431↓-660↑ 
+nn 321↓-321↓ 
+pp 541↑-532↓ 
+ 
+ 
+
+--- PAGE BREAK ---
+22 
+ 
+ 
+ 
+Tablo 3.2. (Devamı). 
+Çekirde
+k 
+Seviye Yapısı 
+ 
+Çift Korun Fonon Yapısı 
+
+
+2
+%
+z
+j
+K
+Nn
+N
+
+
+
+
+
+
+
+2
+%
+z
+Kv
+ij
+i
+G
+Q
+Nn
+
+
+
+
+
+
+ 
+IπK 
+
+(MeV) 
+'
+ss
+
+ 
+2qp yapısı 
+171Yb 
+% 99.42 [521] ↑ 
+%0.007 Q1 ⨂ [521] ↑ 
+1+0 
+2.643 
+-0.707 
+nn 211↑-422↓ 
+%0.006 Q18 ⨂ [521] ↑ 
+1+0 
+6.589 
+-0.464 
+-0.414 
+nn 651↓-631↓ 
+pp 541↓-532↑ 
+%0.009 Q31 ⨂ [521] ↑ 
+1+0 
+7.910 
+-0.200 
+0.453 
+0.381 
+nn 422↓-651↑ 
+nn 411↑-642↓ 
+pp 532↑-523↓ 
+%0.007 Q125 ⨂ [521] ↑ 
+1+1 
+9.683 
+-0.177 
+-0.577 
+pp 514↑-514↑ 
+pp 633↑-404↓ 
+%0.008 Q126 ⨂ [521] ↑ 
+1+1 
+9.729 
+-0.413 
+-0.185 
+0.346 
+nn 532↑-503↓ 
+pp 514↑-514↑ 
+pp 633↑-404↓ 
+179Yb 
+% 97.64 [510] ↑ 
+%0.014 Q1 ⨂ [510] ↑ 
+1+0 
+2.106 
+-0.707 
+nn 402↓-651↑ 
+%0.011 Q7 ⨂ [510] ↑ 
+1+1 
+2.909 
+0.573 
+0.281 
+0.300 
+nn 521↓-510↑ 
+nn 512↓-512↓ 
+pp 411↑-411↑ 
+%0.076 Q8 ⨂ [510] ↑ 
+1+1 
+2.980 
+0.409 
+-0.428 
+-0.345 
+nn 521↓-510↑ 
+nn 512↓-512↓ 
+pp 411↑-411↑ 
+%0.012 Q9 ⨂ [510] ↑ 
+1+1 
+3.178 
+0.695 
+nn 521↑-512↓ 
+%0.013 Q31 () ⨂ [510] ↑ 
+1+0 
+7.184 
+0.541 
+0.234 
+0.153 
+0.205 
+nn 532↓-521↑ 
+pp 530↑-530↑ 
+pp 541↑-532↓ 
+pp 532↑-523↓ 
+%0.027 Q89 ⨂ [510] ↑ 
+1+1 
+7.745 
+-0.259 
+0.471 
+-0.208 
+nn 640↑-651↓ 
+nn 624↓-624↓ 
+pp 420↑-402↓ 
+%0.016 Q97 ⨂ [510] ↑ 
+1+1 
+8.303 
+-0.201 
+-0.195 
+-0.214 
+0.224 
+0.415 
+0.228 
+nn 640↓-640↓ 
+nn 642↑-613↓ 
+nn 624↓-624↓ 
+pp 541↑-523↓ 
+pp 512↑-523↓ 
+pp 402↑-413↓ 
+%0.010 Q45 ⨂ [510] ↑ 
+1+0 
+8.330 
+-0.317 
+-0.183 
+0.243 
+-0.254 
+0.358 
+0.245 
+nn 440↑-411↓ 
+nn 422↓-651↑ 
+nn 312↑-303↓ 
+pp 541↑-521↑ 
+pp 422↑-402↑ 
+pp 413↓-404↑ 
+%0.010 Q48 ⨂ [510] ↑ 
+1+0 
+8.595 
+-0.603 
+nn 312↑-303↓ 
+%0.090 Q126 ⨂ [510] ↑ 
+1+1 
+9.804 
+0.210 
+0.250 
+0.347 
+nn 640↓-620↓ 
+nn 620↑-651↓ 
+nn 642↓-624↓ 
+Tek kütle numaralı deforme çekirdeklerde kuaziparçacıkfonon etkileşmelerinin bir 
+sonucu olarak dalga fonksiyonunun kuaziparçacıkfonon bileşenleri taban ve 
+uyarılmış durumdaki pek çok seviyeye karışmaktadır [50]. Sayısal hesaplamalar dalga 
+fonksiyonunun tek kuaziparçacık kısmının (
+j
+K
+N ) incelenen tek çekirdeklerin taban 
+durum seviye yapısına katkısının yaklaşık %99,9 olduğunu, kuaziparçacıkfonon 
+kısmından (
+Kv
+ij
+G
+) ise sadece %0,1 civarında bir katkı geldiğini göstermektedir. Bu 
+durum çalışmada ele alınan tek kütle numaralı çekirdeklerin taban durum seviye 
+yapılarının kuaziparçacıkfonon etkileşmelerinden zayıf biçimde etkilendiğini ortaya 
+koymaktadır. Bu nedenle bu çekirdeklerin taban durumları baskın biçimde tek 
+kuaziparçacık yapısına sahiptir. 
+
+--- PAGE BREAK ---
+23 
+ 
+ 
+ 
+Kuaziparçacıkfonon karışımlarının tek çekirdeklerin taban durum seviye yapılarına 
+katkısı önemsenmeyecek kadar küçük olmasına rağmen, bu küçük karışımların 
+koherent katkılarının tek çekirdeklerin taban durum 
+.
+eff
+s
+s
+g
+g ve 
+K
+g  faktörleri üzerine 
+etkisi çok büyüktür [38,68]. Tablo 3.3.’te, incelenen çekirdeklerin QPNM ile 
+hesaplanan taban durum 
+.
+eff
+s
+s
+g
+g ve 
+K
+g  değerlerinin QTDA (Kuaziparçacık Tamm-
+Dancoff Yaklaşımı), KPM (Kuliev-Pyatov Metodu), SPM (Tek Parçacık Model) 
+hesapları ve deneysel sonuçlar ile karşılaştırılması verilmiştir. Taban durum spinleri 
+K=1/2 olan 171,179Yb çekirdekleri ayrıca ele alınacağı için burada yer verilmemiştir. 
+Tablo 3. 3. Çalışmada ele alınan tek kütle numaralı çekirdekler için QPNM kullanılarak hesaplanan taban durum 
+.
+eff
+s
+s
+g
+g 
+ve 
+K
+g
+ değerlerinin QTDA, KPM, SPM hesapları ve deneysel veriler ile karşılaştırılması.  
+Tablo 3.3.’ten görüldüğü gibi taban durum 
+.
+eff
+s
+s
+g
+g ve 
+K
+g  faktörleri için deneysel 
+veriyle en iyi uyum QPNM hesaplamaları ile elde edilmiştir. KPM ve QTDA sonuçları 
+birbirine çok yakın olmakla birlikte deneysel veriden büyük sapmalar göstermektedir. 
+KPM ve QTDA’nın benzer sonuçlar vermesinin nedeni her iki metotta da çift-çift 
+korun taban durumunun BCS vakumuna karşılık gelmesidir [35-44,68]. 
+KPM bağımsız kuaziparçacıklar modeline dayanır ve çekirdekteki manyetik dipol 
+momentin titreşimleri varsayımından yola çıkarak Tamm-Dancoff yaklaşımı (TDA) 
+çerçevesinde tek kütle numaralı çekirdeklerin taban durum manyetik özelliklerini 
+açıklar. Bu titreşimler çift-çift çekirdeklerde enerji aralığının (gap) üzerindeki 1+ 
+uyarılmalarını üretir. Bu metotta tek kütleli çekirdeklerdeki spin polarizasyon olayı, 
+korun dışındaki tek nükleonun çift korun 1+ uyarılmaları üzerinden saçılmasının bir 
+sonucu olarak yorumlanmıştır. KPM’de tek çekirdeğin dalga fonksiyonu tek ve üç 
+kuaziparçacık bileşenlerinden oluşur [35-44,68]. KPM’de sadece kuaziparçacık 
+Çek. 
+.
+eff
+s
+s
+g
+g 
+K
+g
+ 
+QPNM 
+QTDA 
+KPM 
+Deney 
+QPNM 
+QTDA 
+KPM 
+SPM 
+Deney 
+153Yb 
+0.6604 
+0.6404 
+0.5988 
+0.943(25) 
+-0.2902 
+-0.2814 
+-0.2631 
+-0.4394 
+-0.414(11) 
+155Yb 
+0.6632 
+0.6061 
+0.6014 
+0.798(18) 
+-0.3026 
+-0.2765 
+-0.2744 
+-0.4562 
+-0.364(8) 
+157Yb 
+0.6611 
+0.6261 
+0.5990 
+0.640(6) 
+-0.3017 
+-0.2857 
+-0.2733 
+-0.4563 
+-0.292(3) 
+159Yb 
+0.6378 
+0.5680 
+0.5670 
+0.584(9) 
+-0.3110 
+-0.2770 
+-0.2765 
+-0.4877 
+-0.285(4) 
+161Yb 
+0.6427 
+0.5748 
+0.5739 
+0.698(14) 
+-0.3956 
+-0.3538 
+-0.3533 
+-0.6156 
+-0.430(9) 
+163Yb 
+0.6473 
+0.5807 
+0.5793 
+0.692(13) 
+-0.4511 
+-0.4047 
+-0.4038 
+-0.6970 
+-0.482(9) 
+165Yb 
+0.6417 
+0.5714 
+0.5709 
+0.565(11) 
+0.2584 
+0.2301 
+0.2299 
+0.4028 
+0.228(4) 
+167Yb 
+0.6353 
+0.561 
+0.5604 
+0.634(11) 
+0.2695 
+0.2379 
+0.2377 
+0.4242 
+0.269(4) 
+169Yb 
+0.6300 
+0.5546 
+0.554 
+0.626(7) 
+-0.2634 
+-0.2319 
+-0.2317 
+-0.4182 
+-0.262(3) 
+173Yb 
+0.6335 
+0.5595 
+0.5585 
+0.718(0) 
+-0.3712 
+-0.3278 
+-0.3272 
+-0.5859 
+-0.421(0) 
+175Yb 
+0.6355 
+0.561 
+0.5605 
+0.461(73) 
+0.2541 
+0.2243 
+0.2242 
+0.3999 
+0.184(29) 
+177Yb 
+0.6266 
+0.5479 
+0.5478 
+0.636(11) 
+-0.2297 
+-0.2008 
+-0.2008 
+-0.3665 
+-0.233(4) 
+
+--- PAGE BREAK ---
+24 
+ 
+ 
+ 
+etkileşmelerinin göz önüne alınması bu metot ile hesaplanan 
+.
+eff
+s
+s
+g
+g ve 
+K
+g  
+değerlerinin QPNM sonuçlarından farklılaşmasının nedenlerinden biridir. Çalışmalar 
+kuaziparçacık ve fononlar arasındaki etkileşmelerin hesaba katılmasının tek kütle 
+numaralı çekirdeklerin seviye yapısının uygun biçimde tasvirine büyük katkı verdiğini 
+göstermektedir [50]. 
+QPNM sonuçları ile QTDA sonuçları arasındaki farkın diğer bir nedeni ise QTDA ve 
+ile QPNM’in baz aldığı QRPA taban durumları arasındaki temel farklılıklardır. 
+Bilindiği gibi QTDA taban durumu bağımsız kuaziparçacık vakumu iken QRPA taban 
+durumu saf kuaziparçacık değildir, kuaziparçacıklar arası etkileşmeler de hesaba 
+katılır. Bu durum QTDA ve QTDA’ya dayanan KPM hesaplamalarında taban durum 
+ve uyarılmış durumların asimetrik davranışlarına neden olur. Hesaplamalarda taban 
+durum etkileşmelerinin dikkate alınması 1+ titreşim seviyelerin doğru olarak tasvirinde 
+büyük öneme sahiptir [35-44,68]. 
+.
+eff
+s
+s
+g
+g için QPNM ile elde edilen sonuçlar 
+.
+(0.5
+0.7)
+eff
+s
+s
+g
+g
+
+
+ fenemolojik değeri 
+ile de uyumludur. Spin jiromanyetik faktörün renormalizasyonunun açıklanması 
+nükleer fiziğin en önemli problemlerinden biridir. Spin jiromanyetik faktörün sadece 
+tek kütle numaralı çekirdeklerin manyetik momentleri üzerine etkisi yoktur, aynı 
+zamanda tek ve çift-çift kütle numaralı çekirdeklerin manyetik dipol uyarılmalarının 
+hesaplanmasında da büyük öneme sahiptir. Burada ortaya koyulan mikroskobik 
+yaklaşımda problemin çözümü tek kalan nükleon ile kor arasındaki etkileşimin doğru 
+olarak tasvirinde yatmaktadır [36,68]. Bu amaçla, tek nükleonun çift kor üzerindeki 
+polarizasyon etkisi valans nükleonunun çift-çift korun tek fonon titreşimleri üzerinden 
+saçılması olarak ele alınmıştır. Daha önce değindiğimiz gibi incelenen tek kütleli 
+çekirdeklerin taban durumlarında kuaziparçacıkfonon etkileşmelerinin katkısı çok 
+küçüktür, ancak elde edilen sonuçlar kuaziparçacıkfonon karışımlarından gelen bu 
+küçük katkıların tek kütle numaralı çekirdeklerde gözlenen spin polarizasyon etkilerini 
+açıklamakta yeterli olduğunu ve 
+s
+g  spin jiromanyetik faktörü uygun biçimde 
+renormalize ettiğini göstermektedir [36,68]. Bu sonuçlar Arima ve Horie (1954) [26] 
+tarafından ortaya atılan tek kütle numaralı çekirdeklerde tek kalan nükleonun, yine bu 
+
+--- PAGE BREAK ---
+25 
+ 
+ 
+ 
+nükleonun korun M1 dış alanı ile etkileşiminden güçlü biçimde etkilenebileceği fikri 
+ile uyuşmaktadır.  
+Spin polarizasyona en büyük katkı en güçlü M1 geçişlerinin görüldüğü (spin flip 
+rezonansı) 7-11 MeV enerji aralığındaki kor fononlarından gelmektedir. Bu durumu 
+Şekil 3.2.’de açık bir şekilde görebiliriz.  
+1
+2
+6
+6
+11
+15
+12
+15
+7
+9
+10
+12
+7
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+1.0
+1.1
+B(M1) [2
+N] / 1 MeV
+geff.
+s /g
+s
+169Yb
+168Yb
+ K=7/2 [633]
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+Korun  0+ fononunun enerjisi  i) [MeV]
+IpK=1+0
+ 
+Şekil 3.2. (a) Korun Kπ=0+ uyarılmalarının 
+.
+eff
+s
+s
+g
+g faktöre katkısı. (b) 168Yb çekirdeğinde Kπ=0+ uyarılmalarının 
+1 MeV enerji aralığında QRPA ile hesaplanan toplam M1 gücü. 
+169Yb çekirdeğinde polarizayonun en büyük olduğu yani 
+z
+eff
+s
+s
+g
+g’nin en küçük olduğu 
+nokta 168Yb kor çekirdeğinin Kπ=0+ seviyelerine ait en büyük B(M1) geçişlerinin 
+görüldüğü spin-flip bölgesine denk gelmektedir. 
+Şimdi ilgimizi taban durum spin ve paritesi Kπ=1/2- olan 171,179Yb çekirdeklerine 
+çevireceğiz. Tablo 3.4.’te 171,179Yb çekirdeklerinin deneysel manyetik momentleri ile 
+farklı yaklaşımlar (QPNM, QTDA, KPM) kullanılarak hesaplanan taban durum 
+manyetik özellikleri verilmiştir. 
+z
+eff
+s
+s
+g
+g, 
+eff
+s
+s
+g
+g
+
+ ve 
+K
+g  sonuçları, çekirdeğin 
+
+--- PAGE BREAK ---
+26 
+ 
+ 
+ 
+kolektif hareketini temsil eden 
+R
+g  faktöründen bağımsızdır [45]. Bununla birlikte 
+K=1/2 olan çekirdekler için 
+
+
+0
+K
+R
+b
+g
+g
+
+ ve 
+.
+teo
+
+ değerlerini belirleyebilmek için 
+R
+g  ve 
+ayrıca dönme çiftlenim parametresinden (a) gelen katkılar dikkate alınmalıdır. 
+171,179Yb çekirdeklerinin manyetik moment hesaplamalarında Jain vd. (1990) [51] 
+çalışmasında yer alan yarı-deneysel a değerleri kullanılmıştır. 171Yb çekirdeği için 
+R
+g  
+faktöre bağlı tüm hesaplamalar, deneysel olarak belirlenen
+
+0.282 5
+R
+g 
+ değeri 
+kullanılarak yapılmıştır. Öte yandan, 179Yb çekirdeği için ölçülmüş deneysel bir 
+R
+g  
+değeri bulunmadığından serinin aynı çekirdekleri olması fikrinden yola çıkılarak 179Yb 
+çekirdeği için gR faktöre bağlı nicelikler de gR=0.282 değeri ile hsaplanmış ve elde 
+edilen sonuçlar Tablo 3.3.’te sunulmuştur.  
+Tablo 3. 4. 171,179Yb çekirdeklerinin QPNM model ile hesaplanan 
+z
+eff
+s
+s
+g
+g, 
+eff
+s
+s
+g
+g
+
+, gK ve 
+
+
+0
+K
+R
+b
+g
+g
+
+ faktörlerinin 
+farklı modeller ile karşılaştırılması.  
+ 
+ 
+ 
+Tablo 3.4.’ten de görüldüğü gibi QPNM sonuçları diğer yaklaşımlara oranla deneysel 
+veri ile en iyi uyumu göstermektedir. QPNM ile elde edilen 
+z
+eff
+free
+s
+s
+g
+g
+ ve 
+eff
+free
+s
+s
+g
+g
+
+ 
+spin jiromanyetik faktörleri QTDA ve KPM sonuçlarına oranla daha yüksektir [42]. 
+Genel bir varsayım olarak hem statik hem de geçiş M1 moment hesaplamalarında 
+0.6
+0.7
+eff
+free
+s
+s
+g
+g
+
+
+ değeri kullanılır. Önceki çalışmalarımızda gösterildiği gibi, K>1/2 
+durumu için 
+'
+z
+s
+s
+
+ matris elemanlarının renormalizasyonu ile 
+z
+eff
+s
+s
+g
+g spin 
+jiromanyetik faktörü ortaya çıkar. Öte yandan, K=1/2 durumlu çekirdekler için 
+z
+spin 
+matris elemanına ek olarak  spin matris elemanı da vardır [30,31,45,46]. Bununla 
+birlikte, her iki spin matris elemanının renormalizasyonları eşit değildir. Tablo 3.4.’te 
+de gösterildiği gibi 
+z
+eff
+s
+s
+g
+g değerleri 
+eff
+s
+s
+g
+g
+
+ değerlerinden daha yüksektir. Teorik 
+olarak 
+'
+z
+s
+s
+
+ matris elemanlarının renormalizasyonu korun (170,178Yb) 1+0 
+uyarılmaları ile ilişkiliyken, 
+'
+s
+s
+
+ matris elemanının renormalizasyonu tek kalan 
+Çekirdek 
+a  
+Model 
+z
+eff
+s
+s
+g
+g 
+eff
+s
+s
+g
+g
+
+ 
+gK 
+
+
+0
+K
+R
+b
+g
+g
+
+ 
+171Yb 
+0.85 
+QPNM 
+0.647 
+0.363 
+1.194 
+0.618 
+QTDA 
+0.553 
+0.095 
+1.021 
+0.349 
+KPM 
+0.552 
+0.136 
+1.019 
+0.389 
+179Yb 
+0.20 
+QPNM 
+0.646 
+0.367 
+-1.543 
+1.196 
+QTDA 
+0.543 
+0.076 
+-1.297 
+0.292 
+KPM 
+0.542 
+0.120 
+-1.295 
+0.430 
+
+--- PAGE BREAK ---
+27 
+ 
+ 
+ 
+nükleon ve korun 1+1 uyarılmaları arasındaki etkileşime bağlıdır [30,31,45,46]. Bu 
+nedenle 
+'
+z
+s
+s
+
+ ve 
+'
+s
+s
+
+ matris elemanlarının renormalizasyon derecesi, yani 
+z
+eff
+s
+s
+g
+g ve 
+eff
+s
+s
+g
+g
+
+ değerleri, korun 1+0 ve 1+1 kolektif uyarılmalarının seviye 
+yoğunluğuna kuvvetle bağlıdır. 1+1 durumlarının seviye yoğunluğu her zaman 1+0 
+durumlarının seviye yoğunluğundan daha fazla olduğu için K=1/2 durumlarında iki 
+farklı gs faktörü oluşur. Bu duruma bir örnek olarak, 170Yb (171Yb kor çekirdeği)’nin 
+Iπ=1+ uyarılmalarının K=0 ve K=1 dallarına ait seviye dağılımı Şekil 3.4.’te verilmiştir.  
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+170Yb
+Kp=1+
+i [MeV]
+Kp=0+
+ 
+Şekil 3.3. 170Yb çekirdeğinde Iπ=1+ uyarılmalarının K=0 ve K=1 dallarına ait seviye yoğunluğu. 
+Görüldüğü gibi 2-15 MeV enerji aralığında K=1 dalına ait seviyelerin sayısı 237 iken, 
+K=0 dalına ait seviye sayısı 144’tür [45].  
+z
+eff
+s
+s
+g
+g ve 
+eff
+s
+s
+g
+g
+
+ faktörlerin kordaki K=0 ve K=1 dallarındaki M1 geçiş 
+olasılıklarına ve seviye yoğunluğuna bağlılığı Şekil 3.4.’te net bir şekilde 
+görülebilmektedir. Şekil 3.4. (a, b)’de 171Yb çekirdeğinin 
+z
+eff
+s
+s
+g
+g ve 
+eff
+s
+s
+g
+g
+
+ 
+faktörlerinin renormalizasyonu, Şekil 3.4. (c, d)’de ise 171Yb çekirdeğinin kor 
+çekirdeği olan 170Yb’nin 2-15 MeV enerji aralığındaki toplam M1 gücü ve bu güce 
+katkıda bulunan seviyelerin sayısı verilmiştir. Görüldüğü gibi 
+z
+eff
+s
+s
+g
+g ve 
+eff
+s
+s
+g
+g
+
+en 
+küçük olduğu yani 
+'
+z
+s
+s
+
+ ve 
+'
+s
+s
+
+ matris elemanlarının renormalizasyonunun 
+en büyük olduğu bölge spin-flip rezonansın sirasiyla K=0 ve K=1 dallarına karşılık 
+
+--- PAGE BREAK ---
+28 
+ 
+ 
+ 
+gelmektedir. Öte yandan K=0 dalına katkı veren seviye sayısı K=1 dalına katkı veren 
+seviyelerin sayısının yaklaşık 2 katıdır. Bu nedenle 
+z
+eff
+s
+s
+g
+g değeri 
+eff
+s
+s
+g
+g
+
+ değerinin 
+2 katıdır. Kuaziparçacık⨂fonon konfigürasyonlarının taban duruma katkısı oldukça 
+küçük olsa da gibi görünse de (Tablo 3.2.), Şekil 3.4. (a, b)’de de sunulduğu gibi, bu 
+küçük katkılar 
+z
+eff
+s
+s
+g
+g ve 
+eff
+s
+s
+g
+g
+
+ faktörleri kuvvetlice renormalize etmektedir [43].  
+1
+2
+3
+7
+8
+10
+17
+13
+9
+7
+12
+11
+7
+7
+8
+13
+16
+18
+19
+24
+27
+28
+17
+28
+24
+20
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+1.0
+1.1
+B(M1) [2
+N] / 1 MeV
+geff.
+sz /g
+s
+geff.
+s+/g
+s
+B(M1) [2
+N] / 1 MeV
+171Yb
+170Yb
+ K=1/2 [521]
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+1.0
+1.1
+(c)
+(d)
+(a)
+(b)
+171Yb
+ K=1/2 [521]
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+Korun  0+ fononunun enerjisi  i) [MeV]
+IpK=1+0
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+Korun 1+ fononunun enerjisi i) [MeV]
+IpK=1+1
+170Yb
+ 
+Şekil 3. 4. (a) Korun Kπ=0+ uyarılmalarının 
+.
+z
+eff
+s
+s
+g
+g faktöre katkısı. (b) Korun Kπ=1+ uyarılmalarının 
+.
+eff
+s
+s
+g
+g
+
+
+faktöre 
+katkısı. (c) 168Yb çekirdeğinde Kπ=0+ uyarılmalarının 1 MeV enerji aralığında QRPA ile hesaplanan 
+toplam M1 gücü. (d) 168Yb çekirdeğinde Kπ=1+ uyarılmalarının 1 MeV enerji aralığında QRPA ile 
+hesaplanan toplam M1 gücü. 
+Şekil 3.4. (a) ve (b)’deki sonuçların birbiriyle benzer bir eğilime sahip olduğu 
+söylemek mümkündür.; 2-9 MeV enerji aralığında küçük bir azalma, 10-12 MeV 
+aralığında ise keskin bir düşüş görülmektedir. Şekil 3.4. (c) ve (d)’de gösterilen, spin-
+flip olarak bilinen ve M1 kuvvetinin çoğunu taşıyan güçlü manyetik dipol modu ile gs 
+faktörlerin renormalizasyonu arasında güçlü bir bağ olduğu görülmektedir. Yakın bir 
+zamanda tek-kütleli küresel çekirdekler için benzer bir sonuç rapor edilmiştir. Ayrıca, 
+makas mod olarak bilinen 2-4 MeV enerji aralığındaki M1 gücü, ne enine ne de boyuna 
+spin-matris elemanının renormalizasyonuna dikkate değer büyüklükte bir katkıda 
+bulunmaz. 
+
+--- PAGE BREAK ---
+29 
+ 
+ 
+ 
+Hesaplamaların ayrıntılı analizinden K >1/2 durumlarına benzer bir şekilde artık 
+(residual) spin-spin etkileşiminin izovektör kısmının 
+z
+eff
+s
+s
+g
+g, 
+eff
+s
+s
+g
+g
+
+ ve gK değerleri 
+üzerinde baskın bir etkisi olduğu görülmüştür. 171Yb çekirdeğinin izovektör (q = −1) 
+ve izoskaler (q =1) etkileşimlere ne derece bağlı olduğunu göstermek amacıyla Şekil 
+3.5.’te 
+z
+eff
+s
+s
+g
+g, 
+eff
+s
+s
+g
+g
+
+, gK ve a değerlerinin spin-spin etkileşme güç parametresine 
+(κ) karşı grafikleri sunulmuştur. 
+0
+5
+10
+15
+20
+25
+30
+35
+40
+45
+50
+0.50
+0.55
+0.60
+0.65
+0.70
+0.75
+0.80
+0
+5
+10
+15
+20
+25
+30
+35
+40
+45
+50
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+1.1
+1
+0
+5
+10
+15
+20
+25
+30
+35
+40
+45
+50
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+1.1
+1
+0
+5
+10
+15
+20
+25
+30
+35
+40
+45
+50
+0.8
+1.2
+1.4
+1.6
+1.8
+1
+2
+a 
+
+q=1
+q=-1
+171Yb
+(a)
+geff.
+sz /gfree
+s
+
+q=1
+q=-1
+(b)
+geff.
+s+ /gfree
+s
+
+q=1
+q=-1
+(c)
+gK
+
+q=1
+q=-1
+(d)
+ 
+Şekil 3.5. 
+z
+eff
+s
+s
+g
+g, 
+eff
+s
+s
+g
+g
+
+, gK, a’nın q ve κ’ya bağlılığı. 
+Şekil 3.5. (b,c,d)’den, spin-spin etkileşme güç parametresinin 
+z
+eff
+s
+s
+g
+g, 
+eff
+s
+s
+g
+g
+
+ ve gK 
+faktörlerdeki baskın etkisi q=−1’de ortaya çıktığı görülmektedir. Öte yandan, κ’nın a 
+üzerindeki etkisi q=1’de görülmektedir. Detaylı analizler, manyetik momentin 
+izoskaler kısmında nötron ve proton 
+z
+eff
+s
+s
+g
+g, 
+eff
+s
+s
+g
+g
+
+ve gK faktörlerin güçlü bir 
+şekilde birbirini yok etmesinden dolayı izovektör kısmının daha baskın olduğunu 
+göstermiştir. Buna karşılık, a’ya nötron-proton spin-spin etkileşiminden gelen katkı, 
+izovektör kanalında kaybolur, izoskaler kanalında güçlü etkileşmeler ortaya çıkar [45]. 
+
+--- PAGE BREAK ---
+30 
+ 
+ 
+ 
+Bu durum 
+z
+eff
+s
+s
+g
+g, 
+eff
+s
+s
+g
+g
+
+ve gK değerlerinin izovektör karakterli, a parametresinin 
+ise izoskaler karakterli oluşunun bir sonucudur. 
+Şekil 3.6.’da, K=1/2 olan 171,179Yb çekirdeklerinde 
+
+
+0
+K
+R
+b
+g
+g
+
+, gR ve gK faktörlerin 
+manyetik momente katkıları incelenmiştir. 
+ 
+Şekil 3.6. 171,177Yb çekirdeklerinde
+
+
+0
+K
+R
+b
+g
+g
+
+, gR ve gK faktörlerin taban durum manyetik momente katkısı. 
+Şekilden de görüldüğü gibi gR faktörün katkısı genellikle 0.1 μN’i geçmez. Bununla 
+birlikte, 
+
+
+0
+K
+R
+b
+g
+g
+
+ ve gK faktörlerinden gelen katkılar, büyük ölçüde tek parçacık 
+matris elemanına bağlıdır. Bu iki terim, manyetik momentin işaretinde belirleyici rol 
+oynamaktadır.  
+Şekil 3.7.’de K>1/2 olan 153-179Yb izotoplarının hesaplanan manyetik moment 
+değerleri deneysel manyetik momentler ile karşılaştırılmıştır. Bilindiği gibi tek-kütleli 
+deforme bir çekirdeğin manyetik momenti nükleonların bağımsız ve kolektif 
+hareketinden ileri gelir [36]. Kolektif hareketin katkısı gR faktör ile ifade edilirken iç 
+hareketten gelen katkı ise gK faktör ile ifade edilir. Çalışmada incelenen 171,173Yb 
+dışındaki çekirdeklerin deneysel gR değerleri mevcut değildir. Bu nedenle manyetik 
+moment hesabı yapılırken, manyetik momentin gR faktöre göre değişimine bakılmıştır.  
+-0.4
+-0.3
+-0.2
+-0.1
+0.1
+0.2
+0.3
+0.4
+0
+-0.4
+-0.3
+-0.2
+-0.1
+0.1
+0.2
+0.3
+0.4
+0
+ N
+ gK
+ gR
+ (gK  gR)b0
+171Yb
+179Yb
+
+--- PAGE BREAK ---
+31 
+ 
+ 
+ 
+153 155 157 159 161 163 165 167 169 171 173 175 177 179
+-0.8
+-0.6
+-0.4
+-0.2
+0.2
+0.4
+0.6
+0.8
+1.2
+-1
+0
+1
+teori
+Çekirdek
+ gR = 0.1
+ gR = 0.2
+ gR = 0.3
+ gR = 0.4
+ gR = 0.5
+ deneysel
+155-179Yb
+ 
+Şekil 3. 7. 153-179Yb çekirdeklerinin farklı gR faktör değerleriyle elde edilen teorik manyetik moment sonuçlarının 
+deneysel verilerle karşılaştırılması. 
+Şekilden de görüldüğü gibi sonuçlar gR değerlerine bağlılık göstermektedir. Ancak 
+kuvvetli bir bağlılık söz konusu değildir. gR faktör 0,1’den 0,5’e değiştiğinde manyetik 
+momentteki değişim yaklaşık olarak 2 N kadardır. Genel olarak Tek-A’lı 153-177Yb 
+çekirdeklerinde gR=0,1-0,3 aralığı için hesaplanan manyetik moment değerleri 
+deneysel verilerle uyumludur. 
+171Yb çekirdeğinin deneysel olarak ölçülmüş olan gR faktörü gR=0,282(5)’dir [74]. 
+Şekil 3.7.’den de net bir şekilde görüldüğü gibi 171Yb çekirdeğinin deneysel manyetik 
+moment değeri, gR’nin deneysel değeri ile hesaplanan manyetik moment değeri ile üst 
+üste düşmektedir. Ancak 173Yb çekirdeği için böyle bir uyumdan bahsetmek mümkün 
+değildir. 173Yb çekirdeğinin deneysel gR değerleri gR=0.277 (17), 0.257(50), 
+0.223(15)’tir [74]. gR’nin bu değerleri ile elde edilen teorik manyetik moment 
+sonuçları sırasıyla μ=−0.47 μN, μ=−0.48 μN ve μ=−0.51 μN şeklindedir. Deneysel ve 
+teorik manyetik moment sonuçları ancak gR=0.1 değerinde birbirlerine yaklaşır. Bu 
+durum gR faktörlerin deneysel değerlerinin kesin olarak belirlenememesinden 
+kaynaklanıyor olabilir. gR faktör direkt olarak ölçülemediğinden model bağımlı olarak 
+belirlenmektedir. Bu durum da çoğu kez deneysel ve teorik manyetik moment değerleri 
+arasında uyumsuzluğa yol açabilmektedir. Tek kütle numaralı deforme çekirdekler için 
+gözlenen manyetik momentlerin teorik olarak tatmin edici biçimde açıklanabilmesi, 
+gR faktörlerin kesin olarak bilinmesini gerektirir. Öte yandan deneysel manyetik 
+
+--- PAGE BREAK ---
+32 
+ 
+ 
+ 
+momenti henüz ölçülmemiş olan 179Yb çekirdeğinin taban durum manyetik moment 
+değeri büyük bir olasılıkla μ=0.16μN-0.32μN aralığında olmalıdır.  
+ 
+
+--- PAGE BREAK ---
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+BÖLÜM 4. SONUÇLAR 
+ 
+ 
+Bu tez çalışmasında periyodik tablonun nadir toprak bölgesinde yer alan 153-179Yb tek 
+kütle numaralı deforme çekirdeklerinin taban durum manyetik özellikleri 
+Kuaziparçacık Fonon Nükleer Model (QPNM) ile araştırılmış, elde edilen sonuçlar 
+mevcut deneysel verilerle karşılaştırılmıştır. 
+a. Teorik hesaplamalar ele alınan tüm tek-A’lı deforme çekirdeklerde spin 
+polarizasyonun etkin olduğunu göstermiş ve spin-spin kuvvetlerinin izovektör 
+(q=-1) kısmının daha baskın olduğunu ortaya koymuştur. Bunun yanında 
+K=1/2 durumlu çekirdeklerde var olan dönme çiftlenim parametresinin (a), 
+izoskaler kanalın daha baskın olduğu görülmüştür.  
+ 
+b. K=1/2 durumlu çekirdekler için boyuna spin matris elemanına ek olarak enine 
+spin matris elemanı da vardır. Bu nedenle analitik ifadelerde iki farklı gs 
+faktörü (
+z
+eff
+s
+s
+g
+g ve 
+eff
+s
+s
+g
+g
+
+) ortaya çıkar ve bu faktörler birbirine eşit 
+değildir.  
+ 
+c. Taban durumda dalga fonksiyonuna en büyük katkıyı tek-kuziparçacıkların 
+verdiği (%99 civarı) ve kuaziparçacıkfonon kısmının da dalga fonksiyonuna 
+katkısının küçük olduğu (%1 civarı) görülmüştür.  
+ 
+d. Efektif spin gs faktörlere kuaziparçacık-fonon etkileşimlerinden gelen bu çok 
+küçük katkılar büyük kolektif bir etki göstererek gs’de önemli bir azalmaya 
+(renormuna) sebep olmaktadır. 
+ 
+
+--- PAGE BREAK ---
+34 
+ 
+ 
+ 
+e. 
+
+
+0
+K
+R
+b
+g
+g
+
+ ve gK faktörlerinin miktarı ve işareti, tek parçacık matris elemanına 
+büyük ölçüde bağlıdır. Bu nedenle bu iki terim, manyetik momentin işaretinde 
+belirleyici rol oynamaktadır.  
+ 
+f. Mevcut deneysel manyetik moment verileriyle uyumlu teorik sonuçlar elde 
+edilmiştir. Ayrıca manyetik momenti henüz ölçülmemiş olan 
+179Yb 
+çekirdeğinin manyetik momenti de teorik olarak öngörülmüştür.  
+ 
+ 
+ 
+
+--- PAGE BREAK ---
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+KAYNAKLAR 
+ 
+ 
+[1] 
+Landé, A., The magnetic moment of the proton. Physical Review, 44, 1028, 
+1933. 
+ 
+[2] 
+Rabi, I., Kellogg, J., Zacharias, J., The magnetic moment of the proton. 
+Physical Review, 46, 157, 1934. 
+ 
+[3] 
+Landé, A., Inglis, D., The Magnetic Moment of the Neutron. Physical Review, 
+46, 76, 1934. 
+ 
+[4] 
+Inglis, D., Landé, u., The Magnetic Moment of the Neutron. Physical Review, 
+45, 842, 1934. 
+ 
+[5] 
+Powers, P., Beyer, H., Dunning, J., Experiments on the Magnetic Moment of 
+the Neutron. Physical Review, 51, 371, 1937. 
+ 
+[6] 
+Rabi, I., Kellogg, J., Zacharias, J., The magnetic moment of the deuton. 
+Physical Review, 46, 163, 1934. 
+ 
+[7] 
+Brown, F., Cook, R., Nuclear Magnetic Moment of Aluminum. Physical 
+Review, 45, 731, 1934. 
+ 
+[8] 
+Manley, J., The nuclear spin and magnetic moment of potassium (41). Physical 
+Review, 49, 921, 1936. 
+ 
+[9] 
+Gibbons Jr, J., Bartlett Jr, J., The Magnetic Moment of the K39 Nucleus. 
+Physical Review, 47, 692, 1935. 
+ 
+[10] 
+Shoupp, W., Bartlett Jr, J., Dunn, C., The Magnetic Moment of the Na 23 
+Nucleus. Physical Review, 47, 705, 1935. 
+ 
+[11] 
+Castel, B., Towner, I.S., Modern theories of nuclear moments. Clarendon 
+Press, 1990. 
+ 
+[12] 
+Purcell, E.M., Torrey, H.C., Pound, R.V., Resonance absorption by nuclear 
+magnetic moments in a solid. Physical review, 69, 37, 1946. 
+ 
+
+--- PAGE BREAK ---
+36 
+ 
+ 
+ 
+[13] 
+Aeppli, H., Albers-Schönberg, H., Bishop, A., Frauenfelder, H., Heer, E., The 
+Determination of the Magnetic Moment of an Excited Nuclear Level (Cd 111, 
+247 kev). Physical Review, 84, 370, 1951. 
+ 
+[14] 
+Mössbauer, R.L., Kernresonanzabsorption von gammastrahlung in Ir191. 
+Naturwissenschaften, 45, 538-539, 1958. 
+ 
+[15] 
+Ramsey, N.F., Nuclear moments. Annual Review of Nuclear Science, 1, 97-
+106, 1952. 
+ 
+[16] 
+Alder, K., Steffen, R.M., Electromagnetic moments of excited nuclear states. 
+Annual review of nuclear science, 14, 403-482, 1964. 
+ 
+[17] 
+Blin-Stoyle, R.J., Theories of nuclear moments. Oxford University Press, 
+Oxford, 1957. 
+ 
+[18] 
+Stone, N., Table of nuclear magnetic dipole and electric quadrupole moments. 
+Atomic Data and Nuclear Data Tables, 90, 75-176, 2005. 
+ 
+[19] 
+Stone, N., Table of nuclear magnetic dipole and electric quadrupole moments, 
+International Atomic Energy Agency. International Nuclear Data Committee 
+Report INDC (NDS)-0658, Vienna, Austria, 2014. 
+ 
+[20] 
+Neyens, G., Nuclear magnetic and quadrupole moments for nuclear structure 
+research on exotic nuclei. Reports on progress in physics, 66, 633, 2003. 
+ 
+[21] 
+Kusoglu, A., Stuchbery, A., Georgiev, G., Goasduff, A., Atanasova10, L., 
+Balabanski, D., Bostan, M., Danchev, M., Detistov, P., Gladnishki, K., Nuclear 
+g-factor measurement with time-dependent recoil in vacuum in radioactive-
+beam geometry. Journal of Physics: Conference Series, 590, 012041, 2015. 
+ 
+[22] 
+Kusoglu, A., Egzotik Çekirdeklerde Uyarılmış Seviye Ömürleri ve Nükleer 
+Momentler. İstanbul Üniversitesi Fen Bilimleri Enstitüsü, Doktora Tezi, 2016. 
+ 
+[23] 
+Landé, A., Nuclear magnetic moments and their origin. Physical Review, 46, 
+477, 1934. 
+ 
+[24] 
+Schmidt, T., Über die magnetischen Momente der Atomkerne. Zeitschrift für 
+Physik, 106, 358-361, 1937. 
+ 
+[25] 
+Bochnacki, Z., Ogaza, S., Spin polarization effect and the magnetic moments 
+of odd-mass deformed nuclei. Nuclear Physics, 69, 186-192, 1965. 
+ 
+[26] 
+Arima, A., Horie, H., Configuration mixing and magnetic moments of odd 
+nuclei. Progress of Theoretical Physics, 12, 623-641, 1954. 
+
+--- PAGE BREAK ---
+37 
+ 
+ 
+ 
+ 
+[27] 
+Shimizu, K., Ichimura, M., Arima, A., Magnetic moments and GT-type β-
+decay matrix elements in nuclei with a LS doubly closed shell plus or minus 
+one nucleon. Nuclear Physics A, 226, 282-318, 1974. 
+ 
+[28] 
+Towner, I., Khanna, F., Corrections to the single-particle M1 and Gamow-
+Teller matrix elements. Nuclear Physics A, 399, 334-364, 1983. 
+ 
+[29] 
+Arima, A., A short history of nuclear magnetic moments and GT transitions. 
+Science China Physics, Mechanics and Astronomy, 54, 188-193, 2011. 
+ 
+[30] 
+Kuliev, A., Pyatov, N., Spin polarization effects in odd-mass deformed nuclei. 
+Physics Letters B, 28, 443-445, 1969. 
+ 
+[31] 
+Bochnacki, Z., Ogaza, S., Spin polarization effect on the fast allowed beta 
+transitions between deformed odd-mass nuclei. Nuclear Physics A, 102, 529-
+533, 1967. 
+ 
+[32] 
+De Boer, J., Rogers, J.D., Concerning the Magnetic Properties of Deformed 
+Nuclei in the Region 153≤A≤187. Phys. Letters, 3, 1963. 
+ 
+[33] 
+Kuliev, A., Pyatov, N., Magnetic dipole interactions in deformed nuclei. Joint 
+Inst. for Nuclear Research, Dubna, USSR, 1969. 
+ 
+[34] 
+Yakut, H., Kuliev, A., Guliyev, E., Yildirim, Z., Intrinsic gK factors of odd-
+mass 167–179Lu isotopes. Pramana, 73, 829-837, 2009. 
+ 
+[35] 
+Yakut, H., Tabar, E., Kuliev, A., Guliyev, E., The ground-state magnetic 
+moments of odd-mass Hf isotopes. Open Physics, 12, 843-850, 2014. 
+ 
+[36] 
+Yakut, H., Nadir Toprak Deforme Çekirdeklerinde Kolektif Dipol Seviyelerin 
+Elektrik ve Manyetik Dipol Özelliklerinin İncelenmesi. Sakarya Üniversitesi, 
+Fen Bilimleri Enstitüsü, Doktora Tezi, 2009. 
+ 
+[37] 
+Yakut, H., Tabar, E., Hoşgör, G., Effects of the isoscalar and isovector 
+interaction on the ground-state magnetic moments of odd-mass 137–145Ce 
+nuclei. Canadian Journal of Physics, 97, 1187-1190, 2019. 
+ 
+[38] 
+Hoşgör, G., Tek-A'lı 151-159Eu ve 151-161Gd Çekirdeklerinin Manyetik Dipol 
+Uyarılmalarının İncelenmesi. Sakarya Üniversitesi, Fen Bilimleri Enstitüsü, 
+Yüksek Lisans Tezi, 2017. 
+ 
+[39] 
+Yakut, H., Tabar, E., Kuliev, A.A., Zenginerler, Z., Kaplan, P., Ground state 
+magnetic properties of odd neutron Dy isotopes. International Journal of 
+Modern Physics E, 22, 1350076, 2013. 
+
+--- PAGE BREAK ---
+38 
+ 
+ 
+ 
+ 
+[40] 
+Tabar, E., Yakut, H., Kuliev, A., Quliyev, H., Hoşgör, G., Magnetic moments 
+and g-factors in odd-A Ho isotopes. Chinese Physics C, 41, 074101, 2017. 
+ 
+[41] 
+Yakut, H., Guliyev, E., Guner, M., Tabar, E., Zenginerler, Z., QPNM 
+calculation for the ground state magnetic moments of odd-mass deformed 
+nuclei: 157–167Er isotopes. Nuclear Physics A, 888, 23-33, 2012. 
+ 
+[42] 
+Tabar, E., Yakut, H., Kuliev, A.A., Microscopic description of ground state 
+magnetic moment and low-lying magnetic dipole excitations in heavy odd-
+mass 181Ta nucleus. International Journal of Modern Physics E, 25, 1650053, 
+2016. 
+ 
+[43] 
+Tabar, E., A theoretical investigation of the magnetic dipole moment of the 
+ground-and excited-states below 600 keV in well-deformed 183,185W, 185,187Re 
+and 187,189Os. International Journal of Modern Physics E, 28, 1950040, 2019. 
+ 
+[44] 
+Tabar, E., A theoretical study on the ground and low-energy magnetic dipole 
+characteristics of 239Pu nucleus. Nuclear Physics A, 987, 202-221, 2019. 
+ 
+[45] 
+Tabar, E., Magnetic properties of K=1/2 states in deformed odd-mass nuclei. 
+Nuclear Physics A, 986, 150-166, 2019. 
+ 
+[46] 
+Bohr, A., Mottelson, B.R., Nuclear structure. vol. 1,2. Benjamin, New York 
+and Amsterdam, 1975. 
+ 
+[47] 
+Belyaev, S.T., Effect of pairing correlations on nuclear properties. E. 
+Munksgaard Kobenhavn, 1959. 
+ 
+[48] 
+Soloviev, V., On the superfluid state of the atomic nucleus. Nuclear Physics, 
+9, 655-664, 1958. 
+ 
+[49] 
+Bunker, M., Reich, C., A Survey of Nonrotational States of Deformed Odd-A 
+Nuclei (150< A< 190). Reviews of Modern Physics, 43, 348, 1971. 
+ 
+[50] 
+Soloviev, V.G., Theory of complex nuclei. Pergamon Press, New York, 1976. 
+ 
+[51] 
+Jain, A., Sheline, R., Sood, P., Jain, K., Intrinsic states of deformed odd-A 
+nuclei in the mass regions (151≤A≤193) and (A≥221). Reviews of Modern 
+Physics, 62, 393, 1990. 
+ 
+[52] 
+Dracoulis, G., Walker, P., One-and three-quasiparticle states in 171Hf and high 
+spin rotational bands. Nuclear Physics A, 330, 186-208, 1979. 
+ 
+
+--- PAGE BREAK ---
+39 
+ 
+ 
+ 
+[53] 
+Solov'ev, V., Properties of the Ground and Excited States of Strongly 
+Deformed Nuclei. Soviet Physics JETP, 16, 1963. 
+ 
+[54] 
+Pyatov, N., Chernyshev, A., Three-Quasiparticle States in Deformed Nuclei. 
+Joint Inst. for Nuclear Research, Dubna, USSR Lab. of Theoretical Physics, 
+1963. 
+ 
+[55] 
+Chasman, R.R., Ahmad, I., Friedman, A., Erskine, J., Survey of single-particle 
+states in the mass region A> 228. Reviews of Modern Physics, 49, 833, 1977. 
+ 
+[56] 
+Bes, D., Yi-Chung, C., The γ-vibrations in odd-mass rare-earth nuclei. Nuclear 
+Physics, 86, 581-610, 1966. 
+ 
+[57] 
+Diamond, R.M., Elbek, B., Stephens, F., Coulomb Excitation of Tb159, Ho165 
+and Tm169 with O16 Ions. Nuclear Physics, 43, 560-597, 1963. 
+ 
+[58] 
+Soloviev, V., On collective nonrotational states of odd-mass deformed nuclei. 
+Physics Letters, 16, 308-311, 1965. 
+ 
+[59] 
+Soloviev, V., Vogel, P., Structure of the ground and excited states of odd-mass 
+deformed nuclei in the region 153≦A≦187. Nuclear Physics A, 92, 449-474, 
+1967. 
+ 
+[60] 
+Soloviev, V., Malov, L., A model for describing the structure of highly excited 
+states in deformed nuclei (I). Nuclear Physics A, 196, 433-451, 1972. 
+ 
+[61] 
+Soloviev, V., Nesterenko, V., Bastrukov, S., On vibrational states in deformed 
+odd-A nuclei. Zeitschrift für Physik A Atoms and Nuclei, 309, 353-361, 1983. 
+ 
+[62] 
+Gareev, F., Ivanova, S., Malov, L., Soloviev, V., Single-particle energies and 
+wave functions for the saxon-woods potential and the levels of odd-A nuclei in 
+the actinide region. Nuclear Physics A, 171, 134-164, 1971. 
+ 
+[63] 
+Gorbachev, B., Levon, A., Nemets, O., Fedotkin, S., Stepanenko, V., Magnetic 
+moments of isomeric states in 141Pr and 143Pm and paramagnetism of the 
+promethium and praseodymium. Zhurnal Ehksperimental'noj i Teoreticheskoj 
+Fiziki, 87, 3-13, 1984. 
+ 
+[64] 
+Levon, A., Fedotkin, S., Vdovin, A., Magnetic moments of odd spherical 
+nuclei. Soviet Journal of Nuclear Physics, 43, 912-917, 1986. 
+[65] 
+Safarov, R., Vdovin, A., Galinskij, E., Pauli principle and magnetic moments 
+of odd spherical nuclei. Joint Inst. for Nuclear Research, 1988. 
+ 
+
+--- PAGE BREAK ---
+40 
+ 
+ 
+ 
+[66] 
+Ponomarev, V.Y., Safarov, R., The contribution of "quasiparticle⨂phonon" 
+components into magnetic moments of lowlying states in odd spherical nuclei. 
+JINR communication, P4-88-146, 1988. 
+ 
+[67] 
+Tabar, E., Kuliev, A., Microscopic investigation of the low-lying magnetic 
+dipole transitions in the odd-mass 155–169Ho isotopes. Nuclear Physics A, 964, 
+1-17, 2017. 
+ 
+[68] 
+Tabar, E., Tek Kütle Numaralı Nadir Toprak Deforme Çekirdeklerinin Makas 
+Mod Uyarılmalarının İncelenmesi. Sakarya Üniversitesi, Fen Bilimleri 
+Enstitüsü, Doktora Tezi, 2015. 
+ 
+[69] 
+Dudek, J., Werner, T., New parameters of the deformed Woods-Saxon 
+potential for A=110-210 nuclei. 1978. 
+ 
+[70] 
+Pritychenko, B., Birch, M., Singh, B., Horoi, M., Tables of E2 transition 
+probabilities from the first 2+ states in even–even nuclei. Atomic Data and 
+Nuclear Data Tables, 107, 1-139, 2016. 
+ 
+[71] 
+Möller, P., Nix, J., Myers, W., Swiatecki, W., Nuclear ground-state masses and 
+deformations. arXiv preprint nucl-th/9308022, 1993. 
+ 
+[72] 
+Möller, P., Nix, J., WD Myers and WJ Swiatecki. Atom. Data and Nucl. Data 
+Tables, 59, 185, 1995. 
+ 
+[73] 
+Baznat, M., Pyatov, N., Chernej, M., Non-adiabatic effects in the rotational 
+motion of odd-mass deformed nuclei. Physica Scripta, 6, 227, 1972. 
+ 
+[74] 
+Prior, O., Boehm, F., Nilsson, S., Collective gyromagnetic ratios of deformed 
+nuclei. Nuclear Physics A, 110, 257-272, 1968. 
+ 
+
+--- PAGE BREAK ---
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ÖZGEÇMİŞ 
+ 
+ 
+Öznur Sarıbaş, 08.10.1991’de İstanbul’da doğdu. İlk, orta ve lise eğitimin İstanbul’da 
+tamamladı. 2009 yılında Kartal Şehit Öğretmen Hüseyin Ağırman Teknik Meslek 
+Lisesinden okul 3.’sü olarak mezun oldu. 2010 yılında başladığı Uludağ Üniversitesi 
+Fizik Bölümü’nü 2014 yılında bölüm 3.’si olarak bitirdi. 2015 yılında Uludağ 
+Üniversitesinden Pedogojik Formasyon belgesi alarak öğretmenliğe başladı. 2018 
+yılında Sakarya Üniversitesi Fizik bölümünde yüksek lisans eğitimine başladı. Halen 
+fizik öğretmeni olarak görev yapmaktadır. 
+
+--- PAGE BREAK ---

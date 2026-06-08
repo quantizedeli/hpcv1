@@ -1,0 +1,11246 @@
+ 
+ 
+T.C.  
+SAKARYA ÜNİVERSİTESİ 
+FEN BİLİMLERİ ENSTİTÜSÜ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+TEK-A’LI 151-159Eu VE 151-161Gd ÇEKİRDEKLERİNİN 
+MANYETİK DİPOL UYARILMALARININ 
+İNCELENMESİ 
+ 
+ 
+ 
+ 
+ 
+ 
+YÜKSEK LİSANS TEZİ 
+ 
+Gamze HOŞGÖR 
+ 
+ 
+ 
+ 
+ 
+Enstitü Anabilim Dalı 
+: 
+FİZİK 
+Tez Danışmanı 
+: 
+Doç. Dr. Hakan YAKUT 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Aralık 2017 
+ 
+
+--- PAGE BREAK ---
+
+--- PAGE BREAK ---
+
+--- PAGE BREAK ---
+ 
+ 
+i 
+ 
+ 
+ 
+ 
+TEŞEKKÜR 
+ 
+ 
+Lisansüstü çalışmamda danışmanlığımı üstlenen, tez konumun belirlenmesinden 
+bitimine kadar geçen zorlu süreçte her daim yanımda olan, her konuda desteğini hep 
+hissettiğim, bilgi ve tecrübelerinden çok şey öğrendiğim ve öğrenmeye devam 
+edeceğim sevgili hocam ve danışmanım Doç. Dr. Hakan YAKUT’a teşekkür ederim. 
+ 
+Tez çalışmamın her aşamasında bana yardımcı olan, her türlü konuda desteğini, bilgi 
+ve tecrübesini benden esirgemeyen, kendisinden çok şey öğrendiğim ve öğrenmeye 
+devam edeceğim sevgili hocam Arş. Gör. Dr. Emre TABAR’a teşekkür ederim. 
+ 
+Katkı ve yardımlarından dolayı sevgili arkadaşım Huseynqulu QULİYEV’e, Elif 
+KEMAH’a ve lisansüstü ders dönemim boyuncu engin bilgilerinden yararlandığım 
+tüm Sakarya Üniversitesi Fizik Bölümü hocalarıma teşekkür ederim. 
+ 
+Bu çalışmanın maddi açıdan desteklenmesine olanak sağlayan Türkiye Bilimsel ve 
+Teknolojik Araştırma Kurumu (TÜBİTAK) Komisyon Başkanlığına (Proje No: 
+115F564) teşekkür ederim. 
+ 
+Lüsansüstü eğitimim boyunca kahrımı çekerek bana büyük destek veren tüm 
+arkadaşlarıma ve can dostum Elvan ÖZ’e teşekkür ederim. 
+ 
+Hayatımın her alanında desteklerini her daim hissettiğim, varlıklarıyla güç veren, bana 
+koşulsuz güvenen aileme teşekkür ederim. 
+ 
+ 
+
+--- PAGE BREAK ---
+ 
+ 
+ii 
+ 
+ 
+ 
+ 
+İÇİNDEKİLER 
+ 
+ 
+TEŞEKKÜR .........................................................................................................     ൴ 
+İÇİNDEKİLER .....................................................................................................    ൴൴ 
+SİMGELER VE KISALTMALAR LİSTESİ .........................................................   ൴v 
+ŞEKİLLER LİSTESİ ...........................................................................................      v 
+TABLOLAR LİSTESİ ..........................................................................................  v൴൴ 
+ÖZET  ..................................................................................................................   ൴x 
+SUMMARY.........................................................................................................      x 
+ 
+BÖLÜM 1.                                                                                                                                    
+GİRİŞ  .................................................................................................................      1 
+ 
+BÖLÜM 2.                                                                                                                    
+TEK KÜTLE NUMARALI ÇEKİRDEKLERDE MANYETİK DİPOL 
+UYARILMALARI ...............................................................................................      4 
+2.1. Kuaz൴parçacık Fonon Nükleer Model (QPNM) ................................      4 
+2.2. Tek Kütle Numaralı Çek൴rdekler൴n Taban Durum Manyet൴k 
+Özell൴kler൴n൴n İncelenmes൴ ...............................................................      5 
+2.3. Tek Kütle Numaralı Deforme Çek൴rdeklerde Dönme Değ൴şmez 
+Kuaz൴parçacık Fonon Nükleer Model (RI-QPNM) Metodu ..............      9 
+ 
+BÖLÜM 3.                                                                                                          
+SAYISAL HESAPLAMALAR ............................................................................    14 
+3.1. 151-159Eu ve 151-161Gd Çek൴rdekler൴nde Taban Durum Manyet൴k 
+Özell൴kler൴n İncelenmes൴ ..................................................................    14 
+3.2. 151-159Eu ve 151-161Gd Çek൴rdekler൴nde Manyet൴k D൴pol               
+Uyarılmalarının İncelenmes൴ ............................................................    22 
+ 
+3.2.1. 151-159Eu çek൴rdekler൴ ൴ç൴n sayısal sonuçlar ..............................    22 
+
+--- PAGE BREAK ---
+iii 
+3.2.2. 151-161Gd çek൴rdekler൴ ൴ç൴n sayısal sonuçlar ..............................  32 
+BÖLÜM 4. 
+SONUÇLAR VE ÖNERİLER..............................................................................  43 
+KAYNAKLAR ....................................................................................................  46 
+EKLER ................................................................................................................  55 
+ÖZGEÇMİŞ.........................................................................................................  60 
+
+--- PAGE BREAK ---
+ 
+ 
+iv 
+ 
+ 
+ 
+ 
+SİMGELER VE KISALTMALAR LİSTESİ 
+ 
+ 
+A 
+: Kütle Numarası 
+a+(a) 
+: Parçacık üretme (yoketme) operatörü 
+
+() 
+: Kuaz൴parçacık üretme (yoketme) operatörü 
+
+: Çek൴rdeğ൴n Deformasyon Parametres൴ 
+B(M1) 
+: İnd൴rgenm൴ş Magnet൴k D൴pol Uyarılma Iht൴mal൴ 
+ 
+: Gap Parametres൴ 
+ 
+: Ortalama Alan Potansiyelinin Deformasyon Parametresi 
+Eu 
+: Evropiyum 
+Gd 
+: Gadolinyum 
+gs 
+: Sp൴n j൴romanyet൴k faktörü 
+gl 
+: Yörünge j൴romanyet൴k faktörü 
+eff
+sg
+ 
+: Efekt൴f sp൴n j൴romanyet൴k faktörü 
+gR 
+: Dönme j൴romanyet൴k faktörü 
+I 
+: Sp൴n 
+K 
+: Toplam Açısal Momentumun Simetri Eksenindeki İzdüşümü 
+ 
+: K൴myasal Potans൴yel 
+N 
+: Nötron Sayısı 
+ 
+: Par൴te 
+RI 
+: Dönme Değişmez 
+Q+(Q) 
+: Fonon üretme(yoketme) operatörü 
+QPNM 
+: Kuaz൴parçacık Fonon Nükleer Model 
+sqp 
+: Tek Kuaz൴parçacık 
+σ 
+: Sp൴n Operatörü 
+ 
+: Manyet൴k moment operatörü 
+Z 
+: Atom Numarası 
+ 
+ 
+
+--- PAGE BREAK ---
+ 
+ 
+v 
+ 
+ 
+ 
+ 
+ŞEKİLLER LİSTESİ 
+ 
+ 
+Şekil 3.1. 
+153Eu çekirdeği için taban durum gK değerlerinin ߢ’ya göre değişimi. 
+Taralı alan deneysel gK değerini göstermektedir. ................................    16 
+Şekil 3.2. 
+151-159Eu ve 151-161Gd çekirdekleri için hesaplanan KPM, QTDA ve 
+QRPA sonuçlarının deneysel veriler ile karşılaştırılması. İlk grafikte 
+deneysel gK değerleri ile teorik hesaplamalar, ikinci grafikte ise 
+deneysel gs
+eff. değerleri ile teorik hesaplamalar karşılaştırılmıştır. 
+Deneysel veriler hataları ile birlikte verilmiştir. .................................    20 
+Şekil 3.3. 
+151-159Eu ve 151-161Gd çekirdekleri için KPM, QTDA ve QRPA 
+metotları 
+kullanılarak 
+hesaplanan 
+teorik 
+manyetik 
+moment 
+değerlerinin Tablo 3.1’deki deneysel manyetik moment verileri ile 
+karşılaştırılması. Deneysel veriler hataları ile birlikte sunulmuştur. ....    20 
+Şekil 3.4. 
+151-157Eu ൴zotopları ൴ç൴n teor൴k olarak hesaplanan B(M1↑) değerlerinin 
+2-12 MeV enerji aralığındaki dağılımı. Burada düz çizgiler K0-1 
+uyarılma seviyelerine, kesikli çizgiler ise K0+1 uyarılma seviyelerine 
+M1 geçiş ihtimallerini göstermektedir. ...............................................    23 
+Şekil 3.5. 
+150Sm ve 151Eu çekirdekleri için teorik olarak hesaplanan B(M1↑) 
+değerlerinin enerjiye göre dağılımı. Üst grafikte 150Sm çekirdeği için 
+manyetik dipol geçiş ihtimallerinin K=1+ dalları kalın düz çizgi ile, 
+alttaki grafikte ise 151Eu çekirdeği için taban durumdan K=3/2+ ve 
+K=7/2+ seviyelerine B(M1↑) geçiş ihtimalleri sırası ile düz ve kesikli 
+çizgilerle verilmiştir. ..........................................................................    26 
+Şekil 3.6. 
+151Eu ve 153Eu izotopları için teorik olarak hesaplanan B(M1) 
+değerlerinin deneysel veriler ile karşılaştırılması. Burada düz çizgiler 
+K0-1 uyarılma seviyelerine, kesikli çizgiler ise K0+1 uyarılma 
+seviyelerine M1 geçiş ihtimallerini göstermektedir. ............................    27 
+
+--- PAGE BREAK ---
+ 
+ 
+vi 
+ 
+Şekil 3.7. 
+151-153Eu tek kütle numaralı çekirdeklerinin 2-12 MeV enerji 
+aralığındaki spin ve orbital B(M1) spektrumları. M1 operatörünün 
+spin ve orbital kısımlarından gelen katkılar sırasıyla kırmızı ve mavi 
+renk ile gösterilmiştir. ........................................................................    30 
+Şekil 3.8. 
+155-159Eu tek kütle numaralı çekirdeklerinin 2-12 MeV enerji 
+aralığındaki spin ve orbital B(M1) spektrumları. M1 operatörünün 
+spin ve orbital kısımlarından gelen katkılar sırasıyla kırmızı ve mavi 
+renk ile gösterilmiştir.. .......................................................................    31 
+Şekil 3.9. 
+151-153Gd ൴zotopları ൴ç൴n teor൴k olarak hesaplanan B(M1↑) değerlerinin 
+2-12 MeV enerji aralığındaki dağılımı. Burada düz çizgiler K0-1 
+uyarılma seviyelerine, kesikli çizgiler ise K0+1 uyarılma seviyelerine 
+M1 geçiş ihtimallerini göstermektedir. ...............................................    32 
+Şekil 3.10. 155-161Gd ൴zotopları ൴ç൴n teor൴k olarak hesaplanan B(M1↑) değerlerinin 
+2-12 MeV enerji aralığındaki dağılımı. Burada düz çizgiler K0-1 
+uyarılma seviyelerine, kesikli çizgiler ise K0+1 uyarılma seviyelerine 
+M1 geçiş ihtimallerini göstermektedir ................................................    33 
+Şekil 3.11. 160Gd ve 161Gd çekirdekleri için teorik olarak hesaplanan B(M1↑) 
+değerlerinin enerjiye göre dağılımı. Üst grafikte 150Sm çekirdeği için 
+manyetik dipol geçiş ihtimallerinin K=1+ dalları kalın düz çizgi ile, 
+alttaki grafikte ise 151Eu çekirdeği için taban durumdan K=3/2- ve 
+K=7/2- seviyelerine B(M1↑) geçiş ihtimalleri sırası ile düz ve kesikli 
+çizgilerle verilmiştir. ..........................................................................    36 
+Şekil 3.12. 155Gd ve 157Gd izotopları için teorik olarak hesaplanan B(M1) 
+değerlerinin deneysel veriler ile karşılaştırılması. Burada düz çizgiler 
+K0-1 uyarılma seviyelerine, kesikli çizgiler ise K0+1 uyarılma 
+seviyelerine M1 geçiş ihtimallerini göstermektedir. ............................    37 
+Şekil 3.13. 151-153Gd tek kütle numaralı çekirdeklerinin 2-12 MeV enerji 
+aralığındaki spin ve orbital B(M1) spektrumları. M1 operatörünün 
+spin ve orbital kısımlarından gelen katkılar sırasıyla kırmızı ve mavi 
+renk ile gösterilmiştir.. .......................................................................    40 
+Şekil 3.14. 151-153Gd tek kütle numaralı çekirdeklerinin 2-12 MeV enerji 
+aralığındaki spin ve orbital B(M1) spektrumları. ................................   41
+
+--- PAGE BREAK ---
+ 
+ 
+vii 
+ 
+ 
+ 
+ 
+TABLOLAR LİSTESİ 
+ 
+ 
+Tablo 3.1. 151-159Eu ve 151-161Gd çekirdeklerinin  ve  çiftlenim parametreleri, 2 
+ortalama 
+alan 
+deformasyonları, 
+taban 
+durum 
+Nilsson 
+konfigürasyonları ve deneysel manyetik momentleri. .........................    15 
+Tablo 3.2. 151-159Eu ve 151-161Gd çekirdeklerinin QPNM bazında hesaplanan taban 
+durum yapısı. Burada kuaziparçacıkfonon genlikleri G৻
+K0v>0.01 ve 
+iki kuaziparçacık genliklerinin ψss'
+৻ fonon dalga fonksiyonuna katkısı 
+%0.1’den daha büyük olan seviyeler verilmiştir.. ...............................    17 
+Tablo 3.3. 151-159Eu ve 151-161Gd çekirdekleri için KPM, SPM, QTDA ve QRPA 
+modelleri kullanılarak hesaplanan gs
+eff./gs
+τ ve gK değerlerinin deneysel 
+veriler ile karşılaştırılması. .................................................................    19 
+Tablo 3.4. 151-159Eu çekirdeklerinde 2-4 MeV enerji aralığındaki B(M1↑) ≥0.1 μN
+2  
+olan Kπ=3/2+ ve Kπ=7/2+ uyarılma seviyelerinin RI-QPNM ile 
+hesaplanan 
+Ej  
+enerjileri, 
+tek 
+kuaziparçacık 
+(NKς೜
+j
+), 
+kuaziparçacıkfonon karışım genlikleri (Gj,৻μ
+Kςυ), kuaziparçacıkfonon 
+yapıları ([NnzΛΣ]⊗Q৻). .....................................................................    24 
+Tablo 3.5. 151Eu ve 153Eu çekirdekler için sırasıyla 2-4 MeV ve 2-3 MeV enerji 
+aralığında RI-QPNM ile hesaplanan, ∑B(M1↑)
+If
+, ∑gΓ0
+red(M1)
+If
+, 
+∑gΓ0(M1)
+If
+ ve Eഥ  değerlerinin deneysel veriyle karşılaştırılması. ......    28 
+Tablo 3.6. 151-159Eu çekirdeklerinin 2-4 MeV enerji aralığında Kπ uyarılma 
+seviyelerine M1 geçişleri için RI-QPNM ile hesaplanan ∑B(M1↑)
+If
+, 
+∑Bl(M1↑)
+If
+, ∑Bσ(M1↑)
+If
+, ∑B1(M1↑)
+If
+, ∑B0(M1↑)
+If
+, ∑gΓ0(M1)
+If
+, 
+∑gΓ0
+red(M1)
+If
+ ve Eഥ değerleri. .............................................................    29 
+
+--- PAGE BREAK ---
+ 
+ 
+viii 
+ 
+Tablo 3.7. 151-159Eu çekirdeklerinin 4-12 MeV enerji aralığında Kπ uyarılma 
+seviyelerine M1 geçişleri için RI-QPNM ile hesaplanan ∑B(M1↑)
+If
+, 
+∑Bl(M1↑)
+If
+, ∑Bσ(M1↑)
+If
+ ve Eഥ değerleri.. ..........................................    30 
+Tablo 3.8. 151-161Gd çekirdeklerinde 2-4 MeV enerji aralığındaki B(M1↑) ≥0.1 μN
+2  
+olan K0-1 ve K0+1 uyarılma seviyelerinin RI-QPNM ile hesaplanan 
+Ej  enerjileri, tek kuaziparçacık (NKς೜
+j
+), kuaziparçacıkfonon karışım 
+genlikleri (Gj,৻μ
+Kςυ), kuaziparçacıkfonon yapıları ([NnzΛΣ]⊗Q৻). .......    33 
+Tablo 3.9. 155Gd ve 157Gd çekirdekler için sırasıyla 2−3.5 MeV ve 2-4 MeV enerji 
+aralığında RI-QPNM ile hesaplanan, ∑B(M1↑)
+If
+, ∑gΓ0
+red(M1)
+If
+ ve 
+∑gΓ0(M1)
+If
+ ve Eഥ değerlerinin deneysel veriyle karşılaştırılması. .......    38 
+Tablo 3.10. 151-161Gd çekirdeklerinin 2-4 MeV enerji aralığında Kπ uyarılma 
+seviyelerine M1 geçişleri için RI-QPNM ile hesaplanan ∑B(M1↑)
+If
+, 
+∑Bl(M1↑)
+If
+, ∑Bσ(M1↑)
+If
+, ∑B1(M1↑)
+If
+, ∑B0(M1↑)
+If
+, ∑gΓ0(M1)
+If
+, 
+∑gΓ0
+red(M1)
+If
+ ve Eഥ değerleri.. ............................................................    39 
+Tablo 3.11. 151-161Gd çekirdeklerinin 4-12 MeV enerji aralığında Kπ uyarılma 
+seviyelerine M1 geçişleri için RI-QPNM ile hesaplanan ∑B(M1↑)
+If
+, 
+∑Bl(M1↑)
+If
+, ∑Bσ(M1↑)
+If
+ ve Eഥ değerleri. ...........................................    40 
+ 
+ 
+ 
+
+--- PAGE BREAK ---
+ 
+ 
+ix 
+ 
+ 
+ 
+ 
+ÖZET 
+ 
+ 
+Anahtar kel൴meler: Eu, Gd, Tek-Kütle, Deforme Çek൴rdek, Makas Mod, Sp൴n-Fl൴p, 
+QPNM 
+ 
+Bu tez çalışmasında, nadir toprak bölgesinde yer alan tek-A’lı 151-159Eu ve 151-161Gd 
+çekirdeklerinin taban durum manyetik özellikleri ve manyetik dipol uyarılmaları (M1) 
+QPNM (Kuaziparçacık Fonon Nükleer Model) bazında teorik olarak ilk kez 
+incelenmiştir.  
+ 
+Bu çekirdeklerin taban durumlarına ait teorik iç manyetik moment (gK), efekt൴f sp൴n 
+j൴romanyet൴k faktör (gs
+eff.) ve manyet൴k moment (µ) değerleri deneysel veriler ile 
+karşılaştırılmış ve her bir çekirdek için spin-spin etkileşme güç parametresi 
+belirlenmiştir. QPNM (Kuaziparçacık Fonon Nükleer Model) çerçevesinde yapılan 
+hesaplamalar ayrıca KPM (Kuliev-Pyatov Metodu), SPM (Tek Parçacık Model) ve 
+QTDA (Kuaziparçacık Tamm-Dancoff Yaklaşımı) modellerinin sonuçları ile de 
+karşılaştırılmıştır. 
+ 
+Ayrıca bu çekirdeklerin manyetik dipol uyarılmaları RI (Dönme Değişmez)-QPNM 
+kullanılarak teorik olarak incelenmiştir. RI-QPNM model, çekirdek hamiltoniyeninin 
+kırılan dönme simetrisinin onarılmasını mümkün kılmaktadır. Restore edici kuvvetler 
+ortalama alanla öz uyumlu olduklarından serbest parametre içermezler. Bu teori 
+çerçevesinde elde edilen teorik sonuçlar mevcut deneysel veriler ile karşılaştırılmıştır. 
+ 
+ 
+ 
+
+--- PAGE BREAK ---
+ 
+ 
+x 
+ 
+ 
+ 
+ 
+INVESTIGATIONS OF THE MAGNETIC DIPOL EXCITATIONS 
+OF THE ODD-MASS 151-159EU AND 151-161GD 
+ 
+SUMMARY 
+ 
+ 
+Keywords: Eu, Gd, Odd-Mass, Deformed Nucleus, Sc൴ssors Mod, Sp൴n-Fl൴p, QPNM, 
+RI-QPNM 
+ 
+In th൴s thes൴s, the ground state magnet൴c propert൴es and magnet൴c d൴pole exc൴tat൴ons of 
+rare earth elements 151-159Eu and 151-161Gd nucle൴ have been theoret൴cally ൴nvest൴gated 
+൴n framework of the QPNM (Quas൴part൴cle Phonon Nuclear Model) for the f൴rst t൴me. 
+ 
+The theorat൴cal values of the ground state magnet൴c propert൴es such as ൴ntr൴ns൴c 
+magnet൴c moment (gK), effect൴ve sp൴n gyromagnet൴c factor (gs
+eff.) and magnet൴c moment 
+(µ) were compared w൴th the aval൴able exper൴mental data and the sp൴n-sp൴n ൴nteract൴on 
+parameter was determ൴ned for each ൴nvest൴gated nucle൴. The results of QPNM 
+calculat൴ons were also compared w൴th the results of KPM (Kul൴ev-Pyatov Method), 
+SPM 
+(S൴ngle 
+Part൴cle 
+Model) 
+and 
+QTDA 
+(Quas൴part൴cle Tamm-Dancoff 
+Approx൴mat൴on). 
+ 
+The magnetic dipole excitations in these nuclei were also theoretically investigated by 
+using RI-QPNM (Rotation Invariant Quas൴part൴cle Phonon Nuclear Model). RI-QPNM 
+model makes it is possible to restore of the broken rotational symmetry of nuclear 
+hamiltonien. Due to the self-consistency of restoration forceses, they contain no 
+arbitrary parameters. The results of calculations are compared with the available 
+experimental data. 
+ 
+
+--- PAGE BREAK ---
+ 
+ 
+ 
+ 
+ 
+BÖLÜM 1. GİRİŞ 
+ 
+ 
+Tek kütle numaralı deforme çek൴rdekler൴n manyet൴k d൴pol uyarılmalarının ൴ncelenmes൴ 
+oldukça öneml൴d൴r. Bu çek൴rdekler൴n manyet൴k d൴pol uyarılmalarını teor൴k olarak 
+൴nceleyeb൴lmek ൴ç൴n sp൴n-sp൴n etk൴leşme güç parametres൴ (χ) ve efekt൴f sp൴n 
+j൴romanyet൴k faktör (gs
+eff.) g൴b൴ parametreler൴n bel൴rlenmes൴ büyük önem arz eder. 
+Geçm൴ş yıllarda yapılan pek çok çalışmada sp൴n-sp൴n etk൴leşme güç parametres൴ 
+deneyle f൴t ed൴lerek bel൴rlenm൴şt൴r [1-7] ancak, bu uygulamanın geçerl൴l൴ğ൴ tartışmaya 
+açıktır. Sp൴n-sp൴n etk൴leşme güç parametres൴n൴n bel൴rlenmes൴ne yönel൴k Yakut vd. 
+tarafından Kuaz൴parçacık Fonon Nükleer Model (QPNM)’e dayanarak gel൴şt൴r൴len b൴r 
+metot [8], tek kütlel൴ çek൴rdeklerde gözlenen sp൴n polar൴zasyon olayını da başarılı b൴r 
+şek൴lde açıklamaktadır [9-11]. Sp൴n polar൴zasyon olayı, tek kütle numaralı 
+çek൴rdeklerde, ç൴ft-ç൴ft korun dışında kalan tek nükleonun, korun 1+ fononları ൴le 
+etk൴leşmes൴ sonucu oluşur. Bu durum, manyet൴k moment (µ) ve ൴ç manyet൴k moment 
+(gK) g൴b൴ n൴cel൴kler൴n teor൴k öngörülerden sapmasına neden olmaktadır [12-14]. Bu 
+sebeple sp൴n polar൴zasyon olayının başarılı b൴r şek൴lde açıklanması gerekt൴ğ൴ aş൴kardır. 
+ 
+Tez çalışmasının bir bölümünde, tek-A’lı 151-159Eu ve 151-161Gd çekirdekleri için taban 
+durum manyetik özellikleri Yakut vd. tarafından geliştirilen bu metot çerçevesinde 
+incelenmiştir. Spin-spin etkileşme güç parametresi ve efektif spin jiromanyetik faktör 
+gibi manyetik dipol uyarılmalarının teorik olarak incelenmesi noktasında önem arz 
+eden bazı büyüklükler, bu yöntem sayesinde başarılı bir şekilde tayin edilmiştir.  
+ 
+Deformasyon bölges൴nde yer alan çek൴rdeklerde manyet൴k d൴pol uyarılmalarını teor൴k 
+olarak açıklamak adına yapılan b൴rçok çalışma mevcuttur [15-38]. Bunların ൴çer൴s൴nde 
+QPNM model൴ ş൴md൴ye kadar gel൴şt൴r൴len d൴ğer b൴rçok model൴n öngöremed൴ğ൴ 
+gözleneb൴l൴r n൴cel൴klere a൴t uyumlu sonuçlar verse de bu model൴n çek൴rdeğe 
+uygulanışında bazı sorunlarla karşılaşılmıştır. QPNM model uygulamalarında Hartre-
+Fock-Bogolyubov (HFB) yaklaşımları kullanılır. Bu yaklaşımdan ötürü tek parçacık 
+
+--- PAGE BREAK ---
+2 
+ 
+ 
+ 
+hamiltonyenin birçok simetrisi kırılır. Simetri kırınımından ötürü ortaya çıkan ve 
+çekirdeğin iç hareketiyle hiçbir ilgisi olmayan yeni modlar meydana gelir. Bu modlar 
+literatürde sahte (spurious) haller olarak bilinmektedir. Bu sahte haller, gerçek enerji 
+spektrumuna karışır ve bu durum teorik olarak elde edilen sonuçları kuvvetli bir 
+şekilde etkiler [39]. Bu nedenle enerji spektrumlarının bu sahte hallerden ayrıştırılması 
+ve hamiltonyenin kırılan dönme simetrisinin onarılması gerekmektedir. Bu problemin 
+çözümüne yönelik tek A’lı iyi deforme çekirdeklerin M1 uyarılmaları için Tabar vd. 
+tarafından [39] QPNM’e bağlı bir metot geliştirilmiştir. Dönme Değişmez 
+Kuaziparçacık Fonon Nükleer Model (RI-QPNM) adı verilen bu metot, hamiltonyenin 
+kırılan dönme simetrisini onarmaktadır. RI-QPNM, tek-A’lı çekirdeklerin manyetik 
+dipol uyarılmalarını teorik olarak başarılı bir şekilde açıklamaktadır [39-41]. 
+ 
+Düşük enerj൴l൴ manyet൴k d൴pol (makas mod) uyarılmalarının ç൴ft-ç൴ft çek൴rdeklerde 
+deneysel ve teor൴k olarak oldukça yoğun şek൴lde ൴ncelenmes൴ bu uyarılmaların bel൴rg൴n 
+özell൴kler൴n൴n ortaya çıkmasını sağlamıştır. Tek-A’lı çek൴rdeklerde de bu modların 
+varlığı ve özel൴kler൴n൴n araştırılması üzer൴ne b൴rçok deneysel çalışma yapılmaktadır. 
+Gel൴şen teknoloj൴yle b൴rl൴kte daha hassas ölçümler൴n yapılab൴ld൴ğ൴ nükleer rezonans 
+flüoresans (NRF) deneyler൴, düşük enerj൴l൴ manyet൴k d൴pol uyarılmalarının 
+araştırılmasında oldukça seç൴c൴ ve duyarlı b൴r yöntem olarak kullanılmaktadır [42]. Tek 
+A’lı çekirdeklerde makas mod ilk kez 1993 yılında Bauske vd. tarafından 163Dy 
+çekirdeğine yapılan NRF deneyinde keşfedilmiştir [43]. Günümüze kadar ki süreçte 
+birçok tek kütleli çekirdekte M1 uyarılmaları deneysel olarak araştırılmıştır [44-73]. 
+Fakat bu gözlemleri destekleyici teorik çalışmalar sınırlı sayıda olduğundan bu nükleer 
+yapıya ait uyarılmaların tam bir teorisinin oluşturulabilmesi için daha fazla teorik 
+çalışmanın yapılması elzemdir.  
+ 
+Bu tez çalışmasında incelenen ve proton sayısı 63 olan Evrop൴yum (Eu) ൴le proton 
+sayısı 64 olan Gadal൴nyum (Gd) çek൴rdekler൴ ൴ç൴n l൴teratürde sırasıyla 151Eu ve 153Eu 
+[74] ൴zotopları ൴le 155Gd [49] ve 157Gd [42] ൴zotoplarına a൴t NRF deneyler൴ 
+bulunmaktadır. Öncel൴kl൴ olarak tez konusunu oluşturan çek൴rdekler ൴ç൴n taban durum 
+manyet൴k özell൴kler൴ teor൴k olarak ൴ncelenm൴ş ve sp൴n etk൴leşme sab൴tler൴ ൴le efekt൴f gs 
+faktörler ൴lk kez bel൴rlenm൴şt൴r. Daha sonra RI-QPNM çerçeves൴nde hesaplanan M1 
+
+--- PAGE BREAK ---
+3 
+ 
+ 
+ 
+uyarılmalarının geç൴ş özell൴kler൴ deneysel ver൴lerle karşılaştırılmıştır. Ayrıca deneysel 
+olarak çalışılmamış tek-A’lı 155-159Eu ve 151,153,159,161Gd çekirdeklerinin de taban durum 
+manyetik özellikleri ve M1 geçiş ihtimalleri teorik olarak araştırılmıştır. Böylece bu 
+çalışma Eu ve Gd çekirdeklerinin uzun izotop zincirlerinde M1 uyarılmalarının 
+özelliklerinin sistematik olarak araştırıldığı ilk teorik çalışma olacaktır ve gelecekte 
+yapılması muhtemel deneylere bir öngörü sağlayacağı açıktır. 
+ 
+Bu tez çalışmasının birinci bölümünde manyetik dipol uyarılmaları hakkında genel 
+bilgilere yer verilmiştir. Tez konusunu oluşturan çekirdekler üzerine literatürde 
+bulunan teorik ve deneysel çalışmalar kısaca ele alınmıştır. 
+ 
+İkinci bölümde, kullanılan teori hakkında bilgilere yer verilmiştir. Tek kütle numaralı 
+çekirdeklerin taban durum manyetik özellikleri üzerine kullanılan teorinin ve RI-
+QPNM metodunun temel özellikleri ve matematiksel ifadeleri özetlenmiştir. 
+ 
+Üçüncü bölümde, bu tez konusunu oluşturan tek-A’lı 151-159Eu ve 151-161Gd 
+çekirdeklerinin taban durum ve M1 uyarılmalarına ait sayısal hesaplama sonuçları yer 
+almaktadır. Bu bölümde, tek-A’lı çekirdekler için elde edilen teorik sonuçlar, tek 
+nükleonun dışında kalan kor çekirdeklerinin teorik sonuçlarıyla ve mevcut deneysel 
+veriler ile karşılaştırılmıştır. 
+ 
+Dördüncü bölümde, elde edilen sonuçlar hakkında genel bir çıkarım ve öneriler yer 
+almaktadır. 
+ 
+
+--- PAGE BREAK ---
+ 
+ 
+ 
+ 
+ 
+BÖLÜM 2. TEK 
+KÜTLE 
+NUMARALI 
+ÇEKİRDEKLERDE 
+MANYETİK DİPOL UYARILMALARI 
+ 
+ 
+2.1.  Kuaz൴parçacık Fonon Nükleer Model (QPNM) 
+ 
+Tek-A’lı çekirdeklerde taban ve uyarılma durumlarının teorik olarak incelenmesi 
+çekirdek yapısının anlaşılmasında oldukça önemlidir. Tek-A’lı çekirdeklerin düşük 
+enerjili spektrumlarında çok sayıda tek kuaziparçacık bulunur. Ayrıca çift-çift 
+çekirdeklerde de çok sayıda fonon titreşim modları mevcuttur. Bu durumlar göz önüne 
+alındığında tek kütle numaralı çekirdeklerde çok sayıda kolektif titreşim seviyesinin 
+var olması beklenmektedir [75]. Tek-A’lı çekirdeklerde bu tür titreşimlerin varlığı, 
+yapılan deneysel çalışmalar ile ortaya konulmuştur [76]. Kolektif titreşim 
+seviyelerinin yapısının tam olarak anlaşılabilmesi için, tek kuaziparçacık seviyeleri ile 
+fonon titreşimleri arasındaki karışımları da hesaba katmak gerekmektedir [75]. 
+Deforme çekirdeklerde kuaziparçacıklar ve fononlar arasındaki etkileşmeler üzerine 
+ilk olarak 1965 yılında Soloviev [77] ve 1966 yılında Bes ve Cho Yi-Chung [78] 
+tarafından çalışmalar yapılmıştır. Ayrıca Soloviev vd. tarafından yapılan çalışmalarda, 
+nadir toprak bölgesinde yer alan 153≤A≤175 kütle aralığındaki tek-A’lı çekirdeklerin 
+dönmesiz seviye yapılarının ve enerjilerinin de detaylı hesaplamaları rapor edilmiştir 
+[79-81]. Benzer hesaplamalar Gareev vd. tarafından aktinit bölgesinde yer alan 
+çekirdekler için de yapılmıştır [82]. Soloviev ve çalışma grubu yapılan bu çalışmalara 
+dayanarak daha genel bir metot olan QPNM’i matematiksel olarak formülüze etmiştir 
+[83]. QPNM, tek kuaziparçacık seviyelerinin parçalı yapısını, bir fononlu seviyeleri 
+ve kuaziparçacık fonon seviyelerini çok sayıda nükleer seviye üzerinden 
+hesaplayabilme imkanı verir [83]. Ayrıca bu model, tek-A’lı küresel çekirdeklerin 
+seviye yapılarının ve manyetik momentlerin teorik olarak incelenmesinde de başarılı 
+bir şekilde uygulanmıştır [84-87]. Bunun yanı sıra Yakut vd. tarafından geliştirilen 
+yaklaşım ile tek kütle numaralı deforme çekirdeklerin taban durum manyetik 
+
+--- PAGE BREAK ---
+5 
+ 
+ 
+ 
+özelliklerinin ve spin polarizasyon olayının açıklanmasında QPNM’in iyi sonuçlar 
+verdiği görülmüştür [8-11]. QPNM pek çok çekirdek için tek kuaziparçacık, bir fonon 
+ve 
+kuaziparçacıkfonon 
+durumlarını 
+ve 
+bu 
+durumların 
+parçalanmalarının 
+hesaplanmasını mümkün kılar [88]. Burada QPNM metodundan kısaca bahsedilmiş 
+olup modelin hesaplama şemasına ve çekirdeklere uygulanmasındaki işlem 
+basamaklarına Ref. [39]’dan ulaşılabilir. 
+ 
+2.2.  Tek Kütle Numaralı Çek൴rdekler൴n Taban Durum Manyet൴k Özell൴kler൴n൴n 
+İncelenmes൴ 
+ 
+Tek kütleli çekirdeklerde tek kalan nükleon, korun manyetik dipol uyarılmaları ile 
+etkileşir. Bu nedenle, bu tür çekirdeklerde taban durum manyetik özelliklerinin 
+araştırılması ve teorik olarak izah edilmesi oldukça önemli bir husustur. Literatürde 
+Arima-Horie [89] etkisi olarak bilinen bu durumdan ötürü spin kısmının (gs) 
+çekirdeğin manyetik momentine olan katkısı azalmaktadır [13,14,90-93]. Bu 
+problemin çözümüne yönelik birçok teorik çalışma yapılmıştır [8,13,14,91-93]. Son 
+olarak Yakut vd. tarafından QPNM’e dayanarak geliştirilen bir metot [8-11] ile tek-
+A’lı çekirdeklerin manyetik özellikleri başarılı bir biçimde açıklanmaya çalışılmıştır. 
+Şimdi bu teorinin detaylarını kısaca ele alalım:  
+ 
+Eksenel simetrik ortalama alanda nükleonların çiftlenim ve spin-spin kuvvetleri ile 
+etkileştiği bir sistem için QPNM hamiltonyeni aşağıdaki formdadır: 
+ 
+.
+.
+sqp
+coll
+int
+H
+H
+H
+H
+
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+(2.1) 
+ 
+Burada;  
+ 
+,
+( )
+sqp
+s
+s
+s
+s
+H
+
+
+
+
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+(2.2) 
+
+
+
+
+( )
+( )
+.
+,
+1
+2
+i
+i
+coll
+ss
+ss
+ss
+i
+i
+mm
+mm
+mm
+i
+i
+ss
+mm
+H
+L g
+Q
+Q
+L
+g
+Q
+Q
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+(2.3) 
+
+--- PAGE BREAK ---
+6 
+ 
+ 
+ 
+
+
+
+
+
+
+(
+)
+(
+)
+i
+int.
+ss
+ss
+mm
+mm
+mm
+ss
+i
+i
+,
+mm
+ss
+(
+)
+(
+)
+i
+ss
+ss
+mm
+mm
+ss
+i
+i
+mm
+H
+M
+L
+g
+D ( ) Q
+Q
+L
+M
+g
+Q
+Q
+D
+(
+)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+ 
+(2.4) 
+ 
+İlk ter൴m 
+sqp
+H
+ eksenel s൴metr൴k deforme Woods-Saxon potans൴yel൴ ൴çer൴r ve 
+çek൴rdektek൴ kuaz൴parçacık hareket൴n൴ ൴fade etmekted൴r. 
+.
+coll
+H
+ ç൴ft-ç൴ft kordak൴ 1+ fonon 
+uyarılmalarını, 
+int .
+H
+ ter൴m൴ ൴se tek parçacık hareket൴yle kolekt൴f hareket arasındak൴ 
+൴l൴şk൴y൴ ൴fade eder. Ham൴ltonyen ൴le ൴lg൴l൴ daha ayrıntılı b൴lg൴lere Ref [8,39]’dan 
+ulaşab൴l൴rs൴n൴z. 
+ 
+Tek kütle numaralı b൴r çek൴rdeğ൴n K>1/2 durumu ൴ç൴n dalga fonks൴yonu (K: açısal 
+momentumun s൴metr൴ üzer൴ndek൴ ൴z düşümü) [8-11,39]; 
+ 
+0
+,
+( )
+( )
+( )
+   ;    (
+0)
+KK
+j
+j
+K
+K
+K
+ij
+K
+i
+i
+N
+G
+Q
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+ 
+(2.5) 
+ 
+şeklinde seçilmiştir. Burada 
+0
+ çift korun taban durum dalga fonksiyonudur. Ayrıca 
+j
+K
+N
+ tek kuaziparçacık, 
+KK
+ij
+G
+ise kuaziparçacıkfonon seviyelerinin genlikleridir. 
+Dalga fonksiyonu; 
+ 
+2
+2
+,
+( )
+( )
+1
+KK
+j
+j
+j
+K
+K
+K
+ij
+i
+N
+G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+ 
+ 
+ 
+(2.6) 
+ 
+normalizasyon koşulunu sağlamaktadır. 
+( )
+j
+K
+
+ dalga fonksiyonu üzerinden (2.1) 
+Hamiltoniyeninin beklenen değeri alındığında, 
+ 
+
+
+2
+2
+2
+2
+,
+,
+( )
+( )
+( )
+2
+( )
+( , ')
+( )
+q
+j
+j
+KK
+j
+j
+i
+K
+K
+K
+ij
+KKv
+KK
+K
+K
+i
+KK
+i
+i
+K
+i
+H
+N
+N
+G
+M
+R
+G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+(2.7) 
+ 
+ 
+
+--- PAGE BREAK ---
+7 
+ 
+ 
+ 
+elde edilir. Dalga fonksiyonunun 
+( )
+j
+K
+N  ve 
+KK
+j
+G
+ genlikleri Lagrange Çarpanlar 
+Metodu (veya Varyasyon Metodu), 
+ 
+2
+2
+,
+( )
+( )
+0
+0
+( )
+1
+0
+KK
+j
+j
+j
+j
+K
+K
+K
+K
+i
+i v
+H
+H
+N
+G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+(2.8) 
+ 
+kullanılarak belirlenmektedir. (2.7) ve (2.8) ifadeleri yardımıyla 
+j
+K
+N
+ ve 
+KK
+iG
+’ye göre 
+varyasyon işlemi uygulanır ve elde edilen denklem sistemi çözülürse [8] aşağıdaki 
+seküler denklem elde edilir: 
+ 
+
+
+2
+2
+2
+1
+(
+)
+0
+(
+)
+KK
+KK
+j
+j
+K
+K
+K
+j
+i
+K
+i
+K
+n
+i
+M
+P
+F
+Z
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+ 
+(2.9) 
+ 
+Burada 
+( )
+j
+K
+
+ seküler denklemin köküdür ve tek çekirdeğin enerjisini verir. Ayrıca, 
+ 
+2
+2
+2
+1
+(
+)
+(
+)
+(
+)
+(
+)
+(1
+)
+i
+n
+i
+p
+i
+n
+p
+q
+Z
+Y
+Y
+F
+F
+
+
+
+
+
+
+
+
+
+ 
+ 
+ 
+              (2.10) 
+ 
+ve 
+ 
+2
+2
+2
+2
+2
+2
+2
+2
+2
+(
+)
+4
+(
+)
+2
+(
+)
+ss
+ss
+ss
+ss
+ss
+ss
+i
+i
+i
+ss
+ss
+ss
+i
+ss
+i
+L
+L
+Y
+F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+              (2.11) 
+ 
+şeklindedir. Seküler denklem (2.9) ve normalizasyon şartı (2.6) kullanılarak 
+( )
+j
+K
+N  
+ve 
+KK
+j
+G
+genlikleri için aşağıdaki gibi genel bağıntılar bulunur: 
+ 
+
+
+2
+2
+2
+2
+2
+,
+1
+1
+(
+)
+(
+)
+KK
+KK
+j
+K
+j
+i v
+K
+i
+K
+n
+i
+M
+N
+F
+Z
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+ 
+              (2.12) 
+
+--- PAGE BREAK ---
+8 
+ 
+ 
+ 
+1
+( )
+KK
+KK
+KK
+j
+ij
+K
+K
+i
+K
+n
+i
+M
+G
+N
+F
+Z
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+ 
+ 
+              (2.13) 
+ 
+Tek kütle numaralı bir çekirdeğin manyetik dipol operatörünün z bileşeninin beklenen 
+değeri, bu çekirdeğin iç manyetik momentine eşittir [9-11,39] ve bu değer, 
+ 
+
+
+
+
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+2
+0
+,
+(
+0)
+'
+'
+'
+2
+'
+0
+,
+( , ')
+1 2
+( )
+( , ')
+                      
+2(
+)
+( )
+2
+i
+i
+K K
+q
+K
+K
+s
+K
+i v
+i
+K
+K
+i
+i
+K K
+q
+K K
+s
+l
+K
+i v
+i
+K
+K
+M
+R
+R
+g K
+g
+N
+M
+R
+R
+g
+g
+N
+g K
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          (2.14) 
+ 
+şekl൴nded൴r. (2.14) ൴fades൴ N൴lsson formülü [9-11,39], 
+ 
+0
+0
+0
+0
+(0)
+0
+0
+1 (
+)
+( )
+( )
+2
+K
+K
+s
+l
+K K
+l
+g
+K
+g
+g
+g K
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+ 
+              (2.15) 
+ 
+൴le karşılaştırıldığında efekt൴f sp൴n j൴romanyet൴k faktör ൴ç൴n anal൴t൴k ൴fade aşağıdak൴ g൴b൴ 
+elde ed൴l൴r [9-11,39]: 
+ 
+
+
+
+
+
+
+
+
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+2
+,
+'
+'
+'
+2
+,
+( , ')
+1 2
+( )
+( , ')
+                                                 
+2
+( )
+i
+i
+K K
+q
+eff
+s
+l
+s
+l
+K
+i v
+i
+K
+K
+i
+i
+K K
+q
+s
+l
+K
+i v
+i
+K
+K
+M
+R
+R
+g
+g
+g
+g
+N
+M
+R
+R
+g
+g
+N
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+           (2.16) 
+ 
+Bu anal൴t൴k ൴fadedek൴ ൴k൴nc൴ ve üçüncü ter൴mler൴n katkısı gs sp൴n faktöründe kayda değer 
+b൴r azalmaya (renorm) sebep olmaktadır. Bu da tek-A’lı çek൴rdekte tek kalan 
+nükleonun ç൴ft korun sp൴n polar൴zasyonuna yol açmasından ൴ler൴ gelmekted൴r [8-11,39]. 
+ 
+ 
+ 
+
+--- PAGE BREAK ---
+9 
+ 
+ 
+ 
+2.3.   Tek 
+Kütle 
+Numaralı 
+Deforme 
+Çek൴rdeklerde 
+Dönme 
+Değ൴şmez 
+Kuaz൴parçacık Fonon Nükleer Model (RI-QPNM) Metodu 
+ 
+Dönme Değ൴şmez Kuaz൴parçacık Fonon Nükleer Model (RI-QPNM), tek parçacık 
+ham൴ltonyen൴n൴n kırılan dönme s൴metr൴s൴n൴n onarıldığı b൴r yaklaşımdır. Ham൴ltonyen൴n 
+dönme s൴metr൴s൴n൴n kırılma neden൴, QRPA ve QPNM yöntemler൴nde kullanılan 
+Hartree-Fock-Bogolyubov (HFB) yaklaşımıdır. Bu yaklaşımdan ötürü kırılan dönme 
+s൴metr൴s൴ b൴rçok sahte hal ൴çer൴r ve bu sahte haller gerçek t൴treş൴mlere karışır [39]. Bu 
+noktada, kırılan dönme s൴metr൴s൴n൴n onarılması ve sahte haller൴n ortadan kaldırılması 
+oldukça öneml൴d൴r.  
+ 
+N>Z olan çek൴rdekler൴n çek൴rdek potans൴yeller൴ ൴zoskaler ve ൴zovektör olmak üzere ൴k൴ 
+kısıma ayrılmaktadır. Bunun neden൴ bu tür çek൴rdekler൴n nötron ve proton ortalama 
+alan potans൴yeller൴n൴n farklı olmasıdır. Bu sebeple, kırılan ham൴ltonyen൴n onarılması 
+൴ç൴n hem ൴zoskaler hem de ൴zovektör ter൴mler൴ s൴stem ham൴ltonyen൴ ൴le öz uyumlu 
+olmalıdır [33,94]. Bu bağlamda, Kuliev vd. (2000) çift-çift çekirdeklerin 1+ titreşim 
+durumlarını sahte hallerden yalıtmak için çekirdek ortalama alan potansiyelinde 
+izoskaler ve izovektör terimlerin olduğu bir yöntem kullanmışlardır [33]. Kul൴ev vd. 
+tarafından gel൴şt൴r൴len bu metot ൴lk kez E. Tabar (2015) tarafından tek kütle numaralı 
+çek൴rdeklerde dönme değ൴şmezl൴ğ൴n restorasyonu ൴ç൴n kullanılmıştır [39]. Ş൴md൴ bu 
+teor൴n൴n detaylarını kısaca ele alalım: 
+ 
+Eksenel s൴metr൴k ortalama alanda nükleonların ç൴ftlen൴m ve sp൴n-sp൴n kuvvetler൴ ൴le 
+etk൴leşt൴ğ൴ b൴r s൴stem ൴ç൴n QPNM ham൴ltonyen൴ (2.1)’de ver൴ld൴ğ൴ g൴b൴d൴r.  
+ 
+Tek parçacık ham൴ltonyen൴n (
+sqp
+H
+) kırılan dönme s൴metr൴s൴ ൴zoskaler (
+.
+0
+boz
+h
+ ve 
+int.
+0h
+) ve 
+൴zovektör (
+.
+1
+boz
+h
+ve
+int.
+1h
+) restorasyon kuvvetler൴ sayes൴nde onarılab൴l൴r. Bu kuvvetler; 
+ 
+.
+.
+.
+0
+1
+1
+1
+0
+1
+[
+,
+] [
+,
+]
+2
+boz
+boz
+boz
+sqp
+sqp
+h
+H
+V J
+H
+V J
+
+
+
+
+
+
+
+
+
+
+  
+ 
+              (2.17) 
+
+
+int.
+.
+0
+1
+1
+1
+0
+1
+[
+,
+] [
+,
+]
+. .
+2
+
+
+
+
+
+
+
+
+
+
+
+qp
+boz
+sqp
+sqp
+h
+H
+V J
+H
+V J
+h c  
+ 
+              (2.18) 
+
+--- PAGE BREAK ---
+10 
+ 
+ 
+ 
+.
+.
+.
+1
+1
+1
+1
+1
+1
+[ ,
+] [ ,
+]
+2
+boz
+boz
+boz
+h
+V J
+V J
+
+
+
+
+
+
+
+
+ 
+ 
+ 
+ 
+              (2.19) 
+
+
+int.
+.
+1
+1
+1
+1
+1
+1
+[ ,
+] [ ,
+]
+. .
+2
+
+
+
+
+
+
+
+
+
+qp
+boz
+h
+V J
+V J
+h c  
+ 
+ 
+              (2.20) 
+ 
+şekl൴nded൴r. Burada V1 ortalama alan potans൴yel൴n൴ ൴zovektör kısmıdır. J (µ=±1) ൴se 
+açısal momentum operatörünün küresel b൴leşen൴d൴r. h.c. herm൴t൴k eşlen൴k anlamına 
+gelmekted൴r. 0 ve 1 etk൴leşme sab൴tler൴, 
+ 
+
+
+
+
+0
+0
+0
+0
+( )
+( )
+1
+1
+( ) [
+,[
+,
+]]
+( )
+1
+( ) [
+,[ ,
+]]
+( )
+1
+K
+sqp
+K
+K
+K
+J
+H
+J
+J
+V J
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+              (2.21) 
+ 
+ve 
+ 
+( 1)
+( 1)
+( 1)
+( 1)
+1
+1
+1
+0
+1
+1
+1
+1
+;
+;
+;
+n
+p
+n
+p
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+              (2.22) 
+ 
+olarak ver൴l൴r.
+0
+0
+0
+( )
+( )
+K
+K
+
+
+
+
+
+
+ tek kütlel൴ çek൴rdeğ൴n taban durum dalga 
+fonks൴yonudur. 0 ve 1 etk൴leşme sab൴tler൴ tamamen ortalama alan parametreler൴yle 
+bel൴rlend൴kler൴nden dolayı h0 ve h1 etk൴n kuvvetler൴ ൴lave b൴r parametre ൴çermez [39-
+41,95]. 
+ 
+S൴metr൴ restorasyon ter൴mler൴n൴n ham൴ltonyene eklenmes൴ ൴le 
+.
+[
+,
+]
+0
+inv
+H
+J
+ olduğu 
+gösterilebilir: 
+ 
+.
+.
+.
+.
+.
+.
+0
+0
+1
+1
+boz
+int
+boz
+int
+sqp
+coll
+int
+H
+H
+H
+H
+h
+h
+h
+h
+
+
+
+
+
+
+
+ 
+ 
+ 
+              (2.23) 
+ 
+
+--- PAGE BREAK ---
+11 
+ 
+ 
+ 
+Tek kütle numaralı b൴r çek൴rdekte K
+π sp൴n൴n൴n b൴r sev൴yey൴ tems൴l eden dalga 
+fonks൴yonu, tek kuaz൴parçacık ve kuaz൴parçacık⊗fonon ter൴mler൴nden oluşmaktadır 
+[39-41,95]. Bu dalga fonks൴yonu; 
+ 
+0
+( )
+( )
+( )
+( )
+   ;   
+1
+q
+q
+j
+j
+i
+K
+j
+i
+q
+i
+N
+G
+Q
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+              (2.24) 
+ 
+Bu dalga fonks൴yonu; 
+ 
+
+
+
+
+2
+2
+( )
+( )
+( )
+1
+q
+j
+j
+j
+i
+j
+K
+K
+q
+i
+N
+G 
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+ 
+              (2.25) 
+ 
+normal൴zasyon şartına uymaktadır. Varyasyon prens൴b൴; 
+ 
+
+
+
+
+0
+0
+2
+2
+.
+.
+( )
+( )
+( )
+( )
+1
+0
+q
+j
+j
+j
+j
+i
+K
+inv
+K
+K
+inv
+K
+K
+j
+q
+i
+H
+H
+N
+G 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                 (2.26) 
+ 
+kullanılarak tek kütle numaralı çek൴rdeğ൴n taban ve uyarılmış durum enerj൴ler൴n൴ veren 
+seküler denklem 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1
+2
+1
+1
+1
+2
+1
+2
+1
+2
+2
+2
+2
+2
+,
+,
+....
+,
+,
+,
+....
+,
+det
+0
+....
+....
+....
+....
+,
+,
+....
+,
+n
+j
+K
+K
+i
+i
+n
+j
+i
+K
+K
+i
+n
+j
+i
+n
+i
+n
+K
+K
+i
+n
+n
+F
+F
+F
+F
+F
+F
+F
+F
+F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                  (2.27) 
+ 
+elde edilir [39-41,95]. Burada; 
+ 
+
+
+
+
+
+
+
+
+
+
+( )
+,
+,
+,
+   ,   
+,
+( , ')
+( )
+q
+q
+J
+i
+q
+i
+m
+i
+q
+m
+i
+q
+Q
+v
+v
+j
+i
+i
+v
+K
+F
+R
+M
+i
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                     (2.28) 
+
+--- PAGE BREAK ---
+12 
+ 
+ 
+ 
+
+
+
+
+( )
+( )
+(
+)
+( )
+1
+0
+0
+1
+1
+1
+( )
+1
+1
+( )
+( )
+( )
+( , ')
+q
+q
+q
+J
+i
+i
+v
+v
+v
+i
+Q
+R
+R
+V
+i
+j
+R
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+              (2.29) 
+ 
+şeklindedir. Ayrıca; 
+ 
+( )
+( )
+( )
+( )
+( )
+1
+1
+1
+0
+;
+;
+q
+q
+v
+v
+z
+V
+V
+V
+V
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+              (2.30) 
+ 
+'
+'
+'
+'
+'
+'
+,
+( , ')
+;
+,
+i
+i
+n
+p
+i
+i
+i
+i
+i
+Q
+ss
+ss
+ss
+i
+i
+ss
+p
+n
+R
+qR
+odd
+N
+R
+R
+qR
+R
+L g
+R
+qR
+odd
+P
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+              (2.31) 
+ 
+
+
+(
+)
+(
+)
+0
+'
+'
+'
+'
+'
+'
+1
+'
+'
+1
+1
+'
+'
+'
+'
+'
+( )
+( )
+( )
+( )
+( )
+i
+i
+ss
+ss
+ss
+ss
+ss
+ss
+z
+ss
+ss
+i
+i
+i
+i
+i
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+R
+j
+L w
+V
+R
+V
+j
+L w
+w
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+                              (2.32) 
+ 
+ile verilir [39-41,95]. Seküler denklem൴n kökler൴ (
+j
+K
+,
+1,2,3,....
+j 
+) tek kütlel൴ 
+çek൴rdeğ൴n enerj൴s൴n൴ ver൴r. Ayrıca, determ൴nantın boyutu bell൴ b൴r Kπ değer൴ne sah൴p 
+kuaz൴parçacık sev൴yeler൴n൴n sayısına eş൴tt൴r. (2.27)’dek൴ seküler denklem ve (2.25)’dek൴ 
+normal൴zasyon şartı kullanılarak tek kuaz൴parçacık ( Nςq
+j ) ve kuaz൴parçacık⊗fonon 
+(Gj
+৻μυ) genl൴kler൴ bulunab൴l൴r.  
+ 
+
+
+2
+2
+1
+q
+q
+n
+n
+j
+i
+j
+j
+j
+j
+q n
+i
+N
+G
+N
+N
+N
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+ 
+ 
+              (2.33) 
+ 
+
+
+
+
+
+
+
+
+q
+n
+n
+j
+i
+iv
+q
+j
+iv
+n
+j
+j
+q n
+v
+K
+v
+K
+i
+i
+N
+G
+N
+N
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+) 
+ 
+              (2.34) 
+ 
+ 
+ 
+
+--- PAGE BREAK ---
+13 
+ 
+ 
+ 
+Tek kütle numaralı çek൴rdeklerde taban durumdan uyarılmış durumlara ൴nd൴rgenm൴ş 
+M1 geç൴ş olasılıkları aşağıdak൴ ൴fade ൴le bel൴rlen൴r: 
+ 
+
+
+0
+0
+0
+0
+0
+2
+0
+0
+0
+2
+'
+'
+'
+'
+1 ;
+1
+( )
+( )
+( )
+( )
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+q
+q
+q
+j
+q
+i
+i
+j
+ss
+ss
+ss
+ss
+B M
+K
+K
+I K
+IK
+N
+N
+M
+N
+G
+L g
+                   (2.35) 
+ 
+şekl൴nded൴r. Burada 
+(
+)
+'
+3
+( )
+(
+)
+'
+'
+4
+ss
+s
+l
+l
+N
+s s
+s
+s J
+s
+g
+g
+g
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ter൴m൴ M1 
+operatörünün tek parçacık matris elemanıdır [39-41,95]. 
+ 
+Tek kütle numaralı deforme çek൴rdeklerde deneysel olarak par൴te tay൴n൴ 
+yapılamadığından E1 geç൴şler൴n൴ M1 geç൴şler൴nden ayırmak mümkün değ൴ld൴r. Bu 
+nedenle ൴nd൴rgenm൴ş d൴pol ve d൴pol radyasyon kalınlıkları aşağıdak൴ ൴fadeler yardımı 
+൴le hesaplanır: 
+ 
+
+
+
+
+
+
+3
+0
+1
+11.547
+1
+g
+M
+E
+B M
+meV
+
+
+
+
+
+
+ 
+ 
+ 
+              (2.36) 
+ 
+
+
+
+
+3
+0
+1
+11.547
+1
+red
+g
+M
+B M
+meV MeV 
+
+
+
+
+
+
+
+ 
+ 
+              (2.37) 
+ 
+Burada 
+0
+2
+1
+2
+1
+J
+g
+J
+
+
+
+ taban durum (J0) ve uyarılmış durum sp൴n൴ne bağlı (J) ൴stat൴st൴ksel 
+b൴r faktördür [39-41,95]. 
+ 
+B൴r sonrak൴ bölümde, bu bölümde bahsed൴len teor൴ler kullanılarak ൴lk kez 151-159Eu ve 
+151-161Gd ൴ç൴n taban durum manyet൴k özell൴kler൴ ve manyet൴k d൴pol uyarılmaları sayısal 
+olarak ൴ncelenm൴şt൴r. 
+ 
+ 
+
+--- PAGE BREAK ---
+ 
+ 
+ 
+ 
+ 
+BÖLÜM 3. SAYISAL HESAPLAMALAR 
+ 
+ 
+Tek kütle numaralı çek൴rdekler൴n taban durum manyet൴k özell൴kler൴n൴n ve manyet൴k 
+d൴pol uyarılmalarının teor൴k olarak ൴ncelenmes൴ oldukça öneml൴d൴r. M1 spektrumlarını 
+doğru b൴r şek൴lde tasv൴r edeb൴lmek ൴ç൴n efekt൴f sp൴n j൴romanyet൴k faktör (gs
+eff.) ve 
+etk൴leşme güç parametreler൴n൴n (χ) uygun b൴r b൴ç൴mde bel൴rlenmes൴ şarttır. Bu da ancak, 
+taban durum manyet൴k özell൴kler൴n൴n teor൴k hesaplamalarının doğru b൴r b൴ç൴mde 
+yapılmasıyla mümkündür. 
+ 
+Bölümün ൴lk kısmında 151-159Eu ve 151-161Gd çek൴rdekler൴n൴n taban durum manyet൴k 
+özell൴kler൴ne a൴t sonuçlar sunulmuştur. Burada, her b൴r çek൴rdek ൴ç൴n sp൴n-sp൴n 
+etk൴leşme güç parametres൴ ve efekt൴f sp൴n j൴romanyet൴k faktör n൴cel൴kler൴ bel൴rlenm൴şt൴r. 
+Bu değerler, bölümün ൴k൴nc൴ kısımda ൴ncelenen çek൴rdekler ൴ç൴n ver൴len M1 uyarılma 
+özell൴kler൴ ൴ncelen൴rken d൴rekt olarak kullanılmıştır. Taban durum hesaplamalarında 
+Yakut vd. tarafından gel൴şt൴r൴len [8] ve kısım 2.2.’de ver൴len metot kullanılarak, M1 
+hesaplamaları ൴se ൴lk kez Tabar vd. tarafından gel൴şt൴r൴len [39] ve kısım 2.3.’de ver൴len 
+metot kullanılarak yapılmıştır. İncelenen çek൴rdekler൴n RI-QPNM hesaplamaları, 
+deneysel ver൴ler ve kor çek൴rdekler൴ ൴le de karşılaştırılmıştır. 
+ 
+3.1.  
+151-159Eu ve 151-161Gd Çek൴rdekler൴nde Taban Durum Manyet൴k Özell൴kler൴n 
+İncelenmes൴ 
+ 
+Tek kütle numaralı çekirdeklerde, tek kalan nükleonun, korun 1+ fononları ile 
+etkileşmesi, spin polarizasyonuna neden olur ve bundan ötürü, spin matris elemanının 
+manyetik moment operatörüne katkısı azalır. Bu bağlamda spin polarizasyon olayının 
+açıklanması oldukça önemlidir. QPNM çerçevesinde geliştirilen ve analitik ifadeleri 
+bir önceki bölümde (kısım 2.2) verilen teori tek kütleli çekirdeklerde gözlenen spin 
+polarizasyon olayını başarılı bir şekilde açıklamaktadır [9-11]. Bu kısımda, sözü geçen 
+
+--- PAGE BREAK ---
+15 
+ 
+ 
+ 
+teori kullanılarak 151-159Eu ve 151-161Gd çekirdeklerinin taban durum manyetik 
+özellikleri incelenmiştir. 
+ 
+151-159Eu ve 151-161Gd çekirdekleri için yapılan taban durum hesaplamalarında çift 
+korun IπK=1+0 fononları kullanılmıştır. Bunun nedeni, mikroskobik modelde tek-A’lı 
+çekirdeklerin taban durum ve bazı düşük enerjili uyarılma seviyeleri tek kalan 
+nükleonun, korun K=0 fononları ile etkileşmesiyle oluşuyor olmasıdır [43]. Deforme 
+Woods-Saxon potansiyelinin çözümü sonucu tek parçacık enerjileri elde edilmiştir. 
+Ortalama alan deformasyon parametreleri (δ2), Ref. [96]’de yer alan deneysel 
+kuadropol moment değerlerinden elde edilen (β2) deformasyon parametreleri 
+kullanılarak hesaplanmıştır. Bu hesaplama 
+2/3
+2
+2
+2
+2
+0,945
+1 2,56
+0,34
+A
+
+
+
+
+
+
+
+
+
+
+
+ 
+denklemi [97] yardımıyla yapılmıştır [9]. Çiftlenim etkileşme sabitleri Ref. [83]’den 
+alınmıştır. 151-159Eu ve 151-161Gd çekirdeklerinin çiftlenim parametreleri (∆ ve λ), 
+ortalama alan deformasyonları (2), taban durum Nilsson konfigürasyonları ve 
+deneysel taban durum manyetik momentleri (μ) [98] Tablo 3.1.’de verilmiştir. 
+ 
+Tablo 3.1. 151-159Eu ve 151-161Gd çekirdeklerinin  ve  çiftlenim parametreleri, 2 ortalama alan deformasyonları, 
+taban durum Nilsson konfigürasyonları ve deneysel manyetik momentleri. 
+ 
+Çek൴rdek 
+Kπ [NnzΛ]Σ 
+β2 
+δ2 
+Δn 
+ (MeV) 
+Δp 
+(MeV) 
+λn 
+(MeV) 
+λp 
+(MeV) 
+μden. [98] 
+151Eu 
+5/2+ [413]↓ 
+0.1931 
+0.167 
+0.827 
+0.946 
+-7.078 
+-7.136 
+3.4630(6) 
+153Eu 
+5/2+ [413]↓ 
+0.3064 
+0.266 
+0.986 
+1.053 
+-7.159 
+-7.993 
+1.5324(3) 
+155Eu 
+5/2+ [413]↓ 
+0.3410 
+0.296 
+0.957 
+1.057 
+-6.896 
+-8.653 
+1.52(2) 
+157Eu 
+5/2+ [413]↓ 
+0.270* 
+0.234 
+0.915 
+1.060 
+-6.295 
+-9.174 
+1.50(2) 
+159Eu 
+5/2+ [413]↓ 
+0.280* 
+0.243 
+0.892 
+1.066 
+-5.995 
+-9.791 
+1.38(2) 
+151Gd 
+7/2- [514]↓ 
+0.3249 
+0.282 
+0.965 
+1.140 
+-8.580 
+-5.554 
+0.77(6) 
+153Gd 
+3/2- [521]↑ 
+0.206 
+0.178 
+0.983 
+1.078 
+-7.837 
+-6.115 
+0.38(8) 
+155Gd 
+3/2- [521]↑ 
+0.3120 
+0.271 
+0.977 
+1.052 
+-7.785 
+-6.817 
+-0.2572(4) 
+157Gd 
+3/2- [521]↑ 
+0.3378 
+0.294 
+0.937 
+1.051 
+-7.499 
+-7.415 
+-0.3398(7) 
+159Gd 
+3/2- [521]↑ 
+0.3484 
+0.303 
+0.908 
+1.054 
+-7.171 
+-8.006 
+-0.44(3) 
+161Gd 
+5/2- [523]↓ 
+0.3534 
+0.308 
+0.891 
+1.056 
+-6.810 
+-8.590 
+- 
+               *Ref [99]’den alınmıştır. 
+ 
+Daha önce yapılan manyet൴k moment anal൴zler൴ gösterm൴şt൴r k൴ [9-11,14,95,100,101], 
+manyet൴k moment൴n ൴zoskaler kısmında nötron ve proton gs faktörler൴ b൴rb൴r൴n൴ güçlü 
+b൴r şek൴lde yok eder ve bu nedenle manyet൴k moment hesaplamalarında ൴zovektör 
+kısım daha baskındır. Bu b൴lg൴ ışığında nötron-proton etk൴leş൴m൴n൴n en kuvvetl൴ 
+etk൴s൴n൴n q=-1’de ortaya çıktığı b൴l൴nmekted൴r. (2.14) ve (2.16) anal൴t൴k ൴fadeler൴ 
+
+--- PAGE BREAK ---
+16 
+ 
+ 
+ 
+kullanılarak gK ve gs
+eff. hesaplamaları yapılmış, bu hesaplamalar deneysel ver൴ler ൴le 
+karşılaştırılarak 151-159Eu çek൴rdekler൴ ൴ç൴n q=-1’de χ=40 MeV/A olarak, 151-161Gd 
+çek൴rdekler൴ ൴ç൴n ൴se, q=-1’de χ=10-40 MeV/A aralığında bel൴rlenm൴şt൴r. Şek൴l 3.1.’de 
+örnek olması açısından 153Eu çek൴rdeğ൴ ൴ç൴n taban durum gK değerler൴n൴n ߢ’ya göre 
+değ൴ş൴m൴ ver൴lm൴şt൴r. 
+ 
+0
+5
+10
+15
+20
+25
+30
+35
+40
+45
+50
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+q= 1
+q= -1
+q= -0.25
+q= 0.25
+q= -0.5
+q= 0.5
+
+gK
+153Eu
+gK(den.)=0.6701(2)
+ 
+Şekil 3.1. 153Eu çekirdeği için taban durum gK değerlerinin ߢ’ya göre değişimi. Taralı alan deneysel gK değerini 
+göstermektedir. 
+ 
+B൴r sev൴yen൴n deneysel manyet൴k moment൴ ve gR faktörü b൴l൴nd൴ğ൴ takt൴rde deneysel gK 
+faktörü 
+exp.
+exp.
+exp.
+([(
+1) /
+]
+) /
+K
+R
+g
+K
+K
+g
+K
+
+
+
+
+ bağıntısı ൴le elde ed൴leb൴l൴r (I=K) [8]. 
+ 
+Ş൴md൴ her b൴r Eu ve Gd çek൴rdeğ൴n൴n QPNM ൴le hesaplanan taban durum özell൴kler൴ ele 
+alınacaktır. Tablo 3.2.’de 151-159Eu ve 151-161Gd çek൴rdekler൴ ൴ç൴n hesaplanan tek 
+kuaz൴parçacık (NK0), kuaz൴parçacıkfonon (G৻
+K0v) genl൴kler൴ ver൴lm൴şt൴r. Ayrıca her b൴r 
+çek൴rdeğ൴n taban durumuna en büyük katkıyı veren ç൴ft kor fonon enerj൴ler൴ ve bu 
+fononların ç൴ft kuaz൴parçacık yapıları da tabloda yer almaktadır.  
+ 
+ 
+ 
+ 
+
+--- PAGE BREAK ---
+17 
+ 
+ 
+ 
+Tablo 3.2. 151-159Eu ve 151-161Gd çekirdeklerinin QPNM bazında hesaplanan taban durum yapısı. Burada 
+kuaziparçacıkfonon genlikleri G৻
+K0v>0.01 ve iki kuaziparçacık genliklerinin ψss'
+৻ fonon dalga 
+fonksiyonuna katkısı %0.1’den daha büyük olan seviyeler verilmiştir. 
+ 
+Çekirdek 
+K 
+Seviye Yapısı 
+ 
+Çift Korun Fonon Yapısı 
+Tek Kuaziparçacık 
+Kuaziparçacıkfonon 
+i
+ (MeV) 
+[Nnz] 
+'
+ss
+
+ 
+151Eu 
+5/2+ 
+99.80% [413]  
+70
+0.016% [413] Q  
+10.789 
+nn541-501 
+-0.508 
+pp530-521 
+-0.219 
+71
+0.010% [413] Q  
+10.917 
+nn431-640 
+0.528 
+pp523-514 
+0.146 
+72
+0.015% [413] Q  
+10.956 
+nn431-640 
+-0.460 
+pp523-514 
+0.243 
+73
+0.012% [413] Q  
+11.303 
+nn532-503 
+0.338 
+pp523-514 
+-0.563 
+74
+0.011% [413] Q  
+11.393 
+nn532-503 
+-0.610 
+pp523-514 
+-0.255 
+153Eu 
+5/2+ 
+99.8% [413]  
+62
+0.013% [413] Q  
+10.380 
+nn514-505 
+0.174 
+pp532-512 
+0.494 
+70
+0.013% [413] Q  
+10.901 
+nn512-501 
+-0.136 
+pp541-521 
+0.476 
+72
+0.013% [413] Q  
+11.229 
+nn541-512 
+0.393 
+pp541-521 
+-0.383 
+74
+0.020% [413] Q  
+11.497 
+nn431-640 
+0.345 
+pp541-521 
+-0.248 
+75
+0.013% [413] Q  
+11.549 
+nn431-640 
+-0.618 
+pp541-521 
+-0.140 
+155Eu 
+5/2+ 
+99.8% [413]  
+60
+0.018% [413] Q  
+10.347 
+nn550-530 
+0.121 
+pp431-422 
+-0.471 
+62
+0.011% [413] Q  
+10.535 
+nn510-750 
+0.433 
+pp431-422 
+0.401 
+74
+0.017% [413] Q  
+11.526 
+nn550-550 
+-0.191 
+pp550-521 
+0.526 
+157Eu 
+5/2+ 
+99.8% [413]  
+66
+0.013% [413] Q  
+10.183 
+nn420-640 
+-0.265 
+pp532-512 
+-0.449 
+70
+0.011% [413] Q  
+10.645 
+nn541-510 
+-0.411 
+pp532-512 
+0.293 
+73
+0.011% [413] Q  
+10.860 
+nn541-512 
+-0.265 
+pp530-521 
+0.516 
+74
+0.025% [413] Q  
+11.301 
+nn541-512 
+-0.130 
+pp530-521 
+-0.431 
+159Eu 
+5/2+ 
+99.8% [413]  
+38
+0.010% [413] Q  
+8.287 
+nn532-512 
+0.271 
+pp413-404 
+-0.252 
+62
+0.016% [413] Q  
+10.233 
+nn514-505 
+0.149 
+pp532-512 
+0.446 
+67
+0.012% [413] Q  
+10.750 
+nn541-510 
+0.397 
+pp532-512 
+-0.291 
+69
+0.012% [413] Q  
+10.947 
+nn541-512 
+0.325 
+pp530-521 
+0.461 
+71
+0.022% [413] Q  
+11.343 
+nn541-550 
+-0.200 
+pp530-521 
+-0.474 
+151Gd 
+7/2- 
+99.9% [514]  
+47
+0.011% [514] Q
+ 
+8.921 
+nn523-514 
+0.122 
+pp413-404 
+-0.501 
+153Gd 
+3/2- 
+99.9% [521] 
+1
+0.001% [521] Q
+2.189 
+nn541-521 
+0.707 
+ 
+
+--- PAGE BREAK ---
+18 
+ 
+ 
+ 
+Tablo 3.2. (Devamı) 
+ 
+Çekirdek 
+K 
+Seviye Yapısı 
+ 
+Çift Korun Fonon Yapısı 
+Tek Kuaziparçacık 
+Kuaziparçacıkfonon 
+i
+ (MeV) 
+[Nnz] 
+'
+ss
+
+ 
+155Gd 
+3/2- 
+99.9% [521]  
+61
+0.011% [521] Q  
+ 
+9.723 
+nn514-505 
+0.614 
+pp532-512 
+-0.148 
+157Gd 
+3/2- 
+99.9% [521]  
+32
+0.011% [521] Q  
+7.458 
+nn532-523 
+0.311 
+pp550-530 
+0.313 
+53
+0.011% [521] Q  
+8.916 
+nn651-642 
+-0.123 
+pp413-404 
+-0.425 
+63
+0.013% [521] Q  
+9.505 
+nn523-503 
+-0.365 
+pp431-411 
+-0.299 
+159Gd 
+3/2- 
+99.9% [521]  
+13
+0.010% [521] Q  
+5.818 
+nn651-651 
+-0.117 
+pp550-550 
+0.663 
+50
+0.013% [521] Q  
+9.024 
+nn523-514 
+-0.131 
+pp541-521 
+0.401 
+51
+0.010% [521] Q  
+9.328 
+nn523-503 
+-0.217 
+pp413-404 
+0.559 
+161Gd 
+5/2- 
+99.9% [523] 
+1
+0.009% [523] Q
+2.696 
+nn523-512 
+0.706 
+ 
+Tek kütle numaralı çek൴rdeklerde kuaz൴parçacıkfonon etk൴leşmeler൴n൴n b൴r sonucu 
+olarak dalga fonks൴yonunun kuaz൴parçacıkfonon b൴leşenler൴ taban ve uyarılmış 
+durumdak൴ pek çok sev൴yeye karışmaktadır [83]. Sayısal hesaplamalar dalga 
+fonks൴yonunun tek kuaz൴parçacık kısmının (
+q
+j
+N ) ൴ncelenen tek çek൴rdekler൴n taban 
+durum sev൴ye yapısına katkısının 151-159Eu çek൴rdekler൴ ൴ç൴n yaklaşık % 99.8, 151-161Gd 
+çek൴rdekler൴ ൴ç൴n ൴se yaklaşık %99.9 olduğunu, sev൴ye yapısına kuaz൴parçacıkfonon 
+kısmından (
+i v
+j
+G ) ൴se % 0.2’den daha küçük b൴r katkı geld൴ğ൴n൴ göstermekted൴r. Bu 
+durum çalışmada ele alınan tek kütle numaralı çek൴rdekler൴n taban durum sev൴ye 
+yapılarının kuaz൴parçacıkfonon etk൴leşmeler൴nden zayıf b൴ç൴mde etk൴lend൴ğ൴n൴ ortaya 
+koymaktadır. Bu nedenle bu çek൴rdekler൴n taban durumları baskın b൴ç൴mde tek 
+kuaz൴parçacık yapısına sah൴pt൴r. 
+ 
+Kuaz൴parçacıkfonon karışımlarının tek çek൴rdekler൴n taban durum sev൴ye yapılarına 
+katkısı önemsenmeyecek kadar küçük olmasına rağmen, bu küçük karışımların 
+koherent katkılarının tek çek൴rdekler൴n taban durum 
+.
+eff
+s
+s
+g
+g ve 
+K
+g  faktörler൴ üzer൴ne 
+etk൴s൴ çok büyüktür. Tablo 3.3.’te, KPM (Kul൴ev-Pyatov Metodu) SPM (Tek Parçacık 
+Model), QRPA ve QTDA modeller൴ kullanılarak gK ve gs
+eff. hesaplamaları yapılmış ve 
+bu sonuçlar deneysel ver൴ler ൴le karşılaştırılmıştır. 
+ 
+
+--- PAGE BREAK ---
+19 
+ 
+ 
+ 
+Tablo 3.3. 151-159Eu ve 151-161Gd çekirdekleri için KPM, SPM, QTDA ve QRPA modelleri kullanılarak 
+hesaplanan gs
+eff./gs
+τ ve gK değerlerinin deneysel veriler ile karşılaştırılması. 
+ 
+Çek൴rdek 
+gs
+eff./gs
+τ 
+gK 
+KPM 
+QTDA 
+QRPA 
+Deney 
+SPM 
+KPM 
+QTDA 
+QRPA 
+Deney 
+151Eu 
+0.562 
+0.584 
+0.542 
+0.767(16) 
+0.363 
+0.703 
+0.686 
+0.719 
+1.402(11) 
+153Eu 
+0.599 
+0.609 
+0.560 
+0.563(2) 
+0.294 
+0.639 
+0.630 
+0.672 
+0.670(2) 
+155Eu 
+0.600 
+0.607 
+0.563 
+0.553(11) 
+0.279 
+0.630 
+0.624 
+0.663 
+0.671(11) 
+157Eu 
+0.588 
+0.599 
+0.554 
+0.558(13) 
+0.317 
+0.660 
+0.650 
+0.688 
+0.684(11) 
+159Eu 
+0.584 
+0.595 
+0.553 
+0.545(13) 
+0.312 
+0.661 
+0.652 
+0.687 
+0.693(11) 
+151Gd 
+0.538 
+0.540 
+0.681 
+0.691(67) 
+0.327 
+0.176 
+0.178 
+0.223 
+0.226(22) 
+153Gd 
+0.384 
+0.386 
+0.520 
+0.514(29) 
+0.300 
+-0.082 
+-0.082 
+0.156 
+0.154(89) 
+155Gd 
+0.456 
+0.457 
+0.565 
+0.593(1) 
+-0.595 
+-0.271 
+-0.272 
+-0.336 
+-0.352(0) 
+157Gd 
+0.642 
+0.642 
+0.693 
+0.685(1) 
+-0.649 
+-0.416 
+-0.417 
+-0.450 
+-0.444(1) 
+159Gd 
+0.801 
+0.802 
+0.818 
+0.833(50) 
+-0.666 
+-0.534 
+-0.534 
+-0.545 
+-0.556(33) 
+161Gd 
+0.491 
+0.492 
+0.588 
+- 
+0.363 
+0.179 
+0.179 
+0.214 
+- 
+ 
+Öncel൴kle modeller hakkında kısaca b൴lg൴ vermekte fayda vardır. KPM’de tek 
+çek൴rdeğ൴n dalga fonks൴yonu tek ve üç kuaz൴parçacık b൴leşenler൴nden oluşur. KPM, 
+sadece kuaz൴parçacık etk൴leşmeler൴n൴ göz önüne almaktadır. Ancak çalışmalar, tek 
+kütle numaralı çek൴rdeklerde sev൴ye yapılarının uygun b൴r şek൴lde tasv൴r൴n൴n sadece 
+kuaz൴parçacık etk൴leş൴mler൴n൴ d൴kkate alarak değ൴l, aynı zamanda kuaz൴parçacık ve 
+fononlar arasındak൴ etk൴leşmeler൴n de hesaba katılmasıyla mümkün olab൴leceğ൴n൴ 
+söylemekted൴r [83,88]. QTDA, bağımsız kuaz൴parçacık vakumudur. QRPA ൴se hem 
+kuaz൴parçacık etk൴leşmeler൴n൴ hem de kuaz൴parçacıklar arasındak൴ etk൴leşmeler൴ hesaba 
+katar. Ayrıntılı b൴lg൴ler Ref. [8,39]’de yer almaktadır. 
+ 
+Tablo 3.3.’de ver൴len sonuçlar daha ൴y൴ görülmes൴ açısından Şek൴l 3.2.’de graf൴k olarak 
+da ver൴lm൴şt൴r. Tablo ve graf൴klerden de görüldüğü g൴b൴ deneysel sonuçlar ൴le en ൴y൴ 
+uyum QRPA metoduyla yapılan teor൴k hesaplamalarda elde ed൴lm൴şt൴r. Ayrıca KPM ve 
+QTDA ൴le yapılan hesaplama sonuçlarının da b൴rb൴r൴ne yakın olduğu görülmekted൴r. 
+Bunun neden൴ her ൴k൴ modelde de BCS vakumunun tek çek൴rdeğ൴n ç൴ft-ç൴ft koruna 
+eşdeğer olmasıdır [39]. SPM model൴n൴n deneysel değerlerden oldukça uzak olduğu 
+Tablo 3.3.’de net b൴r şek൴lde görülmekted൴r. Bu yüzden bu modele Şek൴l 3.2.’de yer 
+ver൴lmem൴şt൴r. D൴kkat ed൴l൴rse teor൴k QRPA sonuçları 153-159Eu ൴zotoplarının deneysel 
+ver൴ler൴yle benzer b൴r dağılım göstermekte ve oldukça uyumlu olduğu görülmekte ൴ken, 
+151Eu çek൴rdeğ൴n൴n deneysel ver൴s൴ ൴le teor൴k sonuçlar arasında uyum oldukça azdır. gK 
+ve gs
+eff. deneysel değerler൴n൴n hesaplamaları μden. değer൴ne bağlıdır. 1965 yılında 151Eu 
+çek൴rdeğ൴ ൴ç൴n yapılan deneyde, ölçülen deneysel manyet൴k moment değer൴ 
+
+--- PAGE BREAK ---
+20 
+ 
+ 
+ 
+μden.=3.4630(±6) ൴le ver൴lm൴şt൴r [102]. Öte yandan bu çek൴rdek ൴ç൴n yapılan 
+hesaplamalarda elde ed൴len gK ve gs
+eff. değerler൴n൴n d൴ğer ൴zotopların serg൴led൴ğ൴ dağılım 
+൴le uyum ൴çer൴s൴nde olduğu da görülmekted൴r. 
+ 
+151
+153
+155
+157
+159
+0.60
+0.62
+0.64
+0.66
+0.68
+0.70
+0.72
+0.74
+0.76
+151-159Eu
+(1.402)
+gK
+ QRPA
+ KPM
+ QTDA
+ DENEY
+151
+153
+155
+157
+159
+0.51
+0.54
+0.57
+0.60
+0.63
+0.66
+151-159Eu
+(0.767)
+geff.
+s
+ QRPA
+ KPM
+ QTDA
+ DENEY
+151
+153
+155
+157
+159
+161
+-0.6
+-0.4
+-0.2
+0.0
+0.2
+0.4
+0.6
+A
+gK
+ QRPA
+ KPM
+ QTDA
+ DENEY
+151-161Gd
+151
+153
+155
+157
+159
+161
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+1.0
+A
+ QRPA
+ KPM
+ QTDA
+ DENEY
+151-161Gd
+g
+eff.
+s
+ 
+Şekil 3.2. 151-159Eu ve 151-161Gd çekirdekleri için hesaplanan KPM, QTDA ve QRPA sonuçlarının deneysel veriler 
+ile karşılaştırılması. İlk grafikte deneysel gK değerleri ile teorik hesaplamalar, ikinci grafikte ise 
+deneysel gs
+eff. değerleri ile teorik hesaplamalar karşılaştırılmıştır. Deneysel veriler hataları ile birlikte 
+verilmiştir. 
+ 
+Son olarak Tablo 3.1.’de ver൴len deneysel manyet൴k moment değerler൴, üç farklı 
+yaklaşım ൴le ayrı ayrı hesaplanan teor൴k manyet൴k moment değerler൴ ൴le 
+karşılaştırılmıştır. Burada da SPM modele, deneysel ver൴lerden çok uzak olmasından 
+ötürü yer ver൴lmem൴şt൴r. 
+ 
+151
+153
+155
+157
+159
+1.2
+1.3
+1.4
+1.5
+1.6
+1.7
+151-159Eu
+(3.4630)
+(
+)
+KPM
+QTDA
+QRPA
+exp.
+A
+151
+153
+155
+157
+159
+161
+-0.5
+0.0
+0.5
+1.0
+151-161Gd
+KPM
+QTDA
+QRPA
+exp.
+(
+)
+A
+ 
+Şek൴l 3.3. 151-159Eu ve 151-161Gd çek൴rdekler൴ ൴ç൴n KPM, QTDA ve QRPA metotları kullanılarak hesaplanan teor൴k 
+manyet൴k moment değerler൴n൴n Tablo 3.1’dek൴ deneysel manyet൴k moment ver൴ler൴ ൴le karşılaştırılması. 
+Deneysel ver൴ler hataları ൴le b൴rl൴kte sunulmuştur. 
+
+--- PAGE BREAK ---
+21 
+ 
+ 
+ 
+Şek൴l 3.3.’dek൴ deneysel manyet൴k moment değerler൴ Ref. [98]’dan alınmıştır. 
+Görüldüğü üzere deneysel ve teor൴k ver൴ler arasında en ൴y൴ uyum QRPA hesaplarında 
+elde ed൴lm൴şt൴r. Buradak൴ teor൴k sonuçlar h൴çb൴r serbest parametre ൴çermemekted൴r. 
+Deneysel manyet൴k momentler ൴le teor൴k QRPA sonuçları benzer b൴r eğ൴l൴m (151Eu 
+dışında) göstermekted൴r. 
+ 
+Buraya kadar yapılan çalışmaları özetlemek gerek൴rse; tek kütlel൴ 151-159Eu ve 151-161Gd 
+çek൴rdekler൴ ൴ç൴n yapılan taban durum hesaplamaları gösterm൴şt൴r k൴; 
+ 
+a. Elde ed൴len gs
+eff./gs
+τ sonuçları, fenomolojik değer (gs
+eff./gs
+τ = 0.5-0.7gs
+τ) ile uyum 
+içindedir. 
+ 
+b. Kuaz൴parçacıkfonon karışımlarının tek-A’lı 151-159Eu çek൴rdekler൴n൴n taban 
+durum dalga fonks൴yonuna katkısı %0.02’den, 151-161Gd çek൴rdekler൴n൴n ൴se 
+%0.01’den küçüktür (Tablo 3.2). Ancak elde ed൴len sonuçlar net b൴r şek൴lde 
+göstermekted൴r k൴, fonon karışımlarından gelen bu küçük katkılar, tek-A’lı 
+çek൴rdeklerde gözlenen sp൴n polar൴zasyon etk൴ler൴n൴ açıklamakta yeterl൴d൴r. 
+Ayrıca, gs sp൴n j൴romanyet൴k faktörü uygun b൴ç൴mde renormal൴ze etmekted൴r. 
+ 
+c. Bugüne kadar yapılan çalışmalarda, sp൴n-sp൴n kuvvetler൴n൴n ç൴ft-ç൴ft 
+çek൴rdeklerde hem 1+ sev൴yeler൴n൴ ürett൴ğ൴n൴ hem de makas modu başarılı b൴r 
+şek൴lde açıkladığını gösterm൴şt൴r [8,34-38,103-107]. Bu nedenle sp൴n-sp൴n 
+etk൴leşme güç parametres൴n൴ bel൴rlenmes൴ oldukça öneml൴d൴r. Tablo 3.3.’de 
+ver൴len κ değerler൴ b൴r sonrak൴ kısımda ver൴lecek olan bu çek൴rdekler൴n uyarılma 
+durumlarına 
+a൴t 
+M1 
+özell൴kler൴n൴n 
+hesaplamalarında 
+d൴rekt 
+olarak 
+kullanılacaktır. Ayrıca burada bel൴rlenen efekt൴f sp൴n j൴romanyet൴k faktörler, 
+hesaplanacak M1 uyarılmalarını deneyle uyumu bakımından önem arz 
+etmekted൴r. 
+ 
+d. Burada ayrıca manyet൴k moment൴ henüz b൴l൴nmeyen 161Gd çek൴rdeğ൴ ൴ç൴n de 
+teor൴k öngörülerde bulunulmuştur. Gelecekte yapılacak b൴r deneysel çalışmaya 
+yön vereceğ൴ kanaat൴ndey൴z. 
+
+--- PAGE BREAK ---
+22 
+ 
+ 
+ 
+3.2.  
+151-159Eu ve 151-161Gd Çek൴rdekler൴nde Manyet൴k D൴pol Uyarılmalarının 
+İncelenmes൴ 
+ 
+Bu bölümde tek kütle numaralı çek൴rdeklerdek൴ düşük enerj൴l൴ manyet൴k d൴pol (M1) 
+uyarılmaları Bölüm 2’de ver൴len m൴kroskob൴k RI-QPNM çerçeves൴nde teor൴k olarak 
+൴ncelenm൴şt൴r. Tek kütle numaralı çek൴rdeklerde uyarılma durumları tek kalan nükleon 
+൴le korun K=1 fononları ൴le etk൴leşmes൴yle oluşmaktadır [39]. Bu nedenle uyarılmış 
+durum hesaplamalarında ç൴ft-ç൴ft korun IπK=1+1 RI-QRPA fononları kullanılmıştır. M1 
+uyarılmalarının sp൴n j൴romanyet൴k faktöre kuvvetl൴ b൴ç൴mde bağlı olduğu b൴l൴nmekted൴r. 
+Bu kısımda M1 uyarılmaları ൴ç൴n ver൴len sayısal hesaplamaların tümünde b൴r öncek൴ 
+kısımda elde ed൴len efekt൴f sp൴n j൴romanyet൴k faktörler kullanılmıştır. Ayrıca teor൴de 
+M1 uyarılmalarının oluşmasından sorumlu olan sp൴n-sp൴n kuvvetler൴n൴n güç 
+parametreler൴ ൴ç൴n y൴ne b൴r öncek൴ kısımda teor൴k ve deneysel taban durum ൴ç manyet൴k 
+momentler൴n karşılaştırılmasıyla elde ed൴len değerler kullanılmıştır. 
+ 
+3.2.1. 151-159Eu çekirdekleri için sayısal sonuçlar 
+ 
+151-159Eu tek kütle numaralı ൴zotoplarının taban durum sp൴n ve par൴teler൴ aynı olup 
+5/2+’dır. Bu durumda incelenecek M1 uyarılmalarının taban durumundan 3/2+ ve 7/2+ 
+uyarılma durumlarına olması beklenir. Bu nedenle RI-QPNM hesaplamaları 5/2+ taban 
+durumdan 3/2+ ve 7/2+ uyarılma durumlarına geçişler için yapılmıştır. 
+ 
+151-159Eu tek kütle numaralı ൴zotopları ൴ç൴n RI-QPNM kullanılarak hesaplanan M1 
+gücünün 2-12 MeV enerj൴ aralığındak൴ dağılımı Şek൴l 3.4.’te ver൴lm൴şt൴r. Şek൴lde 
+görüldüğü g൴b൴ 2-12 MeV enerj൴ aralığında M1 gücü kuvvetl൴ b൴ç൴mde parçalanmıştır. 
+Toplam açısal momentum vektörler൴n൴n toplam özell൴kler൴nde dolayı K0-1 spinine 
+sahip seviyelerin sayısı K0+1 spinine sahip seviyelerin sayısının 3 katıdır. Bunun bir 
+sonucu olarak K0-1 spinine sahip olan seviyeler K0+1 spinine sahip seviyelere göre 
+daha çok parçalanmıştır. 
+ 
+
+--- PAGE BREAK ---
+23 
+ 
+ 
+ 
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0
+B(M1
+
+151Eu
+K=7/2+
+K=3/2+
+RI-QPNM
+E [MeV]
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0
+0.564
+0.569
+
+153Eu
+K=7/2+
+K=3/2+
+RI-QPNM
+E [MeV]
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0
+B(M1
+
+155Eu
+K=7/2+
+K=3/2+
+RI-QPNM
+E [MeV]
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0
+0.653
+157Eu
+K=7/2+
+K=3/2+
+RI-QPNM
+E [MeV]
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0
+B(M1
+
+159Eu
+K=7/2+
+K=3/2+
+RI-QPNM
+E [MeV]
+ 
+Şekil 3.4. 151-157Eu ൴zotopları ൴ç൴n teor൴k olarak hesaplanan B(M1↑) değerlerinin 2-12 MeV enerji aralığındaki 
+dağılımı. Burada düz çizgiler K0-1 uyarılma seviyelerine, kesikli çizgiler ise K0+1 uyarılma 
+seviyelerine M1 geçiş ihtimallerini göstermektedir. 
+ 
+Tablo 3.4.’te 151-159Eu tek kütle numaralı ൴zotoplarının 2−4 MeV enerji aralığında yer 
+alan 3/2+ ve 7/2+ uyarılma durumlarının RI-QPNM metodu ile hesaplanan seviye 
+yapıları verilmiştir. Tabloda örnek olarak sadece B(M1↑) ≥0.1 μN
+2  olan seviyeler 
+verilmiştir. 
+ 
+ 
+
+--- PAGE BREAK ---
+24 
+ 
+ 
+ 
+Tablo 3.4. 151-159Eu çekirdeklerinde 2-4 MeV enerji aralığındaki B(M1↑) ≥0.1 μN
+2  olan Kπ=3/2+ ve Kπ=7/2+ uyarılma 
+seviyelerinin RI-QPNM ile hesaplanan Ej  enerjileri, tek kuaziparçacık (NKς೜
+j
+), kuaziparçacıkfonon 
+karışım genlikleri (Gj,৻μ
+Kςυ), kuaziparçacıkfonon yapıları ([NnzΛΣ]⊗Q৻). 
+ 
+İzotop 
+j
+E
+(
+)
+MeV  
+(
+1
+)
+B M
+
+2
+(
+)
+N
+
+ 
+K  
+q
+j
+K
+N
+
+,
+K v
+j i
+G 
+ 
+Seviye Yapısı 
+z
+i
+Nn
+Q
+
+
+
+
+ 
+151Eu 
+2.475 
+0.114 
+3/2+ 
+0.009 
+0.999 
+
+
+
+
+3
+%0.01 422
++% 99.99 413
+
+Q
+2.501 
+0.169 
+7/2+ 
+0.040 
+0.999 
+
+
+
+
+3
+%0.16 413
++%99.81 413
+
+Q
+2.661 
+0.350 
+3/2+ 
+0.010 
+0.999 
+
+
+
+
+4
+%0.01 422
++%99.99 413
+
+Q
+2.680 
+0.150 
+3/2+ 
+0.008 
+0.999 
+
+
+
+
+4
+%0.01 422
++%99.98 413
+
+Q
+2.685 
+0.487 
+7/2+ 
+0.051 
+0.998 
+
+
+
+
+
+
+4
+5
+%0.27 413
++%99.32 413
+%0.30 413
+
+
+
+
+
+Q
+Q
+ 
+2.879 
+0.106 
+7/2+ 
+0.031 
+0.999 
+
+
+
+
+
+
+6
+7
+%0.10 413
+%0.17 413
++
++%99.72 413
+
+
+
+Q
+Q
+ 
+3.350 
+0.230 
+3/2+ 
+0.008 
+0.999 
+
+
+
+
+12
+%0.01 422
++%99.99 413
+
+Q
+3.379 
+0.140 
+7/2+ 
+0.351 
+0.936 
+
+
+
+
+
+
+12
+15
+%12.33 413
++%83.02 413
+%0.05 413
+
+
+
+
+
+Q
+Q
+ 
+3.530 
+0.194 
+7/2+ 
+0.133 
+0.991 
+
+
+
+
+
+
+14
+15
+%1.78 413
++%78.91 413
+17.60 413
+
+
+
+
+
+Q
+Q
+ 
+3.636 
+0.294 
+7/2+ 
+0.362 
+0.932 
+
+
+
+
+
+
+
+
+15
+16
+17
+%13.13 413
++%3.63 413
++
++%66.94 413
+%13.04 413
+
+
+
+
+
+Q
+Q
+Q
+ 
+153Eu 
+2.694 
+0.123 
+3/2+ 
+0.001 
+0.999 
+
+
+3
+99.99% 413 Q
+2.721 
+0.204 
+7/2+ 
+0.020 
+0.999 
+
+
+
+
+3
+% 0.04 404
++%99.96 413
+
+Q
+2.863 
+0.265 
+3/2+ 
+0.002 
+0.999 
+
+
+4
+%99.99 413 Q
+2.869 
+0.113 
+3/2+ 
+0.001 
+0.999 
+
+
+4
+%99.97 413 Q
+2.890 
+0.447 
+7/2+ 
+0.036 
+0.999 
+
+
+
+
+4
+%0.13 404
++%99.86 413
+
+Q
+2.968 
+0.964 
+7/2+ 
+0.988 
+0.976 
+
+
+
+
+
+
+
+
+4
+5
+7
+%97.62 404
++%0.13 413
+%0.50 413
+%1.52 413
+
+
+
+
+
+
+
+Q
+Q
+Q
+ 
+3.061 
+0.122 
+7/2+ 
+0.019 
+0.999 
+
+
+
+
+6
+%0.04 404
++%99.92 413
+
+Q
+3.513 
+0.153 
+3/2+ 
+0.001 
+0.999 
+
+
+12
+%99.99 413 Q
+3.540 
+0.214 
+7/2+ 
+0.015 
+0.999 
+
+
+
+
+12
+%0.02 404
++%99.98 413
+
+Q
+3.666 
+0.191 
+7/2+ 
+0.003 
+0.999 
+
+
+14
+%99.99 413 Q
+155Eu 
+2.338 
+0.110 
+3/2+ 
+0.006 
+0.999 
+
+
+3
+%99.99 413 Q
+2.365 
+0.160 
+7/2+ 
+0.021 
+0.999 
+
+
+
+
+3
+%0.05 413
++%99.95 413
+
+Q
+2.923 
+0.275 
+3/2+ 
+0.002 
+0.999 
+
+
+6
+%99.99 413 Q
+2.928 
+0.118 
+3/2+ 
+0.002 
+0.999 
+
+
+6
+%99.97 413 Q
+2.950 
+0.397 
+7/2+ 
+0.029 
+0.999 
+
+
+
+
+6
+%0.09 413
++%99.90 413
+
+Q
+2.993 
+0.137 
+7/2+ 
+0.035 
+0.999 
+
+
+
+
+8
+%0.13 413
++%99.86 413
+
+Q
+3.045 
+0.103 
+3/2+ 
+0.002 
+0.999 
+
+
+8
+%99.99 413 Q
+3.458 
+0.207 
+7/2+ 
+0.955 
+0.294 
+
+
+
+
+
+
+
+
+9
+11
+13
+%91.31 413
++%1.47 413
++
++%1.79 413
+%2.32 413
+
+
+
+
+
+Q
+Q
+Q
+ 
+3.487 
+0.325 
+7/2+ 
+0.128 
+0.991 
+
+
+
+
+11
+%1.65 413
++%98.20 413
+
+Q
+3.630 
+0.410 
+7/2+ 
+0.149 
+0.988 
+
+
+
+
+
+
+13
+14
+%2.23 413
++%97.54 413
+%0.12 413
+
+
+
+
+
+Q
+Q
+ 
+3.599 
+0.203 
+3/2+ 
+0.003 
+0.999 
+
+
+13
+%99.99 413 Q
+ 
+ 
+
+--- PAGE BREAK ---
+25 
+ 
+ 
+ 
+Tablo 3.4. (Devamı) 
+ 
+İzotop 
+j
+E
+(
+)
+MeV  
+(
+1
+)
+B M
+
+2
+(
+)
+N
+
+ 
+K  
+q
+j
+K
+N
+
+,
+K v
+j i
+G 
+ 
+Seviye Yapısı 
+z
+i
+Nn
+Q
+
+
+
+
+ 
+157Eu 
+2.139 
+0.132 
+7/2+ 
+0.043 
+0.999 
+
+
+
+
+3
+%0.19 404
++%99.80 413
+
+Q
+2.530 
+0.167 
+3/2+ 
+0.013 
+0.999 
+
+
+
+
+5
+0.02% 422
++99.99% 413
+
+Q
+2.553 
+0.225 
+7/2+ 
+0.056 
+0.998 
+
+
+
+
+
+
+4
+5
+%0.31 404
++%0.16 413
++
++%99.49 413
+
+
+
+Q
+Q
+ 
+2.727 
+0.109 
+7/2+ 
+0.030 
+0.999 
+
+
+
+
+6
+%0.09 404
++%99.88 413
+
+Q
+2.802 
+0.136 
+3/2+ 
+0.003 
+0.999 
+
+
+7
+%100 413 Q
+2.828 
+0.191 
+7/2+ 
+0.019 
+0.999 
+
+
+
+
+7
+%0.04 404
++%99.95 413
+
+Q
+2.997 
+0.124 
+3/2+ 
+0.005 
+0.999 
+
+
+8
+%100 413 Q
+3.022 
+0.155 
+7/2+ 
+0.054 
+0.999 
+
+
+
+
+8
+%0.29 404
++%99.60 413
+
+Q
+3.266 
+0.134 
+3/2+ 
+0.009 
+0.999 
+
+
+11
+%100 413 Q
+3.450 
+0.293 
+7/2+ 
+0.526 
+0.850 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+14
+11
+12
+13
+15
+16
+%27.72 422
+%36.80 413
+%1.09 413
+%1.09 413
+%13.77 413
+%2.81 413
+%9.90 413
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Q
+Q
+Q
+Q
+Q
+Q
+ 
+3.473 
+0.311 
+7/2+ 
+0.159 
+0.987 
+
+
+
+
+
+
+
+
+13
+11
+14
+16
+%85.42 413
+%0.30 413
+%9.80 413
+%1.18 413
+
+
+
+
+
+
+
+
+Q
+Q
+Q
+Q
+ 
+3.726 
+0.468 
+7/2+ 
+0.601 
+0.800 
+
+
+
+
+
+
+
+
+14
+15
+16
+%36.06 413
++%3.16 413
++%1.95 413
++%53.49 413
+
+
+
+
+
+Q
+Q
+Q
+ 
+3.913 
+0.137 
+3/2+ 
+0.003 
+0.999 
+
+
+17
+%100 413 Q
+3.941 
+0.154 
+7/2+ 
+0.064 
+0.998 
+
+
+
+
+17
+%0.40 413
+%99.46 413
+
+Q
+159Eu 
+2.627 
+0.379 
+7/2+ 
+0.070 
+0.997 
+
+
+
+
+6
+%0.50 413
++%99.29 413
+
+Q
+2.605 
+0.277 
+3/2+ 
+0.013 
+0.999 
+
+
+
+
+6
+%0.02 413
++%99.99 413
+
+Q
+2.610 
+0.119 
+3/2+ 
+0.013 
+0.999 
+
+
+
+
+6
+%0.02 413
++%99.99 413
+
+Q
+2.819 
+0.116 
+7/2+ 
+0.001 
+0.999 
+
+
+
+
+7
+%0.20 413
++99.75% 413
+
+Q
+3.265 
+0.234 
+7/2+ 
+0.085 
+0.996 
+
+
+
+
+
+
+9
+11
+%0.74 413
++98.91% 413
++
++0.13% 413
+
+
+
+Q
+Q
+ 
+3.240 
+0.187 
+3/2+ 
+0.002 
+0.999 
+
+
+9
+99.99% 413 Q
+3.413 
+0.176 
+7/2+ 
+0.262 
+0.964 
+
+
+
+
+
+
+
+
+11
+12
+13
+%6.90 413
++%25.19 413
++
++%65.41 413
++%1.14 413
+
+
+
+
+Q
+Q
+Q
+ 
+3.589 
+0.143 
+7/2+ 
+0.430 
+0.902 
+
+
+
+
+
+
+
+
+
+
+
+
+11
+12
+13
+15
+17
+%18.50 413
++%1.19 413
++
++%2.01 413
++%67.62 413
++
++%2.18 413
++%6.19 413
+
+
+
+
+
+
+Q
+Q
+Q
+Q
+Q
+ 
+3.693 
+0.134 
+7/2+ 
+0.047 
+0.998 
+
+
+
+
+
+
+
+
+15
+16
+17
+%0.22 413
++%0.41 413
++
++%98.58 413
++%0.71 413
+
+
+
+
+Q
+Q
+Q
+ 
+3.859 
+0.146 
+7/2+ 
+0.084 
+0.996 
+
+
+
+
+
+
+17
+18
+%0.71 413
++%0.41 413
++
++%98.70 413
+
+
+
+Q
+Q
+ 
+ 
+Tablo 3.4.’ten açıkça görülmekted൴r k൴ tek protonlu 151-159Eu ൴zotoplarında, 2-4 MeV 
+enerj൴ aralığındak൴ M1 geç൴şler൴ne en büyük katkı [413]↓Qi konf൴gürasyonundan 
+gelmekted൴r. Ele alınan ൴zotoplarda baskın olan kuaz൴parçacıkfonon b൴leşen൴n൴n 
+
+--- PAGE BREAK ---
+26 
+ 
+ 
+ 
+dalga fonks൴yonunun normuna katkısı %98’൴ aştığından 
+,
+K v
+j i
+G
+
+ genl൴kler൴ 1’e yakındır. 
+D൴ğer yandan tek kuaz൴parçacık b൴leşenler൴n൴n dalga fonks൴yonuna katkısı 1.5 MeV’൴n 
+üzer൴ndek൴ enerj൴lerde çok küçüktür ve %0.1’൴ geçmemekted൴r. Bunun anlamı 151-159Eu 
+൴zotoplarında 2-4 MeV enerj൴ aralığındak൴ M1 uyarılma sev൴yeler൴n൴n saf 
+kuaz൴parçacıkfonon uyarılmaları olarak kabul ed൴leb൴leceğ൴d൴r. 2-4 MeV enerji 
+aralığında Kπ=3/2+ ve Kπ=7/2+ uyarılma seviyelerine en büyük katkıyı veren kor 
+fononlarının enerjileri çok sayıda iki kuaziparçacık konfigürasyonuna sahiptir ve bu 
+durum sözü geçen sev൴yeler൴n kolekt൴f yapıda olduklarını göstermekted൴r. 151-159Eu 
+çek൴rdekler൴n൴n 4 MeV üzer൴ndek൴ sev൴ye yapıları Ek-A’da sunulmuştur. 
+ 
+Tek kütle numaralı çekirdekleri çift-çift çekirdekleri ile karşılaştırmak, onların M1 
+uyarılmalarına ait karakteristiklerini anlamak adına bilgi verici olabilir. Bu kapsamda 
+örnek olması açısından Şekil 3.5.’te 159Eu çekirdeğinin teorik olarak hesaplanan M1 
+spektrumları, kor çekirdeği olan 
+158Sm çekirdeğinin M1 spektrumları ile 
+karşılaştırılmıştır. 158Sm çekirdeği için RI-QPNM kullanılarak 2-4 MeV enerji 
+aralığında hesaplanan manyetik dipol geçiş ihtimallerinin K=1+ dalları verilmiştir. 
+ 
+2.5
+3.5
+2
+3
+4
+0.2
+0.4
+0.6
+0.8
+1.0
+1.2
+1.4
+0
+2.5
+3.5
+2
+3
+4
+0.1
+0.2
+0.3
+0.4
+0.5
+0
+E [MeV]
+B(M1
+
+
+B(M1
+
+
+K=7/2+
+K=3/2+
+RI-QPNM
+151Eu
+IK=1+1
+RI-QPNM
+150Sm
+0.487
+
+ 
+Şekil 3.5. 150Sm ve 151Eu çekirdekleri için teorik olarak hesaplanan B(M1↑) değerlerinin enerjiye göre dağılımı. Üst 
+grafikte 150Sm çekirdeği için manyetik dipol geçiş ihtimallerinin K=1+ dalları kalın düz çizgi ile, alttaki 
+grafikte ise 151Eu çekirdeği için taban durumdan K=3/2+ ve K=7/2+ seviyelerine B(M1↑) geçiş 
+ihtimalleri sırası ile düz ve kesikli çizgilerle verilmiştir. 
+
+--- PAGE BREAK ---
+27 
+ 
+ 
+ 
+Şek൴l 3.5.’te görüldüğü g൴b൴ tek kütle numaralı 151Eu çek൴rdeğ൴n൴n M1 spektrumu, kor 
+çek൴rdeğ൴ olan 150Sm’a göre çok daha fazla parçalanmaktadır. Tek-A’lı çek൴rdeklerdek൴ 
+bu parçalanma, tek kalan nükleonun korun her b൴r M1 uyarılma sev൴yes൴yle ayrı ayrı 
+etk൴leşmes൴nden ൴ler൴ gel൴r [42]. Ayrıca M1 gücü kor çek൴rdekte tek b൴r sev൴yede 
+toplanırken, tek-A’lı çek൴rdeklerde bu güç dört farklı M1 sev൴yes൴ tarafından paylaşılır 
+[39]. Tek kütle numaralı çek൴rdeklerde M1 operatörü ܭ0, ܫ0=ܭ0 taban durumdan 
+kuantum sayıları sırasıyla [(ܭ0-1, ܫ0-1), (ܭ0-1, ܫ0), (ܭ0-1, ܫ0+1), (ܭ0+1, ܫ0+1)] olan 
+uyarılma seviyeleri ile birleşebilir. Öte yandan iki çekirdeğin M1 dağılımlarına 
+bakıldığında birbirine benzer spektrumlara sahip oldukları görülmektedir. Bundan 
+dolayı çift-çift korun dışındaki tek kalan nükleonun M1 enerji spektrumunda 
+kaydadeğer değişikliklere sebep olmadığı ve bir gözlemci gibi davrandığı söylenebilir.  
+ 
+Tek protonlu 
+151Eu ve 
+153Eu deforme çek൴rdekler൴nde düşük enerj൴l൴ d൴pol 
+uyarılmalarının varlığı 2003 yılında Nord vd. (2003) tarafından Stuttgart’da 
+(Almanya) bulunan Dynam൴tron hızlandırıcısında duyarlılığı arttırılmış NRF tekn൴ğ൴ 
+൴le gerçekleşt൴r൴len deney sonucunda keşfed൴lm൴şt൴r [74]. Şekil 3.6.’da 153Eu ve 155Eu 
+çekirdekleri için RI-QPNM ile elde edilen teorik M1 spektrumu, deneysel M1 
+spektrumu ile karşılaştırılmıştır. 
+ 
+2.1
+2.2
+2.3
+2.4
+2.5
+2.6
+2.7
+2.8
+2.9
+2
+3
+0.05
+0.10
+0.15
+0.20
+0.25
+0.30
+0
+B(M1) 2
+N
+153Eu
+ Deney (Nord vd., 2003)
+RI-QPNM
+K=7/2+
+K=3/2+
+2.5
+3.5
+2
+3
+4
+0.05
+0.10
+0.15
+0.20
+0.25
+0.30
+0
+0.350
+0.294
+
+
+E [MeV]
+B(M1) 2
+N
+151Eu
+ Deney (Nord vd., 2003)
+RI-QPNM
+K=7/2+
+K=3/2+
+
+0.487
+ 
+Şekil 3.6. 151Eu ve 153Eu izotopları için teorik olarak hesaplanan B(M1) değerlerinin deneysel veriler ile 
+karşılaştırılması. Burada düz çizgiler K0-1 uyarılma seviyelerine, kesikli çizgiler ise K0+1 uyarılma 
+seviyelerine M1 geçiş ihtimallerini göstermektedir. 
+
+--- PAGE BREAK ---
+28 
+ 
+ 
+ 
+Şek൴l 3.6.’dan görüldüğü g൴b൴ 153Eu çek൴rdeğ൴ ൴ç൴n RI-QPNM sonuçları M1 gücünün 
+hem parçalanması hem de dağılımı bakımından deneysel ver൴yle uyumludur. D൴ğer 
+taraftan 151Eu çek൴rdeğ൴ ൴ç൴n RI-QPNM ൴le elde ed൴len M1 spektrumu deneye göre daha 
+çok parçalandığı ve daha fazla geç൴şe sah൴p olduğu görülmekted൴r. Her ൴k൴ çek൴rdek 
+൴ç൴n de düşük enerj൴ bölges൴nde gözlenen M1 p൴kler൴n൴n büyüklükler൴ RI-QPNM ൴le 
+elde ed൴len M1 p൴kler൴n൴n büyüklükler൴nden çok daha küçüktür. İncelenen 
+çek൴rdekler൴n M1 geç൴şler൴n൴n dağılımlarından z൴yade toplam özell൴kler൴ bakımından 
+deneysel ver൴yle karşılaştırılması daha b൴lg൴ ver൴c൴ olmaktadır. Bunun ൴ç൴n Tablo 3.5.’te 
+151Eu ve 153Eu çek൴rdekler൴ ൴ç൴n taban durumdan uyarılmış durumlara geç൴şler ൴ç൴n 
+teor൴k olarak hesaplanan ∑B(M1) (toplam manyet൴k d൴pol gücü), ∑Γ0 (M1)  (toplam 
+manyet൴k d൴pol radyasyon kalınlıkları), ∑Γ0
+red (M1)  (toplam ൴nd൴rgenm൴ş manyet൴k 
+d൴pol radyasyon kalınlıkları) ve manyet൴k d൴pol uyarılmalarının yerleşt൴ğ൴ ortalama 
+enerj൴ler൴n (ܧത) deneysel sonuçlarla karşılaştırılması ver൴lm൴şt൴r. 
+ 
+Tablo 3.5. 151Eu ve 153Eu çekirdekler için sırasıyla 2-4 MeV ve 2-3 MeV enerji aralığında RI-QPNM ile hesaplanan, 
+∑B(M1↑)
+If
+, ∑gΓ0
+red(M1)
+If
+ ve ∑gΓ0(M1)
+If
+ ve Eഥ değerlerinin deneysel [74] veriyle karşılaştırılması. 
+ 
+ 
+Kπ 
+ΣIfB(M1↑) 
+(μN
+2 ) 
+ΣIfgΓ0(M1) 
+(meV) 
+ΣIfgΓ0
+red(M1) 
+(meV MeV-3) 
+Eഥ 
+(MeV) 
+RI-QPNM 
+DENEY 
+RI-QPNM 
+DENEY 
+RI-QPNM 
+DENEY 
+RI-QPNM 
+DENEY 
+151Eu 
+3/2
++
+ 
+1.459 
+- 
+478 
+- 
+17.5 
+- 
+2.984 
+- 
+7/2
++
+ 
+1.702 
+- 
+622.72 
+- 
+19.706 
+- 
+3.098 
+- 
+Tüm 
+3.161 
+0.064±0.01 
+1100.7 
+18.91±3.9 
+37.206 
+0.74±0.14 
+3.045 
+2.844 
+153Eu 
+3/2
++
+ 
+0.606 
+- 
+106.25 
+- 
+7.009 
+- 
+2.457 
+- 
+7/2
++
+ 
+0.562 
+- 
+98.30 
+- 
+6.504 
+- 
+2.457 
+- 
+Tüm 
+1.168 
+0.338±0.1 
+204.55 
+54.08±8.5 
+13.513 
+3.91±0.64 
+2.456 
+2.263 
+ 
+Tablo 3.5.’ten görüldüğü g൴b൴ 151Eu ൴ç൴n 2-4 MeV enerj൴ aralığında RI-QPNM ൴le teor൴k 
+olarak elde ed൴len toplam ൴nd൴rgenm൴ş geç൴ş ൴ht൴mal൴ (∑B(M1↑) =3.161 μN
+2
+If
+) deneysel 
+değer൴n (∑B(M1↑) =0.064±0.01 μN
+2 ) çok üzer൴nded൴r. 153Eu çek൴rdeğ൴nde ൴se 2-3 MeV 
+enerj൴ aralığında RI-QPNM ൴le teor൴k olarak hesaplanan toplam ൴nd൴rgenm൴ş geç൴ş 
+൴ht൴mal൴ 
+(∑B(M1↑) =1.168 μN
+2
+If
+) 
+deneyde 
+rapor 
+ed൴len 
+değer൴n 
+(∑B(M1↑) =0.338±0.1 μN
+2
+If
+) yaklaşık 3 katıdır. Tablo 3.5.’tek൴ ver൴lerden, bu enerj൴ 
+aralıklarında 151Eu ve 153Eu çek൴rdekler൴ ൴ç൴n RI-QPNM ൴le hesaplanan toplam 
+manyet൴k d൴pol ve toplam ൴nd൴rgenm൴ş manyet൴k d൴pol radyasyon kalınlıklarının 
+deneyde rapor ed൴len değerlerden çok daha büyük oldukları görülmekted൴r. Ancak 
+
+--- PAGE BREAK ---
+29 
+ 
+ 
+ 
+ver൴ler deneysel ve teor൴k ortalama M1 rezonans enerj൴ler൴n൴n b൴rb൴rler൴yle uyumlu 
+olduğunu göstermekted൴r. 
+ 
+Tablo 3.6.’da 151-159Eu izotoplarının ait 2-4 MeV enerji aralığındaki M1 uyarılmalarına 
+ait ΣIfB(M1↑) toplam manyet൴k d൴pol geç൴ş ൴ht൴mal൴, ΣIfBl(M1↑) toplam orb൴tal 
+manyet൴k d൴pol geç൴ş ൴ht൴mal൴, ΣIfBσ(M1↑) toplam sp൴n manyet൴k d൴pol geç൴ş ൴ht൴mal൴, 
+ΣIfgΓ0(M1) toplam manyet൴k d൴pol radyasyon kalınlığı, ΣIfgΓ0
+red(M1) toplam 
+൴nd൴rgenm൴ş manyet൴k d൴pol radyasyon kalınlığı ve Eഥ ortalama enerji değerler൴ 
+verilmiştir. 
+ 
+Tablo 3.6. 151-159Eu çekirdeklerinin 2-4 MeV enerji aralığında Kπ uyarılma seviyelerine M1 geçişleri için RI-QPNM 
+ile hesaplanan ∑B(M1↑)
+If
+, ∑Bl(M1↑)
+If
+, ∑Bσ(M1↑)
+If
+, ∑B1(M1↑)
+If
+, ∑B0(M1↑)
+If
+, ∑gΓ0(M1)
+If
+, 
+∑gΓ0
+red(M1)
+If
+ ve Eഥ değerleri. 
+ 
+Çek൴rdek 
+Kπ 
+ΣIfB(M1↑)
+(μN
+2 ) 
+ΣIfBl(M1↑)
+(μN
+2 ) 
+ΣIfBσ(M1↑)
+(μN
+2 ) 
+ΣIfB1(M1↑)
+(μN
+2 ) 
+ΣIfB0(M1↑)
+(μN
+2 ) 
+ΣIfgΓ0(M1)
+(meV) 
+ΣIfgΓ0
+red(M1) 
+(meV MeV-3) 
+Eഥ 
+(MeV) 
+151Eu 
+3/2+
+1.459 
+1.330 
+0.039 
+1.503 
+2×10-3 
+478 
+17.50 
+2.984 
+7/2+ 
+1.709 
+1.322 
+0.296 
+2.245 
+4×10-3 
+623 
+19.71 
+3.098 
+Tüm 
+3.188 
+2.652 
+0.335 
+3.748 
+6×10-3 
+1101 
+37.21 
+3.045 
+153Eu 
+3/2+
+1.012 
+0.801 
+0.035 
+1.121 
+1×10-3 
+346 
+12.20 
+2.891 
+7/2+ 
+2.459 
+2.729 
+0.076 
+2.444 
+1.5×10-3 
+842 
+28.46 
+3.057 
+Tüm 
+3.471 
+3.530 
+0.111 
+3.565 
+2.5×10-3 
+1188 
+40.66 
+2.911 
+155Eu 
+3/2+
+1.298 
+1.113 
+0.035 
+1.322 
+3×10-3 
+509 
+15.03 
+3.110 
+7/2+ 
+1.958 
+1.418 
+0.488 
+2.203 
+5×10-3 
+850 
+22.67 
+3.291 
+Tüm 
+3.256 
+2.531 
+0.523 
+3.525 
+8×10-3 
+1315 
+37.70 
+3.199 
+157Eu 
+3/2+
+1.365 
+1.191 
+0.045 
+1.402 
+1×10-3 
+494 
+15.80 
+2.995 
+7/2+ 
+2.588 
+2.787 
+0.070 
+2.605 
+4×10-3 
+731 
+19.96 
+2.799 
+Tüm 
+3.953 
+3.978 
+0.115 
+4.007 
+5×10-3 
+1225 
+35.76 
+3.181 
+159Eu 
+3/2+ 
+1.372 
+1.196 
+0.041 
+1.471 
+2×10-3 
+450 
+15.80 
+2.968 
+7/2+ 
+1.705 
+1.303 
+0.322 
+2.307 
+4×10-3 
+625 
+19.73 
+3.085 
+Tüm 
+3.077 
+2.499 
+0.363 
+3.778 
+6×10-3 
+1075 
+35.53 
+3.063 
+ 
+Tablo 3.6.’dan açıkça görülmekted൴r k൴ 151-159Eu izotoplarında 2-4 MeV enerji 
+aralığında yer alan M1 geçişleri baskın biçimde izovektör karakterli uyarılmalardır. Bu 
+enerji aralığındaki toplam indirgenmiş M1 geçiş ihtimalleri yaklaşık olarak 3 ߤே
+ଶ’ye 
+eş൴tt൴r k൴ bu değer ç൴ft-ç൴ft çek൴rdeklere a൴t s൴stemat൴k ൴le örtüşmekted൴r. 151-159Eu 
+izotoplarında toplam M1 gücünün yerleştiği ortalama enerji 2.7.-3.2 MeV aralığında 
+değişmektedir. Çift-çift kütle numaralı çekirdeklerde bu enerjinin yaklaşık 3 MeV 
+civarında olduğu bilinmektedir. Bu durum tek kütle numaralı çekirdeklerde M1 
+rezonansının düşük enerjilere kaydığını göstermektedir. 
+
+--- PAGE BREAK ---
+30 
+ 
+ 
+ 
+Tablo 3.7.’de 151-159Eu çekirdeklerinde 4-12 MeV yüksek enerji bölgesindeki toplam 
+M1 gücüne dipol operatörünün spin ve orbital kısımlarından gelen katkılar sözü geçen 
+enerji bölgesi iki kısma (48 MeV ve 812 MeV) ayrılarak incelenmiştir. 
+ 
+Tablo 3.7. 151-159Eu çekirdeklerinin 4-12 MeV enerji aralığında Kπ uyarılma seviyelerine M1 geçişleri için RI-
+QPNM ile hesaplanan ∑B(M1↑)
+If
+, ∑Bl(M1↑)
+If
+, ∑Bσ(M1↑)
+If
+ ve Eഥ değerleri. 
+ 
+Çek൴rdek 
+Kπ 
+ΣIfB(M1↑) 
+(μN
+2 )
+ΣIfBl(M1↑) 
+(μN
+2 ) 
+ΣIfBσ(M1↑) 
+(μN
+2 ) 
+Eഥ 
+(MeV) 
+4-8  
+MeV 
+8-12  
+MeV 
+4-8  
+MeV 
+8-12  
+MeV 
+4-8  
+MeV 
+8-12  
+MeV 
+4-8  
+MeV 
+8-12  
+MeV 
+151Eu 
+7/2-
+0.638 
+1.324 
+0.682 
+0.178 
+0.299 
+1.806 
+5.818 
+11.076 
+3/2-
+0.611 
+1.257 
+0.666 
+0.213 
+0.268 
+1.890 
+5.816 
+10.945 
+153Eu 
+7/2-
+0.739 
+1.805 
+0.753 
+0.232 
+0.704 
+2.518 
+5.796 
+11.058 
+3/2-
+0.674 
+1.603 
+0.708 
+0.240 
+0.340 
+2.313 
+5.693 
+11.012 
+155Eu 
+7/2-
+1.022 
+1.680 
+0.997 
+0.257 
+0.374 
+2.253 
+5.691 
+11.174 
+3/2-
+0.711 
+1.467 
+0.737 
+0.177 
+0.302 
+2.110 
+5.698 
+11.244 
+157Eu 
+7/2-
+0.563 
+3.925 
+1.222 
+0.172 
+1.191 
+4.993 
+6.144 
+11.456 
+3/2-
+0.374 
+3.233 
+0.313 
+0.173 
+0.336 
+4.460 
+6.054 
+11.228 
+159Eu 
+7/2-
+0.757 
+1.900 
+0.841 
+0.149 
+0.287 
+2.611 
+5.534 
+11.290 
+3/2-
+0.655 
+1.533 
+0.705 
+0.227 
+0.206 
+2.328 
+5.359 
+11.137 
+ 
+Çift-çift kütle numaralı çekirdeklerin düşük enerjili M1 uyarılmalarına ait önemli 
+karakteristiklerinden biri uyarılmaların baskın biçimde orbital karakterli olmasıdır. 
+Benzer bir durumun 151-159Eu izotop zinciri düşük enerjili M1 uyarılmaları için 
+araştırılması oldukça önemlidir. Şekil 3.7. ve Şekil 3.8.’de 151-159Eu izotopları için 
+taban durumdan uyarılma durumlarına M1 geçişleri için hesaplanan B(M1) gücüne 
+manyetik dipol operatörünün spin ve orbital kısımlarından gelen katkılar 
+gösterilmiştir. Spin ve orbital kısımlarından gelen katkılar sırasıyla kırmızı ve mavi 
+renk ile gösterilmiştir. 
+ 
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0
+151Eu
+E [MeV]
+B(M1)
+Bl(M1)
+RI-QPNM
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0
+0.88
+B(M1)
+Bl(M1)
+RI-QPNM
+
+0.584
+153Eu
+E [MeV]
+B(M1
+
+
+ 
+Şekil 3.7. 151-153Eu tek kütle numaralı çekirdeklerinin 2-12 MeV enerji aralığındaki spin ve orbital B(M1) 
+spektrumları. M1 operatörünün spin ve orbital kısımlarından gelen katkılar sırasıyla kırmızı ve mavi 
+renk ile gösterilmiştir. 
+
+--- PAGE BREAK ---
+31 
+ 
+ 
+ 
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0
+155Eu
+E [MeV]
+B(M1)
+Bl(M1)
+RI-QPNM
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0
+B(M1)
+Bl(M1)
+RI-QPNM
+157Eu
+E [MeV]
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0
+B(M1
+
+
+B(M1
+
+159Eu
+E [MeV]
+B(M1)
+Bl(M1)
+RI-QPNM
+0.950
+ 
+Şekil 3.8. 155-159Eu tek kütle numaralı çekirdeklerinin 2-12 MeV enerji aralığındaki spin ve orbital B(M1) 
+spektrumları. M1 operatörünün spin ve orbital kısımlarından gelen katkılar sırasıyla kırmızı ve mavi 
+renk ile gösterilmiştir.  
+ 
+Tek kütle numaralı 151-159Eu izotoplarında özellikle 3-4 MeV enerji aralığına yerleşmiş 
+birkaç saf spin M1 geçişi bulunmasına rağmen Şekil 3.7. ve Şekil 3.8.’den bu 
+izotopların düşük enerjili M1 uyarılmalarının baskın biçimde orbital karakterli olduğu 
+görülmektedir. Orbital karakterli uyarılmalara manyetik dipol operatörünün spin 
+kısmından gelen katkılar çok küçüktür. Ancak bu küçük spin karışımları M1 gücünü 
+önemli ölçüde etkilemektedir. Örneğin 159Eu çekirdeğinde 2.6 MeV’de taban durumdan 
+7/2+ seviyesine geçiş için hesaplanan M1 gücüne, M1 operatörünün orbital kısmından 
+gelen katkı Bl(M1↑)=0.340 μN
+2  iken spin kısmından gelen katkı Bσ(M1↑)=0.001 μN
+2 ’dır. 
+Hem orbital hem de spin kısımlarını içeren toplam güç ise B(M1↑)=0.379 μN
+2  
+bulunmuştur. Bu sonuç sözü geçen geçiş için manyetik dipol operatörünün spin ve 
+orbital kısımlarının yapıcı girişimde bulunduğunu göstermektedir. 5 MeV’in üzerindeki 
+enerji sev൴yeler൴ baskın olarak sp൴n karakterl൴d൴r. Örneğ൴n 159Eu çekirdeğinde 11.934 
+MeV’de taban durumdan 7/2+ seviyesine geçiş için hesaplanan M1 gücüne, M1 
+operatörünün orbital kısmından gelen katkı Bl(M1↑)=0.034 μN
+2  iken spin kısmından 
+gelen katkı Bσ(M1↑)=0.950 μN
+2 ’dır. Hem orbital hem de spin kısımlarını içeren toplam 
+güç ise B(M1↑)=0.622 μN
+2  bulunmuştur. 
+
+--- PAGE BREAK ---
+32 
+ 
+ 
+ 
+3.2.2. 151-161Gd çekirdekleri için sayısal sonuçlar 
+ 
+Tek kütle numaralı 153-157Gd ൴zotoplarının taban durum sp൴n ve par൴teler൴ 3/2- değerine, 
+151Gd çekirdeğinin taban durum sp൴n ve par൴tes൴ 7/2- değerine, 161Gd çekirdeğinin taban 
+durum sp൴n ve par൴tes൴ ise 5/2- değerine sahiptir. Bu nedenle tek kütle numaralı 153-
+157Gd çek൴rdekler൴nde taban durumdan 1/2- ve 5/2- seviyelerine, 151Gd çekirdeğinde 
+5/2- ve 9/2- seviyelerine, 161Gd çekirdeğinde ise 3/2- ve 7/2- seviyelerine M1 
+uyarılmaları gerçekleşebilir. Bu nedenle RI-QPNM hesaplamaları ele alınan 
+çekirdeklerin taban durumlarından yukarıda belirtilen uyarılma durumlarına geçişler 
+için yapılmıştır. 
+ 
+Tek kütle numaralı 151-161Gd ൴zotopları ൴ç൴n RI-QPNM kullanılarak hesaplanan M1 
+gücünün 2-12 MeV enerj൴ aralığındak൴ dağılımı Şek൴l 3.9. ve Şek൴l 3.10.’da ver൴lm൴şt൴r. 
+Şek൴lden görüldüğü 2-12 MeV enerj൴ aralığında M1 gücü kuvvetl൴ b൴ç൴mde 
+parçalanmıştır. 153,155,159Gd çek൴rdekler൴n൴n M1 spektrumlarındak൴ parçalanma d൴ğer 
+tek kütle numaralı Gd ൴zotoplarının M1 spektrumlarındak൴ parçalanmadan daha 
+büyüktür. Daha öncek൴ kes൴mde bel൴rt൴ld൴ğ൴ g൴b൴ toplam açısal momentum vektörler൴n൴n 
+toplam özell൴kler൴nden dolayı K0-1 spinine sahip seviyelerin sayısı K0+1 spinine sahip 
+seviyelerin sayısının 3 katıdır. Bunun bir sonucu olarak K0-1 spinine sahip olan 
+seviyeler K0+1 spinine sahip seviyelere göre daha çok parçalanmıştır. 
+ 
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0
+E[MeV]
+B(M1
+
+
+151Gd
+
+0.48
+K=9/2-
+K=5/2-
+RI-QPNM
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+0.05
+0.10
+0.15
+0.20
+0.25
+0.30
+0
+E[MeV]
+153Gd
+K=5/2-
+K=1/2-
+RI-QPNM
+
+0.24
+ 
+Şekil 3.9. 151-153Gd ൴zotopları ൴ç൴n teor൴k olarak hesaplanan B(M1↑) değerlerinin 2-12 MeV enerji aralığındaki 
+dağılımı. Burada düz çizgiler K0-1 uyarılma seviyelerine, kesikli çizgiler ise K0+1 uyarılma 
+seviyelerine M1 geçiş ihtimallerini göstermektedir. 
+
+--- PAGE BREAK ---
+33 
+ 
+ 
+ 
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+0.05
+0.10
+0.15
+0.20
+0.25
+0.30
+0
+B(M1
+
+
+E[MeV]
+155Gd
+K=5/2-
+K=1/2-
+RI-QPNM
+
+0.32
+0.47
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0
+E[MeV]
+157Gd
+K=5/2-
+K=1/2-
+RI-QPNM
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0
+0.7
+B(M1
+
+
+E[MeV]
+159Gd
+K=5/2-
+K=1/2-
+RI-QPNM
+0.733
+0.873
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+E[MeV]
+161Gd
+K=7/2-
+K=3/2-
+RI-QPNM
+ 
+Şekil 3.10. 155-161Gd ൴zotopları ൴ç൴n teor൴k olarak hesaplanan B(M1↑) değerlerinin 2-12 MeV enerji aralığındaki 
+dağılımı. Burada düz çizgiler K0-1 uyarılma seviyelerine, kesikli çizgiler ise K0+1 uyarılma 
+seviyelerine M1 geçiş ihtimallerini göstermektedir. 
+ 
+Tablo 3.8.’de tek kütle numaralı 151-161Gd ൴zotoplarının 2−4 MeV enerji aralığında yer 
+alan uyarılma durumlarının RI-QPNM ile hesaplanan seviye yapıları verilmiştir. 
+Tabloda örnek olarak sadece B(M1↑)≥0.1μN
+2  olan seviyeler gösterilmiştir. 
+ 
+Tablo 3.8. 151-161Gd çekirdeklerinde 2-4 MeV enerji aralığındaki B(M1↑) ≥0.1 μN
+2  olan K0-1 ve K0+1 uyarılma 
+seviyelerinin RI-QPNM ile hesaplanan Ej  enerjileri, tek kuaziparçacık (NKς೜
+j
+), kuaziparçacıkfonon 
+karışım genlikleri (Gj,৻μ
+Kςυ), kuaziparçacıkfonon yapıları ([NnzΛΣ]⊗Q৻). 
+ 
+İzotop 
+j
+E
+(
+)
+MeV  
+(
+1
+)
+B M
+
+2
+(
+)
+N
+
+ 
+K  
+q
+j
+K
+N
+ 
+,
+K v
+j i
+G 
+ 
+Seviye Yapısı 
+z
+i
+Nn
+Q
+
+
+
+
+ 
+151Gd 
+2.758 
+0.305 
+5/2- 
+0.005 
+0.999 
+
+
+7
+%99.99 514 Q
+2.763 
+0.131 
+5/2- 
+0.005 
+0.999 
+
+
+7
+%99.99 514 Q
+2.785 
+0.455 
+9/2- 
+0.008 
+0.999 
+
+
+7
+%100 514 Q
+2.884 
+0.163 
+5/2- 
+0.010 
+0.999 
+
+
+8
+%99.99 514 Q
+2.910 
+0.247 
+9/2- 
+0.007 
+0.999 
+
+
+8
+%100 514 Q
+3.378 
+0.114 
+5/2- 
+0.009 
+0.999 
+
+
+13
+%99.99 514 Q
+3.404 
+0.172 
+9/2- 
+0.003 
+0.999 
+
+
+13
+%99.99 514 Q
+3.867 
+0.129 
+9/2- 
+0.001 
+0.999 
+
+
+17
+%100 514 Q
+ 
+ 
+
+--- PAGE BREAK ---
+34 
+ 
+ 
+ 
+Tablo 3.8. (Devamı) 
+ 
+İzotop 
+j
+E
+(
+)
+MeV  
+(
+1
+)
+B M
+
+2
+(
+)
+N
+
+ 
+K  
+q
+j
+K
+N
+ 
+,
+K v
+j i
+G 
+ 
+Seviye Yapısı 
+z
+i
+Nn
+Q
+
+
+
+
+ 
+153Gd 
+2.310 
+0.107 
+1/2- 
+0.041 
+0.999 
+
+
+
+
+2
+%0.17 521
+%99.99 521
+Q
+
+
+2.330 
+0.151 
+5/2- 
+0.045 
+0.998 
+
+
+
+
+2
+%0.21 512
+%99.68 521
+Q
+
+
+2.423 
+0.112 
+5/2- 
+0.009 
+0.999 
+
+
+
+
+3
+%0.01 512
+%99.97 521
+Q
+
+
+2.556 
+0.135 
+5/2- 
+0.016 
+0.999 
+
+
+
+
+6
+%0.03 512
+%99.93 521
+Q
+
+
+3.308 
+0.118 
+1/2- 
+0.013 
+0.999 
+
+
+
+
+16
+%0.02 521
+%99.99 521
+Q
+
+
+3.334 
+0.188 
+5/2- 
+0.013 
+0.999 
+
+
+
+
+
+
+16
+18
+%0.02 512
+%99.70 521
+%0.21 541
+Q
+Q
+
+
+
+
+
+ 
+155Gd 
+2.586 
+0.276 
+1/2- 
+0.005 
+0.999 
+
+
+10
+%99.99 521
+Q
+
+2.591 
+0.103 
+1/2- 
+0.005 
+0.999 
+
+
+10
+%99.99 521
+Q
+
+2.640 
+0.411 
+5/2- 
+0.001 
+0.999 
+
+
+
+
+
+
+5
+10
+0.01% 523
+%0.44 532
+%99.55 521
+Q
+Q
+
+
+
+
+
+ 
+2.943 
+0.154 
+5/2- 
+0.001 
+0.999 
+
+
+
+
+6
+13
+%0.14 532
+%99.86 521
+Q
+Q
+
+
+
+3.099 
+0.119 
+5/2- 
+0.003 
+0.999 
+
+
+14
+%99.99 521
+Q
+
+157Gd 
+2.271 
+0.185 
+1/2- 
+0.015 
+0.999 
+
+
+4
+%100 521
+Q
+
+2.298 
+0.264 
+5/2- 
+0.005 
+0.999 
+
+
+4
+%99.99 521
+Q
+
+2.710 
+0.323 
+1/2- 
+0.002 
+0.999 
+
+
+6
+%100 521
+Q
+
+2.715 
+0.323 
+1/2- 
+0.002 
+0.999 
+
+
+6
+%100 521
+Q
+
+2.737 
+0.488 
+5/2- 
+0.005 
+0.999 
+
+
+6
+%99.99 521
+Q
+
+3.368 
+0.101 
+1/2- 
+0.002 
+0.999 
+
+
+11
+%100 521
+Q
+
+3.395 
+0.151 
+5/2- 
+0.001 
+0.999 
+
+
+11
+%100 521
+Q
+
+3.680 
+0.215 
+1/2- 
+0.002 
+0.999 
+
+
+14
+%100 521
+Q
+
+3.702 
+0.316 
+5/2- 
+0.001 
+0.999 
+
+
+14
+%100 521
+Q
+
+3.841 
+0.132 
+5/2- 
+0.001 
+0.999 
+
+
+15
+%100 521
+Q
+
+159Gd 
+2.207 
+0.161 
+1/2- 
+0.003 
+0.999 
+
+
+2
+%99.99 521
+Q
+
+2.232 
+0.257 
+5/2- 
+0.028 
+0.999 
+
+
+
+
+2
+%0.08 532
+%99.92 521
+Q
+
+
+2.669 
+0.234 
+1/2- 
+0.002 
+0.999 
+
+
+4
+%100 521
+Q
+
+2.674 
+0.100 
+1/2- 
+0.002 
+0.999 
+
+
+4
+%100 521
+Q
+
+2.726 
+0.349 
+5/2- 
+0.003 
+0.999 
+
+
+4
+%99.99 521
+Q
+
+2.768 
+0.310 
+1/2- 
+0.006 
+0.999 
+
+
+6
+%99.99 521
+Q
+
+2.773 
+0.133 
+1/2- 
+0.006 
+0.999 
+
+
+6
+%99.99 521
+Q
+
+2.793 
+0.444 
+5/2- 
+0.026 
+0.999 
+
+
+
+
+6
+%0.07 532
+%99.93 521
+
+Q
+3.167 
+0.130 
+5/2- 
+0.006 
+0.999 
+
+
+8
+%99.99 521
+Q
+
+3.285 
+0.130 
+1/2- 
+0.005 
+0.999 
+
+
+10
+%100 521 Q
+3.311 
+0.200 
+5/2- 
+0.014 
+0.999 
+
+
+
+
+10
+%0.02 532
+%99.97 521
+
+Q
+3.842 
+0.249 
+5/2- 
+0.026 
+0.999 
+
+
+
+
+14
+%0.07 532
+%99.91 521
+
+Q
+3.931 
+0.189 
+1/2- 
+0.001 
+0.999 
+
+
+15
+%100 521 Q
+3.958 
+0.287 
+5/2- 
+0.006 
+0.999 
+
+
+15
+%99.99 521 Q
+ 
+ 
+ 
+ 
+ 
+
+--- PAGE BREAK ---
+35 
+ 
+ 
+ 
+Tablo 3.8. (Devamı) 
+ 
+İzotop 
+j
+E
+(
+)
+MeV  
+(
+1
+)
+B M
+
+2
+(
+)
+N
+
+ 
+K  
+q
+j
+K
+N
+ 
+,
+K v
+j i
+G 
+ 
+Seviye Yapısı 
+z
+i
+Nn
+Q
+
+
+
+
+ 
+161Gd 
+2.499 
+0.303 
+3/2- 
+0.058 
+0.998 
+
+
+
+
+3
+%0.34 523
+%99.10 523
+
+Q
+2.517 
+0.130 
+3/2- 
+0.058 
+0.998 
+
+
+
+
+3
+%0.34 523
+%99.10 523
+
+Q
+2.541 
+0.467 
+7/2- 
+0.005 
+0.999 
+
+
+3
+%99.97 523 Q
+2.815 
+0.303 
+3/2- 
+0.103 
+0.994 
+
+
+
+
+5
+%1.07 523
+%98.80 523
+
+Q
+2.820 
+0.130 
+3/2- 
+0.103 
+0.994 
+
+
+
+
+5
+%1.07 523
+%98.80 523
+
+Q
+2.846 
+0.424 
+7/2- 
+0.046 
+0.998 
+
+
+5
+%99.71 523 Q
+3.874 
+0.108 
+3/2- 
+0.007 
+0.999 
+
+
+13
+%99.99 523 Q
+3.897 
+0.162 
+3/2- 
+0.006 
+0.999 
+
+
+14
+%99.99 523 Q
+3.925 
+0.241 
+7/2- 
+0.020 
+0.999 
+
+
+
+
+14
+%0.04 514
+%99.93 523
+
+Q
+ 
+Tablo 3.8.’den açıkça görülmekted൴r k൴ 2-4 MeV enerj൴ aralığındak൴ M1 geç൴şler൴ne en 
+büyük katkı tek kütlel൴ 153-159Gd çek൴rdekler൴nde [521]↑Qi konf൴gürasyonlarından, 
+151Gd 
+ve 
+161Gd 
+çek൴rdekler൴nde 
+൴se 
+sırasıyla 
+[514]↓Qi 
+ve 
+[523]↓Qi 
+konf൴gürasyonlarından gelmekted൴r. Tek nötronlu 151-161Gd çek൴rdekler൴nde baskın olan 
+kuaz൴parçacıkfonon b൴leşenler൴n൴n, çek൴rdekler൴n dalga fonks൴yonlarının normuna 
+katkısı %98’൴ aştığından 
+,
+K v
+j i
+G 
+ genl൴kler൴ 1’e yakındır. D൴ğer yandan tek kuaz൴parçacık 
+b൴leşenler൴n൴n dalga fonks൴yonuna katkısı 1.5 MeV’൴n üzer൴ndek൴ enerj൴lerde çok 
+küçüktür ve %0.1’൴ geçmemekted൴r. Bunun anlamı tek kütle numaralı 151-161Gd 
+൴zotoplarında 2-4 MeV enerj൴ aralığındak൴ M1 uyarılma sev൴yeler൴n൴n saf 
+kuaz൴parçacıkfonon uyarılmaları olarak kabul ed൴leb൴leceğ൴d൴r. Ele alınan tek-A’lı 
+Gd ൴zotoplarında, 2-4 MeV enerji aralığındaki uyarılma seviyelerine en büyük katkıyı 
+veren kor fononları çok sayıda iki kuaziparçacık konfigürasyonuna sahiptirler. Bu 
+durum sözü geçen ൴zotoplardak൴ düşük enerj൴l൴ M1 uyarılma sev൴yeler൴n kolekt൴f yapıda 
+olduklarını göstermekted൴r. 151-161Gd çek൴rdekler൴n൴n 4 MeV üzer൴ndek൴ sev൴ye yapıları 
+Ek-B’de sunulmuştur. 
+ 
+Şekil 3.11.’de örnek olması açısından 161Gd çekirdeğinin teorik olarak hesaplanan M1 
+spektrumları, kor çekirdeği olan 
+160Gd çekirdeğinin M1 spektrumları ile 
+karşılaştırılmıştır. 160Gd çekirdeği için RI-QPNM kullanılarak 2-4 MeV enerji 
+aralığında hesaplanan manyetik dipol geçiş ihtimallerinin K=1+ dalları verilmiştir. 
+ 
+ 
+
+--- PAGE BREAK ---
+36 
+ 
+ 
+ 
+2.5
+3.5
+2
+3
+4
+0.2
+0.4
+0.6
+0.8
+1.0
+1.2
+0
+2.5
+3.5
+2
+3
+4
+0.1
+0.2
+0.3
+0.4
+0.5
+0
+E [MeV]
+B(M1
+
+B(M1
+
+
+K=7/2-
+K=3/2-
+RI-QPNM
+161Gd
+IK=1+1
+RI-QPNM
+160Gd
+ 
+Şekil 3.11. 160Gd ve 161Gd çekirdekleri için teorik olarak hesaplanan B(M1↑) değerlerinin enerjiye göre dağılımı. 
+Üst grafikte 150Sm çekirdeği için manyetik dipol geçiş ihtimallerinin K=1+ dalları kalın düz çizgi ile, 
+alttaki grafikte ise 151Eu çekirdeği için taban durumdan K=3/2- ve K=7/2- seviyelerine B(M1↑) geçiş 
+ihtimalleri sırası ile düz ve kesikli çizgilerle verilmiştir. 
+ 
+Şek൴l 3.11.’de görüldüğü g൴b൴ tek kütle numaralı 161Gd çek൴rdeğ൴n൴n M1 spektrumu, 
+kor çek൴rdeğ൴ olan 160Gd’a göre çok daha fazla parçalanmaktadır. Bu sonuç tıpkı b൴r 
+öncek൴ kısımda sözü ed൴len 151Eu ve kor çek൴rdeğ൴ ൴le benzerd൴r. Tek-A’lı 
+çek൴rdeklerdek൴ bu parçalanma, tek kalan nükleonun korun her b൴r M1 uyarılma 
+sev൴yes൴yle ayrı ayrı etk൴leşmes൴nden ൴ler൴ gel൴r [42]. Ayrıca M1 gücü kor çek൴rdekte 
+tek b൴r sev൴yede toplanırken, tek-A’lı çek൴rdeklerde bu güç dört farklı M1 sev൴yes൴ 
+tarafından paylaşılır [39]. Tek kütle numaralı çek൴rdeklerde M1 operatörü ܭ0, ܫ0=ܭ0 
+taban durumdan kuantum sayıları sırasıyla [(ܭ0-1, ܫ0-1), (ܭ0-1, ܫ0), (ܭ0-1, ܫ0+1), (ܭ0+1, 
+ܫ0+1)] olan uyarılma seviyeleri ile birleşebilir. 
+ 
+155Gd ve 157Gd deforme çek൴rdekler൴nde düşük enerj൴l൴ d൴pol uyarılmalarının varlığı 
+sırasıyla 1996 yılında Nord vd. tarafından [49], 1996 yılında ൴se Margraf vd. tarafından 
+[42] NRF tekn൴ğ൴ ൴le gerçekleşt൴r൴len deney sonucunda keşfed൴lm൴şt൴r. 155Gd ve 157Gd 
+deforme çek൴rdekler൴n൴n deneysel olarak bel൴rlenen taban durum sp൴n ve par൴teler൴ aynı 
+
+--- PAGE BREAK ---
+37 
+ 
+ 
+ 
+ve Kπ=3/2- değerine sahip olduğundan her iki çekirdek de taban durumdan Kπ=1/2- ve 
+Kπ=5/2- durumlarına M1 geç൴şler൴ ൴le uyarılab൴l൴r. Şek൴l 3.12.’de RI-QPNM ൴le 
+hesaplanan teor൴k B(M1) dağılımı deneysel ver൴ ൴le karşılaştırılmıştır. 
+ 
+2.5
+3.5
+2
+3
+4
+0.05
+0.10
+0.15
+0.20
+0.25
+0.30
+0.35
+0.40
+0
+E [MeV]
+B(M1) 2
+N
+B(M1) 2
+N
+157Gd
+RI-QPNM
+K=1/2-
+K=5/2-
+0.488
+2.5
+3.5
+2
+3
+0.05
+0.10
+0.15
+0.20
+0.25
+0.30
+0
+ Deney (Nord vd., 1996)
+155Gd
+ Deney (Margraf vd., 1995)
+RI-QPNM
+K=5/2-
+K=1/2-
+ 
+Şekil 3.12. 155Gd ve 157Gd izotopları için teorik olarak hesaplanan B(M1) değerlerinin deneysel veriler ile 
+karşılaştırılması. Burada düz çizgiler K0-1 uyarılma seviyelerine, kesikli çizgiler ise K0+1 uyarılma 
+seviyelerine M1 geçiş ihtimallerini göstermektedir. 
+ 
+155Gd ve 157Gd çek൴rdekler൴ ൴ç൴n sırasıyla 2-3.5 MeV ve 2-4 MeV enerj൴ aralığında 
+deneysel olarak gözlenen M1 gücündek൴ parçalanma RI-QPNM hesaplamaları ൴le 
+oldukça başarılı b൴ç൴mde tasv൴r ed൴lm൴şt൴r. Ayrıca deneysel ve teor൴k M1 sev൴yeler൴ bu 
+enerj൴ aralıklarındak൴ yerleş൴mler൴ bakımından da uyumludur. Ancak 
+157Gd 
+çek൴rdeğ൴nde RI-QPNM spektrumundak൴ parçalanmanın özell൴kle 2.5 MeV ve 2.9 
+MeV c൴varına yerleşm൴ş deneysel M1 geç൴şler൴n൴ açıklamak ൴ç൴n yeterl൴ olmadığı 
+görülmekted൴r. Bunun yanında her ൴k൴ çek൴rdek ൴ç൴n de elde ed൴len M1 güçler൴ deneyde 
+gözlenenden çok daha büyüktür. Bu enerj൴ aralıklarında M1 uyarılmalarının toplam 
+özell൴kler൴n൴n tartışılması daha b൴lg൴ ver൴c൴ olacaktır. 
+
+--- PAGE BREAK ---
+38 
+ 
+ 
+ 
+Tablo 3.9.’da 155Gd ve 157Gd çek൴rdekler൴nde taban durumdan uyarılmış durumlara 
+geç൴şler ൴ç൴n teor൴k olarak hesaplanan ∑B(M1) (toplam manyet൴k d൴pol gücü), 
+∑Γ0 (M1)  (toplam manyet൴k d൴pol radyasyon kalınlıkları), ∑Γ0
+red (M1)  (toplam 
+൴nd൴rgenm൴ş manyet൴k d൴pol radyasyon kalınlıkları) ve manyet൴k d൴pol uyarılmalarının 
+yerleşt൴ğ൴ ortalama enerj൴ler൴n (Eഥ) deneysel sonuçlarla karşılaştırılması ver൴lm൴şt൴r.  
+ 
+Tablo 3.9. 155Gd [49] ve 157Gd [42] çekirdekler için sırasıyla 2−3.5 MeV ve 2-4 MeV enerji aralığında RI-QPNM 
+ile hesaplanan, ∑B(M1↑)
+If
+, ∑gΓ0
+red(M1)
+If
+ ve ∑gΓ0(M1)
+If
+ ve Eഥ değerlerinin deneysel veriyle 
+karşılaştırılması. 
+ 
+ 
+Kπ 
+ΣIfB(M1↑) 
+(μN
+2 ) 
+ΣIfgΓ0(M1) 
+(meV) 
+ΣIfgΓ0
+red(M1) 
+(meV MeV-3) 
+Eഥ 
+(MeV) 
+RI-QPNM 
+DENEY 
+RI-QPNM 
+DENEY 
+RI-QPNM 
+DENEY 
+RI-QPNM 
+DENEY 
+155Gd 
+1/2
+-
+ 
+0.733 
+- 
+162 
+- 
+8.5 
+- 
+2.752 
+- 
+5/2
+-
+ 
+0.860 
+- 
+209 
+- 
+9.96 
+- 
+2.827 
+- 
+Tüm 
+1.593 
+0.534±0.1 
+371 
+119.6±18 
+18.46 
+6.18±0.9 
+2.695 
+2.650 
+157Gd 
+1/2
+-
+ 
+1.012 
+- 
+554 
+- 
+18.3 
+- 
+3.014 
+- 
+5/2
+-
+ 
+1.036 
+- 
+530 
+- 
+17.5 
+- 
+3.017 
+- 
+Tüm 
+2.048 
+1.597±0.2 
+1084 
+442.1±69 
+35.8 
+18.48±2.72 
+3.016 
+2.820 
+ 
+155Gd çek൴rdeğ൴ ൴ç൴n 2-3.5 MeV enerj൴ aralığında RI-QPNM ൴le ∑B(M1↑)=
+If
+1.593 μN
+2  
+olarak hesaplanan toplam ൴nd൴rgenm൴ş geç൴ş ൴ht൴mal൴ deneyde rapor ed൴len 
+∑B(M1↑) =0.534±0.1 μN
+2  değer൴nden yaklaşık 3 kat daha büyüktür. Benzer şek൴lde 
+aynı enerj൴ aralığında RI-QPNM ൴le hesaplanan toplam manyet൴k d൴pol ve toplam 
+൴nd൴rgenm൴ş manyet൴k d൴pol radyasyon kalınlıkları da deneyde rapor ed൴len 
+değerlerden çok daha büyüktür. Tablo 3.9.’dak൴ sonuçlar RI-QPNM hesaplamalarının 
+M1 rezonansının yerleşt൴ğ൴ ortalama enerj൴ değer൴n൴ deneysel değerle uyumlu olarak 
+tahm൴n ett൴ğ൴n൴ göstermekted൴r. 
+ 
+157Gd çek൴rdeğ൴ ൴ç൴n RI-QPNM ൴le 2-4 MeV enerj൴ aralığında hesaplanan toplam 
+൴nd൴rgenm൴ş 
+geç൴ş 
+൴ht൴mal൴ 
+(∑B(M1↑)=
+If
+2.048 μN
+2 ) 
+deneysel 
+değer൴nden 
+(∑B(M1↑) =1.597±0.24 μN
+2 ) yaklaşık olarak 0.5 μN
+2  kadar büyüktür. Bu enerj൴ 
+aralığında hesaplanan toplam manyet൴k d൴pol ve toplam ൴nd൴rgenm൴ş manyet൴k d൴pol 
+radyasyon kalınlıklarının da deneyde gözlenen değerlerden yaklaşık 2 kat büyüktür. 
+RI-QPNM sonuçlarından 157Gd çek൴rdeğ൴ ൴ç൴n ortalama M1 rezonans enerj൴s൴n൴n 
+deneysel değer൴ne göre daha yüksek enerj൴lere kaydığı görülmekted൴r. 
+
+--- PAGE BREAK ---
+39 
+ 
+ 
+ 
+Tablo 3.10. 151-161Gd çekirdeklerinin 2-4 MeV enerji aralığında Kπ uyarılma seviyelerine M1 geçişleri için RI-
+QPNM ile hesaplanan ∑B(M1↑)
+If
+, ∑Bl(M1↑)
+If
+, ∑Bσ(M1↑)
+If
+, ∑B1(M1↑)
+If
+, ∑B0(M1↑)
+If
+, ∑gΓ0(M1)
+If
+, 
+∑gΓ0
+red(M1)
+If
+ ve Eഥ değerleri. 
+ 
+Çek൴rdek 
+Kπ 
+ΣIfB(M1↑)
+(μN
+2 ) 
+ΣIfBl(M1↑)
+(μN
+2 ) 
+ΣIfBσ(M1↑)
+(μN
+2 ) 
+ΣIfB1(M1↑)
+(μN
+2 ) 
+ΣIfB0(M1↑)
+(μN
+2 ) 
+ΣIfgΓ0(M1)
+(meV) 
+ΣIfgΓ0
+red(M1) 
+(meV MeV-3) 
+Eഥ 
+(MeV) 
+151Gd 
+5/2-
+1.138 
+0.846 
+0.076 
+1.121 
+4.1×10-4 
+391 
+13.33 
+3.073 
+9/2- 
+1.211 
+0.908 
+0.077 
+1.203 
+4.8×10-4 
+425 
+14.02 
+3.123 
+Tüm 
+2.349 
+1.754 
+0.153 
+2.324 
+8.9×10-4 
+816 
+27.35 
+3.112 
+153Gd 
+1/2- 
+0.921 
+0.861 
+0.068 
+1.036 
+1.8×10-4 
+274 
+10.70 
+2.872 
+5/2- 
+0.894 
+0.857 
+0.072 
+0.844 
+1.6×10-4 
+262 
+10.36 
+2.858 
+Tüm 
+1.815 
+1.718 
+0.140 
+1.880 
+3.4×10-4 
+536 
+21.06 
+2.860 
+155Gd 
+1/2- 
+0.978 
+0.953 
+0.063 
+0.981 
+5×10-4 
+303 
+11.30 
+2.819 
+5/2- 
+0.890 
+0.828 
+0.038 
+0.887 
+5×10-4 
+226 
+10.34 
+3.050 
+Tüm 
+1.860 
+1.781 
+0.101 
+1.868 
+10×10-4 
+529 
+21.64 
+3.010 
+157Gd 
+1/2- 
+1.580 
+1.012 
+0.145 
+1.579 
+9×10-4 
+554 
+18.30 
+3.014 
+5/2- 
+1.520 
+1.096 
+0.123 
+1.521 
+6×10-4 
+539 
+17.60 
+3.025 
+Tüm 
+3.100 
+2.108 
+0.268 
+3.100 
+15×10-4 
+1093 
+35.90 
+3.022 
+159Gd 
+1/2- 
+1.875 
+0.962 
+0.344 
+1.860 
+3.4×10-3 
+603 
+21.69 
+2.932 
+5/2- 
+2.059 
+1.027 
+0.367 
+2.049 
+3.4×10-3 
+742 
+23.83 
+3.036 
+Tüm 
+3.934 
+1.989 
+0.711 
+3.909 
+6.8×10-3 
+1345 
+45.52 
+3.014 
+161Gd 
+3/2- 
+1.478 
+1.091 
+0.109 
+1.727 
+0.1×10-2 
+542 
+17.10 
+2.770 
+7/2- 
+1.421 
+1.088 
+0.059 
+1.435 
+2.2×10-2 
+522 
+16.45 
+3.060 
+Tüm 
+2.899 
+2.179 
+0.168 
+3.162 
+2.3×10-2 
+1064 
+33.55 
+3.060 
+ 
+ 
+Tablo 3.10.’dan açıkça görülmekted൴r k൴ tek nötronlu 151-161Gd izotoplarında 2-4 MeV 
+enerji aralığında yer alan M1 geçişleri baskın biçimde izovektör karakterli 
+uyarılmalardır. Bu enerji aralığındaki toplam indirgenmiş M1 geçiş ihtimalleri 
+yaklaşık olarak 3 ߤே
+ଶ’ye eş൴tt൴r k൴ bu değer ç൴ft-ç൴ft çek൴rdeklere a൴t s൴stemat൴k ൴le 
+örtüşmekted൴r. Tek nötronlu 151-161Gd izotoplarında toplam M1 gücünün yerleştiği 
+ortalama enerji 2.7-3.2 MeV aralığında değişmektedir. Çift-çift kütle numaralı 
+çekirdeklerde bu enerjinin yaklaşık 3 MeV civarında olduğu bilinmektedir. Bu durum 
+tek kütle numaralı 151-161Gd çekirdeklerinde M1 rezonansının düşük enerjilere 
+kaydığını göstermektedir. 
+ 
+Tablo 3.11.’de 151-161Gd çekirdeklerinde 4-12 MeV yüksek enerji bölgesindeki toplam 
+M1 gücüne dipol operatörünün spin ve orbital kısımlarından gelen katkılar sözü geçen 
+enerji bölgesi iki kısma (48 MeV ve 812 MeV) ayrılarak incelenmiştir. 
+ 
+ 
+ 
+
+--- PAGE BREAK ---
+40 
+ 
+ 
+ 
+Tablo 3.11. 151-161Gd çekirdeklerinin 4-12 MeV enerji aralığında Kπ uyarılma seviyelerine M1 geçişleri için RI-
+QPNM ile hesaplanan ∑B(M1↑)
+If
+, ∑Bl(M1↑)
+If
+, ∑Bσ(M1↑)
+If
+ ve Eഥ değerleri. 
+ 
+İzotop 
+Kπ 
+ΣIfB(M1↑) 
+(μN
+2 )
+ΣIfBl(M1↑) 
+(μN
+2 ) 
+ΣIfBσ(M1↑) 
+(μN
+2 ) 
+Eഥ 
+(MeV) 
+4-8  
+MeV 
+8-12  
+MeV 
+4-8  
+MeV 
+8-12  
+MeV 
+4-8  
+MeV 
+8-12  
+MeV 
+4-8  
+MeV 
+8-12 
+MeV 
+151Gd 
+5/2-
+1.820 
+2.314 
+1.545 
+0.241 
+0.589 
+3.398 
+5.608 
+9.984 
+9/2-
+2.818 
+2.344 
+1.498 
+0.248 
+0.467 
+3.519 
+4.440 
+9.975 
+153Gd 
+1/2-
+0.341 
+0.150 
+0.391 
+0.089 
+0.126 
+1.661 
+6.181 
+10.730 
+5/2-
+0.308 
+1.215 
+0.330 
+0.098 
+0.354 
+1.751 
+6.126 
+10.705 
+155Gd 
+1/2-
+0.547 
+1.423 
+0.609 
+0.116 
+0.256 
+2.060 
+5.975 
+10.366 
+5/2-
+0.432 
+1.617 
+0.390 
+0.110 
+0.188 
+2.389 
+5.884 
+10.424 
+157Gd 
+1/2-
+0.961 
+2.886 
+0.597 
+0.146 
+0.751 
+3.972 
+6.486 
+9.372 
+5/2-
+1.115 
+2.783 
+0.823 
+0.186 
+0.873 
+3.893 
+6.345 
+9.400 
+159Gd 
+1/2-
+3.774 
+3.718 
+1.599 
+0.197 
+3.594 
+4.808 
+6.234 
+8.684 
+5/2- 
+3.810 
+3.463 
+1.580 
+0.195 
+3.541 
+4.492 
+6.214 
+8.641 
+161Gd 
+3/2-
+1.292 
+1.866 
+1.215 
+0.206 
+0.397 
+2.511 
+5.678 
+10.316 
+7/2- 
+1.699 
+2.004 
+1.662 
+0.271 
+0.456 
+2.710 
+5.417 
+10.276 
+ 
+Çift-çift kütle numaralı çekirdeklerin düşük enerjili M1 uyarılmalarına ait önemli 
+karakteristiklerinden biri uyarılmaların baskın biçimde orbital karakterli olmasıdır. 
+Benzer bir durumun tek kütle numaralı 151-161Gd izotop zincirinin düşük enerjili M1 
+uyarılmaları için araştırılması oldukça önemlidir. Şekil 3.13. ve Şekil 3.14.’te tek kütle 
+numaralı 151-161Gd izotopları için taban durumdan uyarılma durumlarına M1 geçişleri 
+için hesaplanan B(M1) gücüne manyetik dipol operatörünün spin ve orbital 
+kısımlarından gelen katkılar gösterilmiştir. Spin ve orbital kısımlarından gelen katkılar 
+sırasıyla kırmızı ve mavi renk ile gösterilmiştir. 
+ 
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+0.1
+0.2
+0.3
+0.4
+0.5
+0
+E[MeV]
+B(M1
+
+
+RI-QPNM
+153Gd
+151Gd
+RI-QPNM
+0.468
+B(M1)
+Bl(M1)
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+0.1
+0.2
+0.3
+0.4
+0
+E[MeV]
+B(M1)
+Bl(M1)
+0.358
+0.707
+
+ 
+Şekil 3.13. 151-153Gd tek kütle numaralı çekirdeklerinin 2-12 MeV enerji aralığındaki spin ve orbital B(M1) 
+spektrumları. M1 operatörünün spin ve orbital kısımlarından gelen katkılar sırasıyla kırmızı ve mavi 
+renk ile gösterilmiştir. 
+ 
+
+--- PAGE BREAK ---
+41 
+ 
+ 
+ 
+B(M1
+
+
+RI-QPNM
+RI-QPNM
+155Gd
+157Gd
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+0.1
+0.2
+0.3
+0.4
+0
+E[MeV]
+B(M1)
+Bl(M1)
+0.457
+0.665
+
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0
+E[MeV]
+B(M1)
+Bl(M1)
+0.666
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0
+E[MeV]
+B(M1
+
+
+RI-QPNM
+161Gd
+159Gd
+RI-QPNM
+B(M1)
+Bl(M1)
+0.868
+
+0.929
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+0.1
+0.2
+0.3
+0.4
+0.5
+0
+E[MeV]
+B(M1)
+Bl(M1)
+ 
+Şekil 3.14. 151-153Gd tek kütle numaralı çekirdeklerinin 2-12 MeV enerji aralığındaki spin ve orbital B(M1) 
+spektrumları. M1 operatörünün spin ve orbital kısımlarından gelen katkılar sırasıyla kırmızı ve mavi 
+renk ile gösterilmiştir. 
+ 
+RI-QPNM hesaplamalarına göre tek kütle numaralı 151-157Gd ve 161Gd izotoplarında 
+özellikle 3 MeV civarında düşük M1 gücüne sahip birkaç adet saf spin M1 geçişi 
+mevcuttur. 159Gd çekirdeğinde diğer çekirdeklerden farklı olarak 3 MeV’dekilere ek 2.5 
+MeV civarında da saf spin M1 geçişleri bulunmaktadır. Diğer taraftan Şekil 3.13. ve 
+Şekil 3.14’den ele alınan tek nötronlu 151-161Gd izotoplarının düşük enerjili M1 
+uyarılmalarının baskın biçimde orbital karakterli olduğu görülmektedir. Orbital 
+karakterli uyarılmalara manyetik dipol operatörünün spin kısmından gelen katkılar çok 
+küçüktür. Ancak bu küçük spin karışımları M1 gücünü önemli ölçüde etkilemektedir. 
+Örneğin 157Gd çekirdeğinde 2.710 MeV’de taban durumdan 5/2- seviyesine geçiş için 
+hesaplanan M1 gücüne, M1 operatörünün orbital kısmından gelen katkı 
+Bl(M1↑)=0.351 μN
+2  iken spin kısmından gelen katkı Bσ(M1↑)=0.011 μN
+2 ’dır. Hem 
+orbital hem de spin kısımlarını içeren toplam güç ise B(M1↑)=0.488 μN
+2  olarak 
+bulunmuştur. Bu sonuç sözü geçen geçiş için manyetik dipol operatörünün spin ve 
+
+--- PAGE BREAK ---
+42 
+ 
+ 
+ 
+orbital kısımlarının yapıcı girişimde bulunduğunu göstermektedir. 5 MeV’in üzerindeki 
+enerji sev൴yeler൴ baskın olarak sp൴n karakterl൴d൴r. Örneğ൴n 157Gd çekirdeğinde 11.934 
+MeV’de taban durumdan 7/2+ seviyesine geçiş için hesaplanan M1 gücüne, M1 
+operatörünün orbital kısmından gelen katkı Bl(M1↑)=0.019 μN
+2  iken spin kısmından 
+gelen katkı Bσ(M1↑)=0.444 μN
+2 ’dır. Hem orbital hem de spin kısımlarını içeren toplam 
+güç ise B(M1↑)=0.279 μN
+2  bulunmuştur. 
+ 
+
+--- PAGE BREAK ---
+ 
+ 
+ 
+ 
+ 
+BÖLÜM 4. SONUÇLAR VE ÖNERİLER 
+ 
+ 
+Bu tez çalışmasında periyodik tablonun nadir toprak bölgesinde yer alan 153-159Eu ve 
+151-161Gd tek kütle numaralı deforme çek൴rdekler൴nde taban durum manyet൴k özell൴kler൴ 
+ve manyet൴k d൴pol uyarılmaları m൴kroskob൴k Dönme Değ൴şmez (RI-) Kuaz൴parçacık 
+Fonon Nükleer Model (QPNM) ൴le araştırılmış, elde ed൴len sonuçlar mevcut deneysel 
+ver൴lerle karşılaştırılmıştır. 
+ 
+Bu tez çalışmasında incelenen tek kütleli çekirdeklerin taban durum manyetik 
+özellikleri QPNM bazında ilk kez ele alınmıştır ve elde edilen önemli sonuçlar aşağıda 
+maddeler halinde verilmiştir. 
+ 
+a. Teorik 
+hesaplamaların 
+sonuçları 
+tek-A’lı 
+tüm 
+çekirdeklerde 
+spin 
+polarizasyonun etkin olduğunu göstermiş ve spin-spin kuvvetlerinin izovektör 
+(q=-1) kısmının daha baskın olduğunu ortaya koymuştur. 
+ 
+b. Taban durumda dalga fonks൴yonuna en büyük katkıyı tek-kuz൴parçacıkların 
+verd൴ğ൴ (%99 c൴varı) ve kuaz൴parçacıkfonon kısmının da dalga fonks൴yonuna 
+katkısının küçük olduğu (%1 c൴varı) görülmüştür.  
+ 
+c. Efekt൴f sp൴n gs faktöre kuaz൴parçacık-fonon etk൴leş൴mler൴nden gelen bu çok 
+küçük katkılar büyük kolekt൴f b൴r etk൴ göstererek gs’de öneml൴ b൴r azalmaya 
+(renormuna) sebep olmaktadır. 
+ 
+d. Mevcut deneysel manyet൴k moment ver൴ler൴yle uyumlu teor൴k sonuçlar elde 
+ed൴lm൴şt൴r. Ayrıca manyet൴k moment൴ henüz ölçülmem൴ş olan 
+161Gd 
+çek൴rdeğ൴n൴n manyet൴k moment൴ de teor൴k olarak öngörülmüştür. Kütle 
+numarasına bağlı olarak manyet൴k momentler൴n ç൴z൴m൴ gösterm൴şt൴r k൴ deneysel 
+ver൴ler൴n uyduğu benzer eğ൴l൴m൴ teor൴k QRPA sonuçları da göstermekted൴r. 
+
+--- PAGE BREAK ---
+44 
+ 
+ 
+ 
+Ayrıca çalışılan çekirdeklerin M1 uyarılma durumlarının seviye genişlikleri ve 
+indirgenmiş geçiş ihtimalleri gibi özellikleri RI-QPNM çerçevesinde teorik olarak ilk 
+kez ele alınmıştır. Sonuçlardan elde edilen önemli çıkarımlar aşağıda maddeler halinde 
+sıralanmıştır. 
+ 
+a. Tek-A’lı 
+çek൴rdekler 
+൴ç൴n 
+gerçekleşt൴r൴len 
+deneylerde 
+par൴te 
+tay൴n൴ 
+yapılamadığından, E1 ve M1 geç൴şler൴ b൴rb൴r൴nden ayırt ed൴lememekted൴r. Bu 
+yüzden, düşük enerj൴ bölges൴ndek൴ tüm geç൴şler M1 uyarılmaları olarak kabul 
+ed൴lmekted൴r. İncelenen çek൴rdeklerde düşük enerj൴ bölges൴nde hesaplanan 
+toplam M1 güçler൴n൴n deneysel sonuçlardan çok daha büyük olduğu 
+görülmüştür. Tek-A’lı çek൴rdeklerde sev൴ye yoğunluğundan ötürü M1 
+spekturumlarında kuvvetl൴ b൴r parçalanma olduğu b൴l൴nmekted൴r. Dolayısıyla da 
+çok sayıda küçük M1 sev൴yeler൴ NRF deneyler൴nde dedektör tarafından tesp൴t 
+ed൴lemeyerek fona gömülü kalmaktadır. Bunun sonucu olarak da deneylerde 
+elde ed൴len toplam M1 güç değerler൴ teor൴k hesaplamaların oldukça altında 
+kalmaktadır.  
+ 
+b. İncelenen çekirdekler için RI-QPNM ile elde edilen M1 spekturumlarında 
+parçalanma çift-çift çekirdeklerin M1 spektrumundan daha fazladır. Bunun 
+nedeni, M1 gücünün tek kütleli çekirdekte dört farklı M1 seviyesi tarafından 
+paylaşılmış olmasıdır. Bu durum açısal momentum vektörlerinin toplam 
+özelliklerinden ileri gelmektedir. 
+ 
+c. Tek-A’lı 151-159Eu ve 151-161Gd çekirdeklerinin seviye yapılarına bakıldığında 
+uyarılmış 
+durumlarda 
+tek-kuaziparçacık 
+katkılarının 
+azaldığı 
+ve 
+kuaziparçacıkfonon karışımlarından gelen katkıların ise arttığı görülmüştür. 
+Buradan 
+uyarılmış 
+durumların 
+seviye 
+yapısının 
+baskın 
+biçimde 
+kuaziparçacıkfonon karışımlarından oluştuğu söylenebilir. Ayrıca bu 
+seviyelerin yapısına çok sayıda kuaziparçacıkfonon karışımı katkıda 
+bulunduğundan tek çekirdeklerdeki uyarılma durumlarının güçlü kolektif 
+yapıda olduklarını da göstermektedir. 
+ 
+
+--- PAGE BREAK ---
+45 
+ 
+ 
+ 
+d. Tek kütlel൴ çek൴rdekler ൴le kor çek൴rdekler൴n൴n M1 dağılımlarına bakıldığında 
+benzer spektrumlara sah൴p olduğu görülmekted൴r. Bundan ötürü, ç൴ft-ç൴ft korun 
+dışında kalan tek nükleonun M1 spektrumlarında b൴r gözlemc൴ g൴b൴ davrandığı 
+söyleneb൴l൴r. Tek kalan nükleonun esas itibariyle üstlendiği rol M1 
+uyarılmalarının parçalanmasıdır. 
+ 
+e. Hesaplamalarda enerji dağılımına göre birkaç bölgeye ayrılmış manyet൴k d൴pol 
+uyarılmalarının var olduğu görülmekted൴r. 5 MeV’e kadar olan sev൴yelerde 
+orb൴tal kısmın daha baskın olduğu daha yüksek enerj൴ sev൴yeler൴nde ൴se M1 
+geç൴ş ൴ht൴mal൴ne sp൴n kısmının katkısının daha büyük olduğu ortaya çıkmıştır. 
+ 
+f. 2-4 MeV enerj൴ aralığına yerleşen M1 uyarılmalarının (makas mod) 3 MeV 
+c൴varında yerleşt൴ğ൴, toplam M1 gücünün deneysel ver൴ler൴nk൴nden 2-3 kat daha 
+büyük olduğu görülmüştür. 
+ 
+Bu çalışma tek-A’lı 151-159Eu ve 151-161Gd çek൴rdek ser൴ler൴ ൴ç൴n yapılan ൴lk teor൴k 
+çalışmadır. Elde ed൴len sonuçların l൴teratürdek൴ büyük b൴r eks൴kl൴ğ൴n g൴der൴lmes൴ 
+yolunda atılan öneml൴ b൴r adım olduğunu söyleneb൴l൴r. İler൴ k൴ dönemlerde, bu tek kütle 
+numaralı çek൴rdekler ൴ç൴n E1 uyarılmalarının da teor൴k olarak araştırılması 
+amaçlanmaktadır. Böylece deneysel spektrumda par൴tes൴ne göre ayrıştırılamayan E1 
+ve M1 sev൴yeler൴ teor൴k olarak hesaplanab൴lecek ve deneysel ver൴lere yön 
+vereb൴lecekt൴r. 
+ 
+ 
+
+--- PAGE BREAK ---
+ 
+ 
+ 
+ 
+ 
+KAYNAKLAR 
+ 
+ 
+[1] 
+Malov, L., Nesterenko, V., Soloviev, V., Low-energy octupole resonances in 
+deformed nuclei. Journal of Physics G: Nuclear Physics, 3, L219, 1977. 
+ 
+[2] 
+Soloviev, V.G., Microscopic description of vibrational states in deformed 
+nuclei. Progress in Particle and Nuclear Physics, 28, 49-74, 1992. 
+ 
+[3] 
+Soloviev, V.G., Sushkov, A.V., Shirikova, N.Y., Gamma-ray transitions 
+between excited states in 168Er. Journal of Physics G: Nuclear and Particle 
+Physics, 20, 113-134, 1994. 
+ 
+[4] 
+Soloviev, V.G., Sushkov, A.V., Shirikova, N.Y., Description of low-lying 
+vibrational and two-quasiparticle states in 166Er. Physical Review C, 51, 551-
+558, 1995. 
+ 
+[5] 
+Soloviev, V., Sushkov, A., Shirikova, N.Y., Low-lying magnetic dipole 
+strength in 163Dy. Physical Review C, 53, 1022, 1996. 
+ 
+[6] 
+Soloviev, V.G., Sushkov, A.V., Shirikova, N.Y., Vibrational excitations in 
+deformed nuclei in rare-earth and actinide regions. Progress in Particle and 
+Nuclear Physics, 38, 53-61, 1997. 
+ 
+[7] 
+Soloviev, V.G., Sushkov, A.V., Shirikova, N.Y., Iudice, N.L., Low-lying 
+magnetic and electric dipole transitions in odd-mass deformed nuclei: A 
+microscopic approach. Nuclear Physics A, 613, 45-68, 1997. 
+ 
+[8] 
+Yakut, H., Nadir toprak deforme çekirdeklerinde kolektif dipol seviyelerinin 
+elektrik ve manyetik dipol özelliklerinin incelenmesi. Doktora Tezi, Sakarya 
+Üniversitesi Fen Bilimleri Enstitüsü, 2009. 
+ 
+[9] 
+Yakut, H., Guliyev, E., Guner, M., Tabar, E., Zenginerler, Z., QPNM 
+calculation for the ground state magnetic moments of odd-mass deformed 
+nuclei: 157–167Er isotopes. Nuclear Physics A, 888, 23-33, 2012. 
+ 
+[10] 
+Yakut, H., Tabar, E., Kuliev, A.A., Zenginerler, Z., Kaplan, P., Ground state 
+magnetic properties of odd neutron Dy isotopes. International Journal of 
+Modern Physics E, 22, 1350076(1–13), 2013. 
+ 
+
+--- PAGE BREAK ---
+47 
+ 
+ 
+ 
+[11] 
+Yakut, H., Tabar, E., Kuliev, A.A., Guliyev, E., The ground-state magnetic 
+moments of odd-mass Hf isotopes. Central European Journal of Physics, 12, 
+843-850, 2014. 
+ 
+[12] 
+Kuliev, A.A., Pyatov, N.I., Magnetic dipole interactions in deformed nuclei. 
+Sov. J. Nucl. Phys., 9, 185-189, 1969. 
+ 
+[13] 
+Yakut, H., Kuliev, A., Guliyev, E., Investigations of the gK-factors in the 
+175,177,179Hf Isotopes. AIP Conference Proceedings, 1072, 258-261, 2008. 
+ 
+[14] 
+Yakut, H., Kuliev, A.A., Guliyev, E., Yıldırım, Z., Intrinsic gK factors of odd-
+mass 167-179Lu isotopes. Pramana–J. Phys, 73, 829-837, 2009. 
+ 
+[15] 
+Hamamoto, I., Åberg, S., Microscopic description of a low-lying Kπ= 1+ mode 
+in 156Gd. Physics Letters B, 145, 163-166, 1984. 
+ 
+[16] 
+Barrett, B., Halse, P., M1 transition strength in the SU(3) limit of the 
+generalized IBM-2. Physics Letters B, 155, 133-136, 1985. 
+ 
+[17] 
+Scholten, O., Heyde, K., Van Isacker, P., Jolie, J., Moreau, J., Waroquier, M., 
+Sau, J., Mixed-symmetry states in the neutron-proton interacting boson model. 
+Nuclear Physics A, 438, 41-77, 1985. 
+ 
+[18] 
+Zamick, L., Comparison of magnetic dipole excitations in the f7/2 shell region 
+with the new collective excitations in 156Gd Physical Review C, 31, 1955, 1985. 
+ 
+[19] 
+Faessler, A., Nojarov, R., Low-energy isovector quadrupole vibrations. 
+Physics Letters B, 166, 367-371, 1986. 
+ 
+[20] 
+Hammaren, E., Schmid, K., Faessler, A., Grümmer, F., Microscopic prediction 
+of the M1 strength distributions in medium heavy nuclei. Physics Letters B, 
+171, 347-352, 1986. 
+ 
+[21] 
+Nojarov, R., Bochnacki, Z., Faessler, A., Microscopic calculation of the 
+restoring force for scissor isovector vibrations. Zeitschrift für Physik A 
+Hadrons and Nuclei, 324, 289-298, 1986. 
+ 
+[22] 
+Castel, B., Zamick, L., New spin excitation modes in nuclei. Physics Reports, 
+148, 217-247, 1987. 
+ 
+[23] 
+Liu, H., Zamick, L., Rotational model and shell model pictures of magnetic 
+dipole excitations. Physical Review C, 36, 2057, 1987. 
+ 
+[24] 
+Iudice, N.L., Richter, A., Orbital magnetic dipole excitations in deformed 
+nuclei and the scissors mode. Physics Letters B, 228, 291-298, 1989. 
+ 
+[25] 
+Faessler, A., Khoa, D.T., Grigorescu, M., Nojarov, R., Low-lying magnetic 
+dipole excitations in actinide nuclei. Physical review letters, 65, 2978, 1990. 
+
+--- PAGE BREAK ---
+48 
+ 
+ 
+ 
+[26] 
+Faessler, A., Nojarov, R., Scholtz, F., Magnetic dipole electroexcitations in 
+rare-earth nuclei. Nuclear Physics A, 515, 237-272, 1990. 
+ 
+[27] 
+Zawischa, D., Speth, J., Spin-flip magnetic dipole states in deformed nuclei. 
+Physics Letters B, 252, 4-8, 1990. 
+ 
+[28] 
+De Coster, C., Heyde, K., Magnetic dipole spin resonance in rare-earth nuclei. 
+Physical review letters, 66, 2456-2459, 1991. 
+ 
+[29] 
+Hamamoto, I., Magnusson, C., Deformation dependence of magnetic dipole 
+strength below 4 MeV in doubly even rare earth nuclei. Physics Letters B, 260, 
+6-10, 1991. 
+ 
+[30] 
+Rangacharyulu, C., Richter, A., Wörtche, H., Ziegler, W., Casten, R., Strong 
+correlation and saturation of E2 and M1 transition strengths in even-even rare-
+earth nuclei. Physical Review C, 43, R949, 1991. 
+ 
+[31] 
+Sarriguren, P., de Guerra, E.M., Nojarov, R., Faessler, A., M1 spin strength 
+distribution in 154Sm. Journal of Physics G: Nuclear and Particle Physics, 19, 
+291, 1993. 
+ 
+[32] 
+Raduta, A., Iudice, N.L., Ursu, I., Description of orbital and spin excitations 
+within a projected spherical single-particle basis. Nuclear Physics A, 584, 84-
+102, 1995. 
+ 
+[33] 
+Kuliev, A.A., Akkaya, R., Ilhan, M., Guliyev, E., Salamov, C., Selvi, S., 
+Rotational-Invariant Model of the States with Kπ= 1+ and their Contribution to 
+the Scissors Mode. International Journal of Modern Physics E, 9, 249-261, 
+2000. 
+ 
+[34] 
+Kuliev, A.A., Guliyev, E., Gerçeklioğlu, M., The dependence of the scissors 
+mode on the deformation in the 140–150Ce isotopes. Journal of Physics G: 
+Nuclear and Particle Physics, 28, 407-414, 2002. 
+ 
+[35] 
+Bektaşoğlu, M., Yakut, H., Low-Lying Dipole Strengths in 162,164Dy Nuclei. 
+Acta Physica Polonica B, 37, 2705-2712, 2006. 
+ 
+[36] 
+Guliyev, E., Ertuğral, F., Kuliev, A.A., Low-lying magnetic dipole strength 
+distribution in the γ-soft even-even 130-136Ba. The European Physical Journal 
+A-Hadrons and Nuclei, 27, 313-320, 2006. 
+ 
+[37] 
+Ertuǧral, F., Guliyev, E., Kuliev, A.A., Low lying magnetic and electric dipole 
+strength distribution in the even-even 164–170Er. AIP, AIP Conference 
+Proceedings, 899, 109-110, 2007. 
+ 
+[38] 
+Guliyev, E., Kuliev, A.A., Ertugral, F., Low-lying dipole excitations in the 
+deformed even-even isotopes 154-160Gd. Acta Physica Polonica B, 40, 829-837, 
+2009. 
+
+--- PAGE BREAK ---
+49 
+ 
+ 
+ 
+[39] 
+Tabar, E., Tek Kütle Numaralı Nadir Toprak Deforme Çekirdeklerinin Makas 
+Mod Uyarılmalarının İncelenmesi. Doktora Tezi, Sakarya Üniversitesi Fen 
+Bilimleri Enstitüsü, 2015. 
+ 
+[40] 
+Tabar, E., Yakut, H., Kuliev, A.A., Microscopic description of ground state 
+magnetic moment and low-lying magnetic dipole excitations in heavy odd-
+mass 181Ta nucleus. International Journal of Modern Physics E, 25, 1650053, 
+2016. 
+ 
+[41] 
+Tabar, E., Kuliev, A.A., Microscopic investigation of the low-lying magnetic 
+dipole transitions in the odd-mass 155–169 Ho isotopes. Nuclear Physics A, 
+964, 1-17, 2017. 
+ 
+[42] 
+Margraf, J., Eckert, T., Rittner, M., Bauske, I., Beck, O., Kneissl, U., Maser, 
+H., Pitz, H.H., Schiller, A., Von Brentano, P., Systematics of low-lying dipole 
+strengths in odd and even Dy and Gd isotopes. Physical Review C, 52, 2429-
+2443, 1995. 
+ 
+[43] 
+Bauske, I., Arias, J.M., Von Brentano, P., Frank, A., Friedrichs, H., Heil, R.D., 
+Herzberg, R.-D., Hoyler, F., Van Isacker, P., Kneissl, U., First observation of 
+scissors mode states in an odd-mass nucleus. Physical review letters, 71, 975-
+978, 1993. 
+ 
+[44] 
+Goldring, G., Loebenstein, H., Barloutaud, R., Branching Ratios and Magnetic 
+Dipole Transition Probabilities in Odd-A Rotational Nuclei. Physical Review, 
+127, 2151, 1962. 
+ 
+[45] 
+Seaman, G., Bernstein, E., Palms, J., M1 Transition Probabilities in Odd-Mass 
+Deformed Nuclei. Physical Review, 161, 1223, 1967. 
+ 
+[46] 
+Huxel, N., Ahner, W., Diesener, H., von Neumann-Cosel, P., Rangacharyulu, 
+C., Richter, A., Spieler, C., Ziegler, W., De Coster, C., Heyde, K., Search for 
+low-lying magnetic dipole strength in the heavy odd-mass nucleus 165Ho. 
+Nuclear Physics A, 539, 478-486, 1992. 
+ 
+[47] 
+Bauske, I., Arias, J., Von Brentano, P., Frank, A., Friedrichs, H., Heil, R., 
+Herzberg, R.-D., Hoyler, F., Van Isacker, P., Kneissl, U., First observation of 
+scissors mode states in an odd-mass nucleus. Physical review letters, 71, 975, 
+1993. 
+ 
+[48] 
+Margraf, J., Eckert, T., Rittner, M., Bauske, I., Beck, O., Kneissl, U., Maser, 
+H., Pitz, H., Schiller, A., Von Brentano, P., Systematics of low-lying dipole 
+strengths in odd and even Dy and Gd isotopes. Physical Review C, 52, 2429, 
+1995. 
+ 
+ 
+ 
+
+--- PAGE BREAK ---
+50 
+ 
+ 
+ 
+[49] 
+Nord, A., Schiller, A., Eckert, T., Beck, O., Besserer, J., Von Brentano, P., 
+Fischer, R., Herzberg, R.-D., Jäger, D., Kneissl, U., Systematic study of the 
+fragmentation of low-lying dipole strength in odd-A rare earth nuclei 
+investigated in nuclear resonance fluorescence experiments. Physical Review 
+C, 54, 2287-2295, 1996. 
+ 
+[50] 
+Schlegel, C., von Neumann-Cosel, P., Richter, A., Van Isacker, P., Unexpected 
+properties of the scissors mode in the odd-mass nucleus 167Er. Physics Letters 
+B, 375, 21-25, 1996. 
+ 
+[51] 
+Besserer, J., Beck, O., Von Brentano, P., Eckert, T., Herzberg, R.-D., Jäger, 
+D., Kneissl, U., Margraf, J., Maser, H., Nord, A., Fragmentation of low-lying 
+dipole strength in the odd-mass nucleus 133Cs. Physical Review C, 56, 1276-
+1280, 1997. 
+ 
+[52] 
+Ginocchio, J., Leviatan, A., Magnetic dipole sum rules for odd-mass nuclei. 
+Physical review letters, 79, 813, 1997. 
+ 
+[53] 
+Enders, J., Huxel, N., Kneissl, U., von Neumann-Cosel, P., Pitz, H., Richter, 
+A., Unresolved dipole strength in spectra of the 157Gd (γ, γ′) reaction. Physical 
+Review C, 57, 996, 1998. 
+ 
+[54] 
+Wolpert, A., Beck, O., Belic, D., Besserer, J., Von Brentano, P., Eckert, T., 
+Fransen, C., Herzberg, R.-D., Kneissl, U., Margraf, J., Low-lying dipole 
+excitations in the heavy, odd-mass nucleus 181Ta. Physical Review C, 58, 765-
+770, 1998. 
+ 
+[55] 
+Siem, S., Guttormsen, M., Ingeberg, K., Melby, E., Rekstad, J., Schiller, A., 
+Voinov, A., Level densities and γ-strength functions in 148,149Sm. Physical 
+Review C, 65, 044318, 2002. 
+ 
+[56] 
+Nord, A., von Neumann-Cosel, P., Pietralla, N., Enders, J., Richter, A., 
+Kohstall, C., von Brentano, P., Fransen, C., Werner, V., Linnemann, A., Low-
+energy photon scattering experiments of 151,153Eu, 163Dy, and 165 Ho and the 
+systematics of the M1 scissors mode in odd mass rare earth nuclei. Phys. Rev., 
+67, 034307, 2003. 
+ 
+[57] 
+Krtička, M., Bečvář, F., Honzátko, J., Tomandl, I., Heil, M., Käppeler, F., 
+Reifarth, R., Voss, F., Wisshak, K., Evidence for M1 Scissors Resonances 
+Built on the Levels in the Quasicontinuum of 163Dy Physical review letters, 92, 
+172501, 2004. 
+ 
+[58] 
+Bondarenko, V., Honzatko, J., Tomandl, I., Von Egidy, T., Wirth, H.-F., 
+Sukhovoj, A., Malov, L., Simonova, L., Alexa, P., Bērziņš, J., Low-spin mixed 
+particle–hole structures in 185W. Nuclear Physics A, 762, 167-215, 2005. 
+ 
+ 
+
+--- PAGE BREAK ---
+51 
+ 
+ 
+ 
+[59] 
+Bertozzi, W., Caggiano, J.A., Hensley, W.K., Johnson, M.S., Korbly, S., 
+Ledoux, R., McNabb, D.P., Norman, E., Park, W.H., Warren, G.A., Nuclear 
+resonance fluorescence excitations near 2 MeV in 235U and 239Pu Physical 
+Review C, 78, 041601, 2008. 
+ 
+[60] 
+Bondarenko, V., Tomandl, I., Wirth, H.-F., Honzatko, J., Sukhovoj, A., Malov, 
+L., Simonova, L., Hertenberger, R., Von Egidy, T., Bērziņš, J., Nuclear 
+structure of 187W studied with (n, γ) and (d, p) reactions. Nuclear Physics A, 
+811, 28-76, 2008. 
+ 
+[61] 
+Scheck, M., Choudry, S., Elhami, E., McEllistrem, M., Mukhopadhyay, S., 
+Orce, J., Yates, S., Pauli blocking in the low-lying, low-spin states of 141Pr 
+Physical Review C, 78, 034302, 2008. 
+ 
+[62] 
+Agvaanluvsan, U., Larsen, A., Chankova, R., Guttormsen, M., Mitchell, G., 
+Schiller, A., Siem, S., Voinov, A., Enhanced Radiative Strength in the 
+Quasicontinuum of 117Sn. Physical review letters, 102, 162504, 2009. 
+ 
+[63] 
+Pietralla, N., Li, T., Fritzsche, M., Ahmed, M., Ahn, T., Costin, A., Enders, J., 
+Li, J., Müller, S., von Neumann-Cosel, P., Competition between excited core 
+states and 1ℏω single-particle excitations at comparable energies in 207Pb from 
+photon scattering. Physics Letters B, 681, 134-138, 2009. 
+ 
+[64] 
+Nyhus, H., Siem, S., Guttormsen, M., Larsen, A., Bürger, A., Syed, N., Tveten, 
+G.,Voinov, A., Radiative strength functions in 163,164Dy Physical Review C, 81, 
+024325, 2010. 
+ 
+[65] 
+Yevetska, O., Enders, J., Fritzsche, M., von Neumann-Cosel, P., Oberstedt, S., 
+Richter, A., Romig, C., Savran, D., Sonnabend, K., Dipole strength in the  
+235U(γ, γ′) reaction up to 2.8 MeV. Physical Review C, 81, 044309, 2010. 
+ 
+[66] 
+Chyzh, A., Baramsai, B., Becker, J., Bečvář, F., Bredeweg, T., Couture, A., 
+Dashdorj, D., Haight, R., Jandel, M., Kroll, J., Measurement of the 157Gd  (n, 
+γ) reaction with the DANCE γ calorimeter array. Physical Review C, 84, 
+014306, 2011. 
+ 
+[67] 
+Kwan, E., Rusev, G., Adekola, A., Dönau, F., Hammond, S., Howell, C., 
+Karwowski, H., Kelley, J., Pedroni, R.S., Raut, R., Discrete deexcitations in 
+235U below 3 MeV from nuclear resonance fluorescence. Physical Review C, 
+83, 041601, 2011. 
+ 
+[68] 
+Guttormsen, M., Bernstein, L., Bürger, A., Görgen, A., Gunsing, F., Hagen, T., 
+Larsen, A., Renstrøm, T., Siem, S., Wiedeking, M., Observation of large 
+scissors resonance strength in actinides. Physical review letters, 109, 162503, 
+2012. 
+ 
+
+--- PAGE BREAK ---
+52 
+ 
+ 
+ 
+[69] 
+Kroll, J., Baramsai, B., Becker, J., Bečvář, F., Bredeweg, T., Couture, A., 
+Chyzh, A., Dashdorj, D., Haight, R., Jandel, M., Scissors Mode in Gd Nuclei. 
+EDP Sciences, EPJ Web of Conferences, 21, 04005, 2012. 
+ 
+[70] 
+Kroll, J., Baramsai, B., Mitchell, G., Agvaanluvsan, U., Bečvář, F., Bredeweg, 
+T., Chyzh, A., Couture, A., Dashdorj, D., Haight, R., Strength of the scissors 
+mode in odd-mass Gd isotopes from the radiative capture of resonance 
+neutrons. Physical Review C, 88, 034317, 2013. 
+ 
+[71] 
+Kroll, J., Bečvář, F., Krtička, M., Valenta, S., Baramsai, B., Mitchell, G., 
+Walker, C., Bredeweg, T., Couture, A., Haight, R., Scissors mode of Gd nuclei 
+measured, with the DANCE detector. Physica Scripta, 2013, 014009, 2013. 
+ 
+[72] 
+Guttormsen, M., Bernstein, L., Görgen, A., Jurado, B., Siem, S., Aiche, M., 
+Ducasse, Q., Giacoppo, F., Gunsing, F., Hagen, T., Scissors resonance in the 
+quasicontinuum of Th, Pa, and U isotopes. Physical Review C, 89, 014302, 
+2014. 
+ 
+[73] 
+Reviol, W., Janssens, R., Frauendorf, S., Sarantites, D., Carpenter, M., Chen, 
+X., Chiara, C., Hartley, D., Hauschild, K., Lauritsen, T., Characterization of 
+octupole-type structures in 221Th Physical Review C, 90, 044318, 2014. 
+ 
+[74] 
+Nord, A., Enders, J., de Almeida Pinto, A.E., Belic, D., Von Brentano, P., 
+Fransen, C., Kneissl, U., Kohstall, C., Linnemann, A., von Neumann-Cosel, P., 
+Low-energy photon scattering experiments of 151, 153Eu, 163Dy, and 165Ho and 
+the systematics of the M1 scissors mode in odd-mass rare-earth nuclei. Physical 
+Review C, 67, 034307(1-23), 2003. 
+ 
+[75] 
+Bunker, M.E., Reich, C.W., A survey of nonrotational states of deformed odd-
+A nuclei (150<A<190). Reviews of Modern Physics, 43, 348-423, 1971. 
+ 
+[76] 
+Jain, A.K., Sheline, R.K., Sood, P.C., Jain, K., Intrinsic states of deformed odd-
+A nuclei in the mass regions (151≤ A≤ 193) and (A≥ 221). Reviews of Modern 
+Physics, 62, 393-509, 1990. 
+ 
+[77] 
+Soloviev, V.G., On collective nonrotational states of odd-mass deformed 
+nuclei. Physics Letters, 16, 308-311, 1965. 
+ 
+[78] 
+Bes, D.R., Yi-Chung, C., The γ-vibrations in odd-mass rare-earth nuclei. 
+Nuclear Physics, 86, 581-610, 1966. 
+ 
+[79] 
+Soloviev, V.G., Vogel, P., Structure of the ground and excited states of odd-
+mass deformed nuclei in the region 153£A£187. Nuclear Physics A, 92, 449-
+474, 1967. 
+ 
+[80] 
+Soloviev, V.G., Malov, L.A., A model for describing the structure of highly 
+excited states in deformed nuclei (I). Nuclear Physics A, 196, 433-451, 1972. 
+ 
+
+--- PAGE BREAK ---
+53 
+ 
+ 
+ 
+[81] 
+Soloviev, V.G., Nesterenko, V.O., Bastrukov, S.I., On vibrational states in 
+deformed odd-A nuclei. Zeitschrift für Physik A Hadrons and Nuclei, 309, 353-
+361, 1983. 
+ 
+[82] 
+Gareev, F.A., Ivanova, S.P., Malov, L.A., Soloviev, V.G., Single-particle 
+energies and wave functions for the saxon-woods potential and the levels of 
+odd-A nuclei in the actinide region. Nuclear Physics A, 171, 134-164, 1971. 
+ 
+[83] 
+Soloviev, V.G., Theory of complex nuclei. New York: Pergamon Press, 1976. 
+ 
+[84] 
+Gorbachev, B.I., Levon, A., Nemets, O.F., Fedotkin, S.N., Stepanenko, V.A., 
+Magnetic moments of isomeric states in 141Pr and 143Pm and paramagnetism of 
+the promethium 
+and praseodymium. 
+Zhurnal 
+Ehksperimental'noj 
+i 
+Teoreticheskoj Fiziki, 87, 3-13, 1984. 
+ 
+[85] 
+Levon, A., Fedotkin, S.N., Vdovin, A., Magnetic moments of odd spherical 
+nuclei. Soviet Journal of Nuclear Physics, 43, 912-917, 1986. 
+ 
+[86] 
+Ponomarev, V.Y., Safarov, R.R., The contribution of "quasiparticleÄphonon" 
+components into magnetic moments of lowlying states in odd spherical nuclei. 
+P4, 88-146, 1988. 
+ 
+[87] 
+Vdovin, A., Safarov, R.R., Galinskij, E.M., Pauli principle and magnetic 
+moments of odd spherical nuclei. P4, 88-170, 1988. 
+ 
+[88] 
+Soloviev, V.G., Theory of atomic nuclei: Quasiparticles and phonons. Institute 
+of Physics Publishing Bristol and Philadelphia, 1992. 
+ 
+[89] 
+Zhao, E., Recent progress in theoretical studies of nuclear magnetic moments. 
+Chinese Science Bulletin, 57, 4394-4399, 2012. 
+ 
+[90] 
+De Boer, J., Rogers, J.D., Concerning the magnetic properties of deformed 
+nuclei in the region 153£A£187. Physics Letters, 3, 304-306, 1963. 
+ 
+[91] 
+Bochnacki, Z., Ogaza, S., Spin polarization effect and the magnetic moments 
+of odd-mass deformed nuclei. Nuclear Physics, 69, 186-192, 1965. 
+ 
+[92] 
+Bochnacki, Z., Ogaza, S., Spin polarization effect on the fast allowed beta 
+transitions between deformed odd-mass nuclei. Nuclear Physics A, 102, 529-
+533, 1967. 
+ 
+[93] 
+Kuliev, A.A., Pyatov, N.I., Spin polarization effects in odd-mass deformed 
+nuclei. Physics Letters B, 28, 443-445, 1969. 
+ 
+[94] 
+Guliyev, E., Kolektif çekirdek uyarılmaları ve sel g-çekirdek çarpıştırıcıları ile 
+nükleer spektroskopi. Doktora Tezi, Ankara Üniversitesi Fen Bilimleri 
+Enstitüsü Fizik Mühendisliği Ana Bilim Dalı, 2002. 
+ 
+
+--- PAGE BREAK ---
+54 
+ 
+ 
+ 
+[95] 
+Tabar, E., Yakut, H., Kuliev, A.A., Quliyev, H., Hoşgör, G., Magnetic 
+moments and g factors in odd-A Ho isotopes. Chinese physics C, 0-0, 2017. 
+ 
+[96] 
+Raman, S., Nestor, C.W., Tikkanen, P., Transition probability from the ground 
+to the first-excited 2+ state of even–even nuclides. Atomic Data and Nuclear 
+Data Tables, 78, 1-128, 2001. 
+ 
+[97] 
+Bohr, A., Mottelson, B., Nuclear Structure, Vol. 1. Benjamin, New York and 
+Amsterdam, 1969. 
+ 
+[98] 
+Stone, N.J., Table of nuclear magnetic dipole and electric quadrupole 
+moments. Atomic Data and Nuclear Data Tables, 90, 75-176, 2005. 
+ 
+[99] 
+Moller, P., Nix, J.R., Myers, W., Swiatecki, W., Nuclear ground-state masses 
+and deformations. Atomic data and nuclear data tables, 59, 185-381, 1995. 
+ 
+[100] Yakut, H., Kuliev, A., Guliyev, E., Investigations of the gK‐factors in the 
+175,177,179Hf Isotopes. AIP, AIP Conference Proceedings, 1072, 258-261, 2008. 
+ 
+[101] Hoşgör, G., Yakut, H., Tabar, E., Spin polarization effects on magnetic dipole 
+moment of 153,155Eu. AIP Conference Proceedings, 1815, 060011, 2017. 
+ 
+[102] Evans, L., Sandars, P.G.H., Woodgate, G.K., Relativistic effects in many 
+electron hyperfine structure III. Relativistic dipole and quadrupole interaction 
+in europium and remeasurement of the nuclear magnetic dipole moments of 
+151Eu and 153Eu. Proceedings of the Royal Society of London. Series A. 
+Mathematical and Physical Sciences, 289, 114-121, 1965. 
+ 
+[103] Ertuğral, F., Guliyev, E., Kuliev, A.A., Yıldırım, Z., Fine structure of the dipole 
+excitations of the even-even 160Gd nucleus in the spectroscopic region. Open 
+Physics, 7, 731-737, 2009. 
+ 
+[104] Guliyev, E., Kuliev, A.A., Ertuğral, F., Low-lying magnetic and electric dipole 
+strength distribution in the 176Hf nucleus. The European Physical Journal A, 
+39, 323-333, 2009. 
+ 
+[105] Yıldırım, Z., Deforme çekirdeklerde makas mod seviyelerinin beta bozunum 
+özelliklerinin incelenmesi. Doktora Tezi, Sakarya Üniversitesi Fen Bilimleri 
+Enstitüsü, 2009. 
+ 
+[106] Guliyev, E., Kuliev, A.A., Ertuğral, F., Systematic investigation of the low-
+energy dipole excitations in 176,178,180Hf within rotational, translational and 
+Galilean invariant quasiparticle RPA. Nuclear Physics A, 915, 78-89, 2013. 
+ 
+[107] Zenginerler, Z., Guliyev, E., Kuliev, A.A., Yakut, H., Soluk, G., Systematic 
+investigation of the low-lying dipole excitations in even-even 124-136Ba 
+isotopes. European Physical Journal A, 49, 1-7, 2013. 
+ 
+
+--- PAGE BREAK ---
+ 
+ 
+ 
+ 
+ 
+EKLER 
+ 
+ 
+EK A: 151-159Eu çekirdeklerinin 4-12 MeV enerji aralığında seviye yapıları 
+ 
+Tablo A.1. 151-159Eu çekirdeğinde 2-12 MeV enerji aralığındaki B(M1↑) ≥0.1 μN
+2  olan Kπ=3/2+ ve Kπ=7/2+ uyarılma 
+seviyelerinin RI-QPNM ile hesaplanan Ej  enerjileri, tek kuaziparçacık (NKςv
+j
+), kuaziparçacıkfonon 
+karışım genlikleri (Gj,iμ
+Kςυ), kuaziparçacıkfonon yapıları ([NnzΛΣ]⊗Qi). 
+ 
+İzotop 
+j
+E
+(
+)
+MeV  
+(
+1
+)
+B M 
+2
+(
+)
+N
+
+ 
+K  
+q
+j
+K
+N
+ 
+,
+K v
+j i
+G
+
+ 
+Seviye Yapısı 
+z
+i
+Nn
+Q
+
+
+
+
+ 
+151Eu 
+11.554 
+0.207 
+3/2+ 
+0.019 
+0.999 
+
+
+
+
+213
+%0.04 413
++%97.5 413
+Q
+
+
+ 
+11.640 
+0.120 
+7/2+ 
+0.047 
+0.998 
+
+
+
+
+
+
+
+
+216
+213
+215
+%0.23 413
++%73.22 413
++
+%12.62 413
+%6.65 413
+Q
+Q
+Q
+
+
+
+
+
+ 
+11.652 
+0.427 
+7/2+ 
+0.092 
+0.995 
+
+
+
+
+
+
+
+
+213
+216
+211
+%0.85 413
++%36.72 413
++
+%26.29 413
+%11.66 413
+Q
+Q
+Q
+
+
+
+
+
+ 
+12.114 
+0.274 
+7/2+ 
+0.071 
+0.997 
+
+
+
+
+
+
+
+
+228
+229
+225
+%0.51 413
++%88.55 413
++
+%2.62 413
+%2.26 413
+Q
+Q
+Q
+
+
+
+
+
+ 
+153Eu 
+10.963 
+0.103 
+3/2+ 
+0.007 
+0.999 
+
+
+198
+%99.99 413
+Q
+
+ 
+10.970 
+0.138 
+7/2+ 
+0.028 
+0.996 
+
+
+
+
+
+
+198
+199
+%0.08 413
++%92.90 413
++
++%6.71 413
+Q
+Q
+
+
+
+ 
+11.549 
+0.126 
+3/2+ 
+0.003 
+0.999 
+
+
+
+
+216
+48
+%51.1 413
+%48.9 422
+Q
+Q
+
+
+
+ 
+11.551 
+0.116 
+3/2+ 
+0.013 
+0.999 
+
+
+
+
+
+
+48
+216
+%0.02 413
+%51 422
+%48.8 413
+Q
+Q
+
+
+
+
+
+ 
+11.565 
+0.255 
+7/2+ 
+0.038 
+0.993 
+
+
+
+
+
+
+216
+217
+%0.15 413
++%76.88 413
++
++%18.65 413
+Q
+Q
+
+
+
+ 
+11.585 
+0.287 
+7/2+ 
+0.039 
+0.992 
+
+
+
+
+
+
+217
+216
+%0.15 413
++%80.55 413
++
++%16.71 413
+Q
+Q
+
+
+
+ 
+12.087 
+0.120 
+7/2+ 
+0.023 
+0.997 
+
+
+
+
+231
+%0.06 413
++%98.63 413
+Q
+
+
+ 
+155Eu 
+4.386 
+0.169 
+7/2+ 
+0.006 
+0.999 
+
+
+21
+%99.99 413
+Q
+
+ 
+4.623 
+0.139 
+7/2+ 
+0.010 
+0.999 
+
+
+23
+%99.99 413
+Q
+
+ 
+11.067 
+0.103 
+3/2+ 
+0.005 
+0.999 
+
+
+203
+%99.99 413
+Q
+
+ 
+11.070 
+0.148 
+7/2+ 
+0.022 
+0.997 
+
+
+
+
+203
+207
+%99.36 413
+%0.34 413
+Q
+Q
+
+
+
+ 
+11.132 
+0.145 
+7/2+ 
+0.019 
+0.998 
+
+
+
+
+
+
+207
+203
+%0.04 413
+%99.44 413
+%0.32 413
+Q
+Q
+
+
+
+
+
+ 
+11.753 
+0.207 
+3/2+ 
+0.008 
+0.999 
+
+
+
+
+226
+52
+%96.3 413
+%3.6 422
+Q
+Q
+
+
+
+ 
+11.801 
+0.111 
+7/2+ 
+0.022 
+0.997 
+
+
+
+
+228
+226
+%96.76 413
+%2.13 413
+Q
+Q
+
+
+
+ 
+11.962 
+0.120 
+3/2+ 
+0.007 
+0.999 
+
+
+233
+%99.99 413
+Q
+
+ 
+11.970 
+0.258 
+7/2+ 
+0.032 
+0.995 
+
+
+
+
+233
+%0.11 413
+%98.83 413
+Q
+
+
+ 
+ 
+ 
+
+--- PAGE BREAK ---
+56 
+ 
+ 
+ 
+Tablo A.1. (Devamı). 
+ 
+İzotop 
+j
+E
+(
+)
+MeV  
+(
+1
+)
+B M 
+2
+(
+)
+N
+
+ 
+K  
+q
+j
+K
+N
+ 
+,
+K v
+j i
+G
+
+ 
+Seviye Yapısı 
+z
+i
+Nn
+Q
+
+
+
+
+ 
+157Eu 
+10.574 
+0.110 
+3/2+ 
+0.012 
+0.999 
+
+
+199
+%99.99 413
+Q
+
+ 
+10.586 
+0.100 
+7/2+ 
+0.035 
+0.994 
+
+
+
+
+
+
+
+
+199
+201
+200
+%0.12 413
++%94.81 413
++%2.33 413
++%1.88 413
+Q
+Q
+Q
+
+
+
+
+
+ 
+10.841 
+0.120 
+3/2+ 
+0.011 
+0.999 
+
+
+208
+%99.99 413
+Q
+
+ 
+10.854 
+0.164 
+7/2+ 
+0.040 
+0.999 
+
+
+
+
+208
+%0.17 413
++%98.10 413
+Q
+
+
+ 
+11.465 
+0.135 
+3/2+ 
+0.012 
+0.999 
+
+
+
+
+223
+222
+%81.2 413
+%16.7 413
+Q
+Q
+
+
+
+ 
+11.478 
+0.124 
+3/2+ 
+0.011 
+0.999 
+
+
+
+
+224
+%0.01 413
++%98.2 413
+Q
+
+
+ 
+11.500 
+0.210 
+7/2+ 
+0.046 
+0.998 
+
+
+
+
+
+
+
+
+224
+222
+227
+%0.22 413
++%42.98 413
++%17.28 413
++%6.63 413
+Q
+Q
+Q
+
+
+
+
+
+ 
+11.565 
+0.112 
+3/2+ 
+0.010 
+0.999 
+
+
+227
+%99.8 413
+Q
+
+ 
+11.577 
+0.130 
+7/2+ 
+0.034 
+0.998 
+
+
+
+
+
+
+
+
+227
+231
+228
+%0.12 413
++%86.74 413
++%5.13 413
++%1.59 413
+Q
+Q
+Q
+
+
+
+
+
+ 
+11.721 
+0.653 
+3/2+ 
+0.026 
+0.999 
+
+
+
+
+
+
+231
+57
+%0.07 413
++%89.1 413
++%10.1 422
+Q
+Q
+
+
+
+
+ 
+11.826 
+0.797 
+7/2+ 
+0.084 
+0.996 
+
+
+
+
+
+
+
+
+231
+234
+232
+%0.71 413
++%44.62 413
++%34.03 413
++%11.84 413
+Q
+Q
+Q
+
+
+
+
+
+ 
+11.875 
+0.101 
+3/2+ 
+0.010 
+0.999 
+
+
+234
+%99.99 413
+Q
+
+ 
+11.924 
+1.172 
+7/2+ 
+0.102 
+0.994 
+
+
+
+
+
+
+
+
+
+
+234
+231
+235
+236
+%1.05 413
++%47.5 413
++%18.93 413
++%12.56 413
++%11.70 413
+Q
+Q
+Q
+Q
+
+
+
+
+
+
+
+ 
+11.963 
+0.310 
+7/2+ 
+0.053 
+0.998 
+
+
+
+
+
+
+
+
+236
+237
+231
+%0.29 413
++%78.62 413
++%10.09 413
++%3.75 413
+Q
+Q
+Q
+
+
+
+
+
+ 
+159Eu 
+4.234 
+0.135 
+7/2+ 
+0.011 
+0.999 
+
+
+23
+%99.95 413
+Q
+
+ 
+11.679 
+0.112 
+7/2+ 
+0.042 
+0.999 
+
+
+
+
+
+
+
+
+225
+227
+223
+%0.18 413
++%84.78 413
++%6.94 413
++%3.48 413
+Q
+Q
+Q
+
+
+
+
+
+ 
+11.812 
+0.101 
+3/2+ 
+0.022 
+0.999 
+
+
+
+
+
+
+227
+228
+%0.05 413
++%97.0 413
++%2.7 413
+Q
+Q
+
+
+
+
+ 
+11.812 
+0.235 
+3/2+ 
+0.022 
+0.999 
+
+
+
+
+
+
+227
+228
+%0.05 413
++%97.0 413
++%2.7 413
+Q
+Q
+
+
+
+
+ 
+11.934 
+0.622 
+7/2+ 
+0.106 
+0.994 
+
+
+
+
+
+
+
+
+227
+232
+233
+%1.14 413
++%43.42 413
++%12.39 413
++%11.90 413
+Q
+Q
+Q
+
+
+
+
+
+ 
+12.025 
+0.298 
+7/2+ 
+0.077 
+0.997 
+
+
+
+
+
+
+233
+227
+%0.6 413
++%86.38 413
++%7.75 413
+Q
+Q
+
+
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- PAGE BREAK ---
+57 
+ 
+ 
+ 
+EK B: 151-161Gd çekirdeklerinin 4-12 MeV enerji aralığında seviye yapıları 
+ 
+Tablo B.1. 151-161Gd çekirdeklerinde 2-12 MeV enerji aralığındaki B(M1↑) ≥0.1 μN
+2  olan K0-1 ve K0+1 uyarılma 
+seviyelerinin RI-QPNM ile hesaplanan Ej  enerjileri, tek kuaziparçacık (NKςv
+j
+), kuaziparçacıkfonon 
+karışım genlikleri (Gj,iμ
+Kςυ), kuaziparçacıkfonon yapıları ([NnzΛΣ]⊗Qi). 
+ 
+İzotop 
+j
+E
+(
+)
+MeV  
+(
+1
+)
+B M 
+2
+(
+)
+N
+
+ 
+K  
+q
+j
+K
+N
+ 
+,
+K v
+j i
+G
+
+ 
+Seviye Yapısı 
+z
+i
+Nn
+Q
+
+
+
+
+ 
+151Gd 
+4.049 
+0.126 
+5/2- 
+0.003 
+0.999 
+
+
+21
+%99.99 514
+Q
+
+ 
+4.049 
+0.190 
+9/2- 
+0.002 
+0.999 
+
+
+21
+%99.99 514
+Q
+
+ 
+4.114 
+0.162 
+9/2- 
+0.002 
+0.999 
+
+
+22
+%99.99 514
+Q
+
+ 
+4.114 
+0.108 
+5/2- 
+0.005 
+0.999 
+
+
+22
+%99.99 514
+Q
+
+ 
+4.220 
+0.136 
+5/2- 
+0.001 
+0.999 
+
+
+23
+%99.99 514
+Q
+
+ 
+4.220 
+0.203 
+9/2- 
+0.001 
+0.999 
+
+
+23
+%100 514
+Q
+
+ 
+4.221 
+0.139 
+5/2- 
+0.010 
+0.999 
+
+
+
+
+23
+%0.01 514
+%99.99 514
+Q
+
+
+ 
+8.426 
+0.112 
+9/2- 
+0.003 
+0.999 
+
+
+108
+%99.98 514
+Q
+
+ 
+9.781 
+0.120 
+9/2- 
+0.003 
+0.999 
+
+
+155
+%99.98 514
+Q
+
+ 
+9.817 
+0.136 
+5/2- 
+0.002 
+0.999 
+
+
+156
+%99.99 514
+Q
+
+ 
+9.817 
+0.318 
+5/2- 
+0.002 
+0.999 
+
+
+156
+%99.99 514
+Q
+
+ 
+9.818 
+0.480 
+9/2- 
+0.007 
+0.999 
+
+
+
+
+156
+%0.01 514
+%99.73 514
+Q
+
+
+ 
+10.451 
+0.148 
+5/2- 
+0.002 
+0.999 
+
+
+172
+%99.99 514
+Q
+
+ 
+10.451 
+0.223 
+9/2- 
+0.003 
+0.999 
+
+
+172
+%99.99 514
+Q
+
+ 
+10.675 
+0.106 
+9/2- 
+0.002 
+0.999 
+
+
+179
+%99.99 514
+Q
+
+ 
+153Gd 
+10.890 
+0.244 
+5/2- 
+0.012 
+0.999 
+
+
+
+
+
+
+185
+186
+%0.02 512
+%89.98 521
++%9.45 521
+Q
+Q
+
+
+
+
+ 
+10.894 
+0.125 
+1/2- 
+0.016 
+0.999 
+
+
+
+
+
+
+185
+186
+187
+%47.10 521
+%47.30 521
+%4.10 521
+Q
+Q
+Q
+
+
+
+
+
+
+ 
+11.278 
+0.194 
+5/2- 
+0.012 
+0.999 
+
+
+
+
+196
+%0.02 512
+%99.92 521
+Q
+
+
+ 
+11.280 
+0.130 
+1/2- 
+0.013 
+0.999 
+
+
+
+
+196
+%0.02 512
+%99.30 521
+Q
+
+
+ 
+11.677 
+0.128 
+5/2- 
+0.016 
+0.999 
+
+
+
+
+
+
+208
+116
+%0.03 512
+%95.84 521
+%3.77 512
+Q
+Q
+
+
+
+
+
+ 
+11.696 
+0.100 
+1/2- 
+0.033 
+0.994 
+
+
+
+
+
+
+
+
+208
+211
+210
+%0.11 521
+%86.0 521
+%4.60 541
+%1.40 541
+Q
+Q
+Q
+
+
+
+
+
+
+
+ 
+155Gd 
+9.728 
+0.142 
+5/2- 
+0.005 
+0.999 
+
+
+143
+%99.91 521
+Q
+
+ 
+10.099 
+0.113 
+5/2- 
+0.004 
+0.999 
+
+
+
+
+156
+158
+%99.79 521
+%0.13 532
+Q
+Q
+
+
+
+ 
+10.477 
+0.292 
+5/2- 
+0.008 
+0.999 
+
+
+
+
+
+
+170
+170
+%0.01 523
+%99.61 521
+%0.26 532
+Q
+Q
+
+
+
+
+
+ 
+10.478 
+0.184 
+1/2- 
+0.014 
+0.999 
+
+
+
+
+
+
+170
+170
+%0.02 521
+%95.6 521
++%3.4 521
+Q
+Q
+
+
+
+
+ 
+10.694 
+0.127 
+5/2- 
+0.004 
+0.999 
+
+
+175
+%99.99 521
+Q
+
+ 
+11.211 
+0.101 
+1/2- 
+0.005 
+0.999 
+
+
+
+
+189
+189
+%91.8 521
+%8.1 521
+Q
+Q
+
+
+
+ 
+11.211 
+0.163 
+5/2- 
+0.005 
+0.999 
+
+
+189
+%99.95 521
+Q
+
+ 
+ 
+ 
+ 
+
+--- PAGE BREAK ---
+58 
+ 
+ 
+ 
+Tablo B.1. (Devamı) 
+ 
+İzotop 
+j
+E
+(
+)
+MeV  
+(
+1
+)
+B M 
+2
+(
+)
+N
+
+ 
+K  
+q
+j
+K
+N
+ 
+,
+K v
+j i
+G
+
+ 
+Seviye Yapısı 
+z
+i
+Nn
+Q
+
+
+
+
+ 
+157Gd 
+6.673 
+0.241 
+5/2- 
+0.001 
+0.999 
+
+
+66
+%99.98 521
+Q
+
+ 
+6.674 
+0.161 
+1/2- 
+0.002 
+0.999 
+
+
+66
+99.9 521
+Q
+
+ 
+7.183 
+0.118 
+5/2- 
+0.001 
+0.999 
+
+
+80
+%99.99 521
+Q
+
+ 
+8.233 
+0.149 
+1/2- 
+0.005 
+0.999 
+
+
+112
+%99.9 521
+Q
+
+ 
+8.233 
+0.222 
+5/2- 
+0.005 
+0.999 
+
+
+112
+%99.86 521
+Q
+
+ 
+8.923 
+0.131 
+5/2- 
+0.003 
+0.999 
+
+
+135
+%99.98 521
+Q
+
+ 
+9.366 
+0.148 
+1/2- 
+0.005 
+0.999 
+
+
+152
+%99.7 521
+Q
+
+ 
+9.366 
+0.210 
+5/2- 
+0.006 
+0.999 
+
+
+
+
+
+
+152
+122
+120
+%92.81 521
+%6.93 532
+%0.13 523
+Q
+Q
+Q
+
+
+
+
+
+
+ 
+9.408 
+0.747 
+5/2- 
+0.004 
+0.999 
+
+
+
+
+153
+48
+%99.73 521
+%0.12 512
+Q
+Q
+
+
+
+ 
+9.409 
+0.216 
+1/2- 
+0.012 
+0.999 
+
+
+
+
+153
+%0.02 521
+%99.0 521
+Q
+
+
+ 
+9.409 
+0.504 
+1/2- 
+0.012 
+0.999 
+
+
+
+
+153
+%0.02 521
+%99.0 521
+Q
+
+
+ 
+9.538 
+0.156 
+1/2- 
+0.005 
+0.999 
+
+
+158
+%99.8 521
+Q
+
+ 
+9.538 
+0.227 
+5/2- 
+0.004 
+0.999 
+
+
+
+
+158
+51
+%99.7 521
+%0.27 512
+Q
+Q
+
+
+
+ 
+9.503 
+0.126 
+5/2- 
+0.001 
+0.999 
+
+
+156
+%99.98 521
+Q
+
+ 
+10.132 
+0.112 
+5/2- 
+0.002 
+0.999 
+
+
+173
+%99.98 521
+Q
+
+ 
+10.429 
+0.129 
+5/2- 
+0.001 
+0.999 
+
+
+187
+%99.95 521
+Q
+
+ 
+159Gd 
+4.191 
+0.335 
+5/2- 
+0.024 
+0.997 
+
+
+
+
+17
+%0.06 532
+%99.92 521
+Q
+
+
+ 
+4.192 
+0.214 
+1/2- 
+0.001 
+0.999 
+
+
+17
+%99.99 521
+Q
+
+ 
+4.651 
+0.163 
+1/2- 
+0.001 
+0.999 
+
+
+21
+%99.99 521
+Q
+
+ 
+4.651 
+0.250 
+5/2- 
+0.018 
+0.998 
+
+
+
+
+
+
+21
+10
+%0.03 532
+%99.66 521
+%0.29 532
+Q
+Q
+
+
+
+
+
+ 
+5.236 
+0.121 
+1/2- 
+0.001 
+0.999 
+
+
+34
+%99.99 521
+Q
+
+ 
+5.236 
+0.186 
+5/2- 
+0.024 
+0.997 
+
+
+
+
+34
+%0.06 532
+%99.91 521
+Q
+
+
+ 
+6.025 
+0.141 
+1/2- 
+0.001 
+0.999 
+
+
+47
+%99.99 521
+Q
+
+ 
+6.025 
+0.209 
+5/2- 
+0.004 
+0.999 
+
+
+47
+%99.99 521
+Q
+
+ 
+6.436 
+0.104 
+1/2- 
+0.003 
+0.999 
+
+
+56
+%99.99 521
+Q
+
+ 
+6.437 
+0.174 
+5/2- 
+0.038 
+0.993 
+
+
+
+
+56
+%0.15 532
+%99.65 521
+Q
+
+
+ 
+6.979 
+0.595 
+1/2- 
+0.002 
+0.999 
+
+
+72
+%99.99 521
+Q
+
+ 
+6.979 
+0.873 
+5/2- 
+0.016 
+0.999 
+
+
+
+
+72
+%0.03 532
+%99.95 521
+Q
+
+
+ 
+7.109 
+0.275 
+1/2- 
+0.005 
+0.999 
+
+
+75
+%99.99 521
+Q
+
+ 
+7.109 
+0.414 
+5/2- 
+0.013 
+0.999 
+
+
+
+
+75
+%0.02 532
+%99.97 521
+Q
+
+
+ 
+7.255 
+0.180 
+1/2- 
+0.002 
+0.999 
+
+
+78
+%99.99 521
+Q
+
+ 
+7.255 
+0.266 
+5/2- 
+0.003 
+0.999 
+
+
+78
+%99.99 521
+Q
+
+ 
+8.088 
+0.160 
+1/2- 
+0.003 
+0.999 
+
+
+104
+%99.8 521
+Q
+
+ 
+8.089 
+0.272 
+5/2- 
+0.012 
+0.999 
+
+
+
+
+
+
+104
+103
+%0.02 532
+%97.82 521
+%2.15 521
+Q
+Q
+
+
+
+
+
+ 
+ 
+ 
+ 
+
+--- PAGE BREAK ---
+59 
+ 
+ 
+ 
+Tablo B.1. (Devamı) 
+ 
+İzotop 
+j
+E
+(
+)
+MeV  
+(
+1
+)
+B M 
+2
+(
+)
+N
+
+ 
+K  
+q
+j
+K
+N
+ 
+,
+K v
+j i
+G
+
+ 
+Seviye Yapısı 
+z
+i
+Nn
+Q
+
+
+
+
+ 
+159Gd 
+8.222 
+0.140 
+5/2- 
+0.002 
+0.999 
+
+
+107
+%99.99 521
+Q
+
+ 
+8.252 
+0.114 
+1/2- 
+0.006 
+0.999 
+
+
+
+
+70
+109
+%69.0 532
++%30.9 521
+Q
+Q
+
+
+ 
+8.252 
+0.250 
+1/2- 
+0.002 
+0.999 
+
+
+
+
+109
+70
+%69.5 521
++%30.5 532
+Q
+Q
+
+
+ 
+8.252 
+0.539 
+5/2- 
+0.012 
+0.999 
+
+
+
+
+
+
+109
+70
+%0.02 532
+%97.96 521
+%1.95 532
+Q
+Q
+
+
+
+
+
+ 
+8.370 
+0.103 
+5/2- 
+0.012 
+0.999 
+
+
+
+
+115
+%0.02 532
+%99.94 521
+Q
+
+
+ 
+8.449 
+0.106 
+5/2- 
+0.002 
+0.999 
+
+
+118
+%99.99 521
+Q
+
+ 
+8.560 
+0.488 
+1/2- 
+0.004 
+0.999 
+
+
+123
+%99.99 521
+Q
+
+ 
+8.560 
+0.733 
+5/2- 
+0.006 
+0.999 
+
+
+123
+%99.98 521
+Q
+
+ 
+8.583 
+0.271 
+1/2- 
+0.003 
+0.999 
+
+
+126
+%99.99 521
+Q
+
+ 
+8.583 
+0.400 
+5/2- 
+0.003 
+0.999 
+
+
+126
+%99.99 521
+Q
+
+ 
+8.900 
+0.195 
+1/2- 
+0.003 
+0.999 
+
+
+140
+%99.99 521
+Q
+
+ 
+8.900 
+0.292 
+5/2- 
+0.004 
+0.999 
+
+
+140
+%99.95 521
+Q
+
+ 
+161Gd 
+4.162 
+0.290 
+7/2- 
+0.002 
+0.999 
+
+
+17
+%99.99 523
+Q
+
+ 
+4.734 
+0.182 
+3/2- 
+0.006 
+0.999 
+
+
+25
+%99.90 523
+Q
+
+ 
+4.735 
+0.276 
+7/2- 
+0.012 
+0.998 
+
+
+
+
+25
+%1.02 514
+%99.97 523
+Q
+
+
+ 
+4.885 
+0.114 
+7/2- 
+0.003 
+0.999 
+
+
+27
+%99.99 523
+Q
+
+ 
+10.074 
+0.101 
+3/2- 
+0.001 
+0.999 
+
+
+174
+%99.90 523
+Q
+
+ 
+10.075 
+0.141 
+7/2- 
+0.013 
+0.998 
+
+
+
+
+174
+%0.02 514
+%99.66 523
+Q
+
+
+ 
+10.107 
+0.184 
+3/2- 
+0.002 
+0.999 
+
+
+175
+%99.90 523
+Q
+
+ 
+10.108 
+0.293 
+7/2- 
+0.010 
+0.998 
+
+
+
+
+175
+%1.01 514
+%99.79 523
+Q
+
+
+ 
+10.488 
+0.112 
+7/2- 
+0.002 
+0.999 
+
+
+190
+%99.99 523
+Q
+
+ 
+10.588 
+0.115 
+3/2- 
+0.008 
+0.999 
+
+
+191
+%99.90 523
+Q
+
+ 
+10.588 
+0.171 
+7/2- 
+0.005 
+0.999 
+
+
+191
+%99.99 523
+Q
+
+ 
+10.873 
+0.125 
+3/2- 
+0.003 
+0.999 
+
+
+
+
+203
+171
+%98.2 523
+%1.8 512
+Q
+Q
+
+
+
+ 
+10.873 
+0.191 
+7/2- 
+0.001 
+0.999 
+
+
+203
+%99.98 523
+Q
+
+ 
+10.904 
+0.146 
+3/2- 
+0.003 
+0.999 
+
+
+204
+%99.90 523
+Q
+
+ 
+10.904 
+0.218 
+7/2- 
+0.003 
+0.999 
+
+
+204
+%99.99 523
+Q
+
+ 
+ 
+ 
+
+--- PAGE BREAK ---
+ 
+ 
+ 
+ 
+ 
+ÖZGEÇMİŞ 
+ 
+ 
+Gamze Hoşgör, 08.08.1990’da Sakarya’da doğdu. İlkokulu Ahmet Akkoç İlköğretim 
+Okulu’nda, ortaokulu Dr. Nuri Bayar İlköğretim Okulu’nda, lise eğitimini ise Anadolu 
+Kız Meslek Lisesi’nde tamamladı. 2010 yılında başladığı Gazi Üniversitesi Fizik 
+Bölümü’nü 2015 yılında bitirdi. Aynı yıl içerisinde Sakarya Üniversitesi Fen Bilimleri 
+Enstitüsü Fizik Bölümünde yüksek lisans eğitimine başladı. Halen aynı bölümde 
+yüksek lisans eğitimini sürdürmektedir. 
+ 
+ 
+
+--- PAGE BREAK ---

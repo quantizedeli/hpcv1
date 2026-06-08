@@ -1,0 +1,506 @@
+% =============================================================================
+% KISALTMALAR LİSTESİ — Nükleer Fizik Makine Öğrenmesi Pipeline
+% Sakarya Üniversitesi Yüksek Lisans Tezi
+% Otomatik olarak kaynak koddan türetilmiştir (nucdatav2-truba, 2026-06-07)
+% =============================================================================
+%
+% KULLANIM:
+%   Ana .tex dosyanıza \input{kisaltmalar-listesi} ile ekleyin.
+%   utf8 kodlaması varsayılmıştır: \usepackage[utf8]{inputenc}
+%
+% İKİ VERSİYON:
+%   (A) longtable tabanlı — kategorili, tam açıklamalı (tez ana metni için)
+%   (B) acronym paketi tabanlı — metin içi \ac{} kullanımı için
+%
+% =============================================================================
+
+% =============================================================================
+% VERSİYON (A): longtable tabanlı, kategorili kısaltmalar listesi
+% \usepackage{longtable}, \usepackage{booktabs} gerektirir
+% =============================================================================
+
+\section*{Kısaltmalar}
+\addcontentsline{toc}{section}{Kısaltmalar}
+
+% -----------------------------------------------------------------------------
+% A.1 — Fiziksel Büyüklükler ve Hedef Değişkenler
+% -----------------------------------------------------------------------------
+\subsection*{Fiziksel Büyüklükler ve Hedef Değişkenler}
+
+\begin{longtable}{p{2.5cm} p{10cm}}
+\toprule
+\textbf{Kısaltma} & \textbf{Açıklama} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+A      & Kütle numarası (nükleon sayısı = proton + nötron) \\
+Z      & Proton sayısı (atom numarası) \\
+N      & Nötron sayısı \\
+MM     & Manyetik moment (\textit{magnetic moment}); temel hedef değişken \\
+QM     & Kuadrupol moment (\textit{quadrupole moment}); temel hedef değişken \\
+B2E    & $\beta_2$ (Beta-2) deformasyon parametresi, tahmini
+         (\texttt{Beta\_2\_estimated}); kuadrupol bozunmayı karakterize eder \\
+Beta\_2 & $\beta_2$ deformasyon parametresi; B2E ile eşdeğer kullanım
+          bağlama göre değişir \\
+MM\_QM & Çoklu hedef: manyetik moment ve kuadrupol momentun aynı anda
+          tahmin edildiği ortak hedef seti \\
+SPIN   & Çekirdeğin toplam açısal momentumu (spin), $I$ veya $J$;
+         feature kodu: \texttt{S} \\
+PAR    & Parite ($+1$ veya $-1$); feature kodu: \texttt{PAR} \\
+BE     & Bağlanma enerjisi (\textit{binding energy}), MeV \\
+BE/A   & Nükleon başına bağlanma enerjisi (\texttt{BE\_per\_A}); feature kodu: \texttt{BEPA} \\
+BE\_total & Toplam bağlanma enerjisi (\texttt{BE\_total}); feature kodu: \texttt{BET} \\
+BE\_asym  & Asimetri bağlanma enerjisi (\texttt{BE\_asymmetry}); feature kodu: \texttt{BEA} \\
+BE\_pair  & Çiftleşme enerjisi (\texttt{BE\_pairing}); feature kodu: \texttt{BEP} \\
+$S_n$  & Nötron ayrışma enerjisi tahmini (\texttt{S\_n\_approx}); feature kodu: \texttt{SN} \\
+$S_p$  & Proton ayrışma enerjisi tahmini (\texttt{S\_p\_approx}); feature kodu: \texttt{SP} \\
+
+\end{longtable}
+
+% -----------------------------------------------------------------------------
+% A.2 — Kabuk Modeli ve Fizik Feature Kısaltmaları
+% (feature_combination_manager.py: FEATURE_ABBREV sözlüğünden doğrulanmıştır)
+% -----------------------------------------------------------------------------
+\subsection*{Kabuk Modeli ve Fizik Tabanlı Feature Kısaltmaları}
+
+\begin{longtable}{p{2.5cm} p{10cm}}
+\toprule
+\textbf{Kısaltma} & \textbf{Açıklama} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+MC (feature) & Büyü karakteri (\textit{magic character}): kabuğun büyü sayılarına
+               yakınlığını $[0,1]$ aralığında kodlayan skor
+               (\texttt{magic\_character}). \textbf{Not:} MC kısaltması bu
+               bağlamda Monte Carlo ile karıştırılmamalıdır; bkz. Tablo A.5. \\
+ZMD    & Z büyü sayısı uzaklığı — proton sayısının en yakın büyü sayısına
+          uzaklığı (\texttt{Z\_magic\_dist}); feature kodu: \texttt{ZMD} \\
+NMD    & N büyü sayısı uzaklığı — nötron sayısının en yakın büyü sayısına
+          uzaklığı (\texttt{N\_magic\_dist}); feature kodu: \texttt{NMD} \\
+ZV     & Valans proton sayısı (\texttt{Z\_valence}); feature kodu: \texttt{ZV} \\
+NV     & Valans nötron sayısı (\texttt{N\_valence}); feature kodu: \texttt{NV} \\
+Nn     & Ham valans nötron sayısı (\texttt{aaa2.txt} ham sütun, \texttt{Nn});
+          feature kodu: \texttt{NN} \\
+Np     & Ham valans proton sayısı (\texttt{aaa2.txt} ham sütun, \texttt{Np});
+          feature kodu: \texttt{NP} \\
+ZSG    & Proton kabuk boşluk enerjisi (\textit{proton shell gap energy}), MeV
+          (\texttt{Z\_shell\_gap}); feature kodu: \texttt{ZSG} \\
+NSG    & Nötron kabuk boşluk enerjisi (\textit{neutron shell gap energy}), MeV
+          (\texttt{N\_shell\_gap}); feature kodu: \texttt{NSG} \\
+SPHI   & Küresellik indeksi (\textit{spherical index}), $[0,1]$
+          (\texttt{spherical\_index}); feature kodu: \texttt{SPHI} \\
+CP     & İçsel kuadrupol moment (\textit{intrinsic quadrupole}, $Q_0$)
+          (\texttt{Q0\_intrinsic}); feature kodu: \texttt{CP} \\
+PF     & P-faktörü — parite etkisini kodlayan türetilmiş büyüklük
+          (\texttt{P\_FACTOR}); feature kodu: \texttt{PF} \\
+BEPA   & Nükleon başına bağlanma enerjisi (\texttt{BE\_per\_A});
+          feature kodu: \texttt{BEPA} \\
+
+\end{longtable}
+
+% -----------------------------------------------------------------------------
+% A.3 — Feature-Set (Girdi Kombinasyonu) Kısaltmaları
+% (feature_combination_manager.py: FEATURE_SETS sözlüğünden doğrulanmıştır)
+% Adlandırma kuralı: kısaltmaların birleşimi (örn. AZS = A + Z + SPIN)
+% -----------------------------------------------------------------------------
+\subsection*{Feature-Set Kısaltmaları (Girdi Kombinasyonları)}
+
+\begin{longtable}{p{3cm} p{9.5cm}}
+\toprule
+\textbf{Feature-Set Kodu} & \textbf{İçerik ve Amaç} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+% ---- 3-girişli setler ----
+AZN        & A, Z, N — temel nükleer üçlü \\
+AZS        & A, Z, SPIN — çekirdek spini ile temel \\
+AZMC       & A, Z, MC(magic\_character) — kabuk etkisi ile temel \\
+AZBEPA     & A, Z, BE/A — bağlanma enerjisi ile temel \\
+AZB2E      & A, Z, $\beta_2$ — deformasyon ile (QM için kritik) \\
+ASMC       & A, SPIN, MC — MM için spin ve kabuk kombinasyonu \\
+AMCBEPA    & A, MC, BE/A — kabuk ve bağlanma enerjisi \\
+ZB2EMC     & Z, $\beta_2$, MC — QM için önem sırası üst-3 \\
+B2EMCBEA   & $\beta_2$, MC, BE\_asym — deformasyon, kabuk ve asimetri \\
+MCZMNM     & MC, ZMD, NMD — $\beta_2$ tahmini için büyü-uzaklığı üçlüsü \\
+AZVNV      & A, ZV, NV — kütle ve valans nükleonlar \\
+ZMNMBEA    & ZMD, NMD, BE\_asym — büyü uzaklığı ve asimetri \\
+NNPMC      & Nn, Np, MC — ham valans sayıları ve kabuk yapısı \\
+
+% ---- 4-girişli setler ----
+AZNS       & A, Z, N, SPIN — dört temel özellik \\
+AZSMC      & A, Z, SPIN, MC — MM için SHAP üst-4 \\
+AZSBEPA    & A, Z, SPIN, BE/A — çekirdek özellikleri ve bağlanma \\
+AZMCBEPA   & A, Z, MC, BE/A — kabuk ve bağlanma (spin yok) \\
+AZSB2E     & A, Z, SPIN, $\beta_2$ — deformasyon dahil \\
+AZB2EMC    & A, Z, $\beta_2$, MC — QM için 4-girişli kombinasyon \\
+ZB2EMCS    & Z, $\beta_2$, MC, SPIN — QM üst-4 + spin \\
+AZB2EBEA   & A, Z, $\beta_2$, BE\_asym — deformasyon ve asimetri \\
+AZB2EMCS   & A, Z, $\beta_2$, MC, SPIN — QM kapsamlı 5-girişli (bkz. 5-giriş) \\
+MCZMNMZV   & MC, ZMD, NMD, ZV — $\beta_2$ SHAP üst-4 \\
+MCZMNMBEA  & MC, ZMD, NMD, BE\_asym — büyü ve asimetri \\
+AMCZMNM    & A, MC, ZMD, NMD — kütle ve büyü özellikleri \\
+ZVNVZMNM   & ZV, NV, ZMD, NMD — valans ve büyü uzaklığı \\
+AZNNP      & A, Z, Nn, Np — temel + ham valans sayıları \\
+ZNNPMC     & Z, Nn, Np, MC — proton sayısı, valans ve kabuk \\
+
+% ---- 5-girişli setler ----
+AZSMCBEPA  & A, Z, SPIN, MC, BE/A — MM SHAP üst-5 kombinasyonu \\
+AZSMCB2E   & A, Z, SPIN, MC, $\beta_2$ — MM ve deformasyon \\
+AZB2EMCS   & A, Z, $\beta_2$, MC, SPIN — QM kapsamlı \\
+AZB2EMCBEA & A, Z, $\beta_2$, MC, BE\_asym — QM genişletilmiş \\
+MCZMNMZVNV & MC, ZMD, NMD, ZV, NV — $\beta_2$ SHAP üst-5 \\
+AMCZMNMBEA & A, MC, ZMD, NMD, BE\_asym — $\beta_2$ kapsamlı 5-girişli \\
+AZNNPMC    & A, Z, Nn, Np, MC — kapsamlı valans + kabuk \\
+AZSNNNP    & A, Z, SPIN, Nn, Np — spin ve valans konfigürasyonu \\
+
+% ---- Legacy setler ----
+Basic      & [Eski] A, Z, N, SPIN, PAR — temel çekirdek özellikleri (5 girdi) \\
+Extended   & [Eski] 12 fizik özelliği (A,Z,N,SPIN,PAR,BEPA,BEA,BEP,MC,ZMD,NMD,SPHI) \\
+Full       & [Eski] Tüm mevcut özellikler ($\sim$40+); ANFIS için uygun değil \\
+ANFIS\_Compact  & [Eski] ANFIS için optimize 5-girdi seti (A,Z,S,MC,BEPA) \\
+ANFIS\_Standard & [Eski] ANFIS standart 8-girdi seti; 256 kural (2MF) \\
+
+\end{longtable}
+
+% -----------------------------------------------------------------------------
+% A.4 — Makine Öğrenmesi Modelleri
+% (config.json ve pfaz02_ai_training modüllerinden doğrulanmıştır)
+% -----------------------------------------------------------------------------
+\subsection*{Makine Öğrenmesi Modelleri}
+
+\begin{longtable}{p{2.5cm} p{10cm}}
+\toprule
+\textbf{Kısaltma} & \textbf{Açıklama} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+RF      & Rastgele Orman (\textit{Random Forest}); topluluk öğrenmesi, karar ağacı tabanlı \\
+XGB / XGBoost & Aşırı Gradyan Güçlendirme (\textit{Extreme Gradient Boosting});
+                 yüksek başarım için optimize edilmiş gradyan artırma \\
+GBM     & Gradyan Artırma Makinesi (\textit{Gradient Boosting Machine}); genel sınıf adı \\
+LGB / LightGBM & Hafif Gradyan Artırma (\textit{Light Gradient Boosting Machine});
+                  yaprak bazlı ağaç büyütme \\
+CB / CatBoost  & Kategorik Artırma (\textit{Categorical Boosting}); kategorik özellikler
+                  için optimize; nuc\_v2 kapsamında ADIM~1 ile eklendi \\
+SVR     & Destek Vektörü Regresyonu (\textit{Support Vector Regression}) \\
+DNN     & Derin Sinir Ağı (\textit{Deep Neural Network});
+          Sprint~15 sonrası küçük veri kısıtı nedeniyle kapsam dışında bırakıldı
+          (\texttt{DNN\_MIN\_SAMPLES = 80}) \\
+BNN     & Bayesyen Sinir Ağı (\textit{Bayesian Neural Network});
+          belirsizlik tahmini için olasılıksal tahmin \\
+PINN    & Fizik-Bilgili Sinir Ağı (\textit{Physics-Informed Neural Network});
+          kayıp fonksiyonuna fizik kısıtları dahil edilmiş DNN \\
+ANFIS   & Uyarlamalı Ağ Tabanlı Bulanık Çıkarım Sistemi
+          (\textit{Adaptive Neuro-Fuzzy Inference System});
+          Takagi-Sugeno bulanık mantık + nöral ağ hibrid modeli \\
+
+\end{longtable}
+
+% -----------------------------------------------------------------------------
+% A.5 — Pipeline Fazları (PFAZ 0–13)
+% (CLAUDE.md tablo ve pfaz_modules/ klasöründen doğrulanmıştır)
+% -----------------------------------------------------------------------------
+\subsection*{Pipeline Fazları (PFAZ)}
+
+\begin{longtable}{p{2.5cm} p{10cm}}
+\toprule
+\textbf{Kısaltma} & \textbf{Açıklama} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+PFAZ    & Pipeline Fazı; projenin 14 ardışık işlem adımını tanımlayan yapı \\
+PFAZ~0  & Başlangıç kurulumu ve yapılandırma doğrulama \\
+PFAZ~1  & Veri seti üretimi (\texttt{DatasetGenerationPipelineV2}):
+          \texttt{aaa2.txt} yükle, özellik mühendisliği (SEMF, Woods-Saxon,
+          Nilsson, Schmidt, kabuk modeli), anomali tespiti, SHAP tabanlı seçim,
+          848 veri seti çıktısı (CSV/Excel/MAT) \\
+PFAZ~2  & YZ eğitimi (\texttt{ParallelAITrainer}): 6 model türü $\times$ 50 yapılandırma,
+          paralel; 5-katlı çapraz doğrulama; GPU isteğe bağlı \\
+PFAZ~3  & ANFIS eğitimi (\texttt{ANFISParallelTrainerV2}): 8 yapılandırma
+          (Grid/SubClust $\times$ Gauss/Bell/Üçgen/Trapez); hibrid LSE + L-BFGS-B;
+          MATLAB isteğe bağlı (Python geri çekimi) \\
+PFAZ~4  & Bilinmeyen çekirdek tahminleri (\texttt{UnknownNucleiPredictor}):
+          eğitim kümesi dışındaki çekirdekler için MM/QM tahmini;
+          üst-25 model; \%95 güven aralığı \\
+PFAZ~5  & Çapraz model değerlendirme (\texttt{CrossModelEvaluator}):
+          model + test.csv tahmin kalite sınıflandırması
+          (İyi $R^2 > 0.90$ / Orta / Zayıf) \\
+PFAZ~6  & Nihai raporlama (\texttt{ComprehensiveExcelReporter}):
+          18 sayfalık Excel; \LaTeX; anomali/NoAnomaly karşılaştırması \\
+PFAZ~7  & Topluluk modeli (\texttt{EnsemblePipeline}):
+          oylama (basit/ağırlıklı) ve yığınlama (ridge, lasso, RF, GBM, MLP) \\
+PFAZ~8  & Görselleştirme (\texttt{VisualizationSystem}):
+          iki geçişli: geçiş~1 standart (PFAZ6 verisi),
+          geçiş~2 tamamlayıcı (PFAZ9/12/13 grafikleri) \\
+PFAZ~9  & Monte Carlo simülasyonu (\texttt{MonteCarloSimulationSystem}):
+          267 çekirdeğe üst-50 model; özellik kümesi meta-veriden;
+          \%95 güven aralığı \\
+PFAZ~10 & Tez derleme (\texttt{ThesisCompilationSystem}):
+          11 bölüm + 2 ek; TR/EN özet; \texttt{compile.bat};
+          \texttt{compile\_pdf = False} varsayılan \\
+PFAZ~11 & \textit{Tasarım gereği devre dışı} — web arayüzü / API / Docker (atlandı) \\
+PFAZ~12 & İleri analitik (\texttt{StatisticalTestingSuite}):
+          eşlenmiş $t$-testi, Wilcoxon, Friedman, Önyükleme ($n=5000$);
+          \texttt{NuclearPatternAnalyzer}; duyarlılık analizi \\
+PFAZ~13 & Otomatik YZ (\texttt{AutoMLRetrainingLoop}):
+          Optuna (TPE + MedianPruner); düşük-$R^2$ modelleri yeniden eğit \\
+
+\end{longtable}
+
+% -----------------------------------------------------------------------------
+% A.6 — Fizik Modelleri ve Teorik Hesaplama Yöntemleri
+% (physics_modules/ ve pfaz01 kaynak kodundan doğrulanmıştır)
+% -----------------------------------------------------------------------------
+\subsection*{Fizik Modelleri ve Teorik Yöntemler}
+
+\begin{longtable}{p{2.5cm} p{10cm}}
+\toprule
+\textbf{Kısaltma} & \textbf{Açıklama} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+SEMF    & Yarı-Ampirik Kütle Formülü (\textit{Semi-Empirical Mass Formula}),
+          ayrıca Bethe-Weizsäcker formülü olarak da bilinir;
+          hacim, yüzey, Coulomb, asimetri ve çiftleşme terimlerini içerir \\
+Woods-Saxon & Woods-Saxon potansiyeli: nükleer kabuk modelinde tek-parçacık
+              enerji seviyelerini hesaplamak için kullanılan radyal potansiyel;
+              $V(r) = -V_0 / (1 + \exp((r - R)/a))$ \\
+Nilsson & Nilsson modeli: deforme çekirdekler için tek-parçacık enerji
+          seviyeleri; $\beta_2$ deformasyonuna bağlı Nilsson diyagramları \\
+Schmidt & Schmidt sınır değerleri: tek-parçacık kabuğu modeline dayanan
+          manyetik moment tahmini alt sınırları
+          (\texttt{SchmidtMomentCalculator}) \\
+IAEA    & Uluslararası Atom Enerjisi Ajansı (\textit{International Atomic
+          Energy Agency}); nükleer veri referans kaynağı \\
+AME     & Atom Kütlesi Değerlendirmesi (\textit{Atomic Mass Evaluation});
+          IAEA/NuDat referans kütlesi veri tabanı \\
+NuDat   & Nükleer Veri Tabanı (\textit{Nuclear Data}); IAEA/NNDC kaynaklı
+          deneysel moment değerleri \\
+
+\end{longtable}
+
+% -----------------------------------------------------------------------------
+% A.7 — İstatistik ve Makine Öğrenmesi Yöntembilim Kısaltmaları
+% (pfaz02/12/13 kaynak kodlarından doğrulanmıştır)
+% -----------------------------------------------------------------------------
+\subsection*{İstatistik ve Makine Öğrenmesi Yöntemleri}
+
+\begin{longtable}{p{2.5cm} p{10cm}}
+\toprule
+\textbf{Kısaltma} & \textbf{Açıklama} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+CV      & Çapraz doğrulama (\textit{Cross-Validation}); bu projede 5-katlı
+          (\textit{k-fold}, $k=5$) \\
+$R^2$   & Belirlilik katsayısı (\textit{coefficient of determination});
+          modelin açıkladığı varyans oranı, $[{-\infty}, 1]$ \\
+RMSE    & Kök Ortalama Kare Hatası (\textit{Root Mean Squared Error}) \\
+MAE     & Ortalama Mutlak Hata (\textit{Mean Absolute Error}) \\
+CI      & Güven aralığı (\textit{Confidence Interval}); bu projede \%95 güven
+          aralığı kullanılmıştır \\
+SHAP    & Shapley Katkısal Açıklamalar (\textit{SHapley Additive
+          exPlanations}); özellik önem analizi ve seçim temeli \\
+IQR     & Çeyreklerarası Aralık (\textit{Interquartile Range}), $Q_3 - Q_1$;
+          aykırı değer tespiti için kullanılan ölçek \\
+IQR eşiği & Bu projede $3.0 \times \text{IQR}$ aykırı değer sınırı;
+             NoAnomaly varyantı için uygulanır \\
+LSE     & En Küçük Kareler Tahmincisi (\textit{Least Squares Estimator});
+          ANFIS'te sonuç parametrelerini sözde-tersle çözmek için \\
+L-BFGS-B & Sınırlı-bellek Broyden-Fletcher-Goldfarb-Shanno kısıtlı yöntemi
+            (\textit{Limited-memory BFGS with Bounds}); ANFIS öncül
+            parametre optimizasyonu için Scipy/CPU uygulaması \\
+TPE     & Ağaç Yapısı Parzen Tahminleyicisi (\textit{Tree-structured Parzen
+          Estimator}); Optuna'nın Bayesyen örnekleyicisi \\
+MedianPruner & Ortanca tabanlı budama (\textit{Median Pruner}); Optuna
+               kötü performanslı deneyleri erken sonlandırır \\
+Optuna  & Açık kaynaklı hiper-parametre optimizasyon çerçevesi
+          (\textit{hyperparameter optimization framework});
+          PFAZ~13 AutoML'de kullanılır \\
+Bootstrap & Önyükleme (istatistiksel yeniden örnekleme); bu projede $n=5000$
+             yineleme ile güven aralıkları hesaplanır \\
+Friedman & Friedman çok-grup testi; parametrik olmayan anova benzeri test;
+            PFAZ~12'de kullanılır \\
+Wilcoxon  & Wilcoxon işaretli-sıralı testi; eşlenmiş model karşılaştırması \\
+ANOVA   & Varyans analizi (\textit{Analysis of Variance}); bu projede
+          tek-yönlü (one-way) ANOVA uygulanmıştır; PFAZ~12 \\
+KMeans  & K-ortalamalar kümeleme (\textit{K-means clustering}); ANFIS SubClust
+          yönteminde kural merkezi başlatma için kullanılır \\
+MC (Monte Carlo) & Monte Carlo simülasyonu — PFAZ~9'da belirsizlik tahminleri
+                   için rastlantısal örnekleme. \textbf{Not:} MC kısaltması
+                   aynı zamanda \texttt{magic\_character} feature'ı için de
+                   kullanılır (bkz. Tablo A.2); bağlamdan ayırt edilmelidir \\
+PINN (kayıp) & Fizik-kısıtlı kayıp fonksiyonu (\textit{physics-informed loss});
+               PINN modelinde kullanılan fizik ceza terimi \\
+LBFGS (PyTorch) & PyTorch GPU üzerinde L-BFGS optimizer; ANFIS öncül
+                   parametre refinement için GPU yolu \\
+
+\end{longtable}
+
+% -----------------------------------------------------------------------------
+% A.8 — Veri Bölme ve Ön-İşleme Kısaltmaları
+% (config.json ve dataset_generation_pipeline_v2.py'den doğrulanmıştır)
+% -----------------------------------------------------------------------------
+\subsection*{Veri Bölme ve Ön-İşleme Kısaltmaları}
+
+\begin{longtable}{p{2.8cm} p{9.7cm}}
+\toprule
+\textbf{Kısaltma} & \textbf{Açıklama} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+S70     & Bölme senaryosu 70/15/15: eğitim \%70, doğrulama \%15, test \%15 \\
+S80     & Bölme senaryosu 80/10/10: eğitim \%80, doğrulama \%10, test \%10;
+          Sprint~15'ten itibaren aktif senaryo (QM/S70 ort. $R^2=-0.20$,
+          S80 ort. $R^2=+0.17$ bulgusu) \\
+NoAnomaly & Anomalisiz varyant: IQR ($\times 3.0$) ile aykırı değerler
+             çıkarılmış veri seti versiyonu;
+             \textit{Dikkat:} bu projede anomalilerin çıkarılması
+             performansı düşürmüştür (vanilla 728 model $R^2 > 0.8$ iken
+             NoAnomaly sadece 55 model; 13$\times$ fark) \\
+Vanilla & Anomali çıkarma uygulanmamış ham veri seti varyantı \\
+NoScaling & Özellik ölçekleme uygulanmamış (ağaç modelleri için önerilen) \\
+Standard  & Standart z-skoru normalleştirme (\textit{StandardScaler}),
+             $\mu=0, \sigma=1$; ANFIS için tercih edilen ölçekleme \\
+MinMax  & Min-Maks normalleştirme $[0,1]$; nuc\_v2 kapsamında kaldırıldı
+          (QM hedefinde sistematik başarısızlık, $R^2 < 0$) \\
+Robust  & Sağlam ölçekleme (\textit{RobustScaler}); medyan ve IQR tabanlı;
+          kaldırıldı (WARN-03 bulgusu) \\
+Random  & Rastgele bölme örneklemesi; örnekleme yöntemi kodu \\
+Stratified & Katmanlı örnekleme (\textit{stratified sampling});
+              hedef dağılımını koruyarak bölme \\
+ALL     & Tüm mevcut örnekler kullanılarak oluşturulan veri seti boyutu
+          ($N=197$ eğitim) \\
+150 / 200 & Veri seti boyut kodu: 150 veya 200 örnekle sınırlı alt küme \\
+75 / 100  & Veri seti boyut kodu: kaldırıldı —
+             DNN\_MIN\_SAMPLES = 80 ihlali ve katlı yüksek varyans riski \\
+
+\end{longtable}
+
+% -----------------------------------------------------------------------------
+% A.9 — ANFIS Yapılandırma Kısaltmaları
+% (pfaz03 anfis_parallel_trainer_v2.py'den doğrulanmıştır)
+% -----------------------------------------------------------------------------
+\subsection*{ANFIS Yapılandırma Kısaltmaları}
+
+\begin{longtable}{p{2.8cm} p{9.7cm}}
+\toprule
+\textbf{Kısaltma} & \textbf{Açıklama} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+Grid    & Izgara bölümleme (\textit{grid partition}): girdi uzayı eşit aralıklı
+          üyelik fonksiyonu merkezlerine bölünür; kural sayısı = $\text{MF}^{\text{girdi}}$ \\
+SubClust & Alt kümeleme (\textit{subtractive clustering}): KMeans tabanlı
+            kural merkezi başlatma; büyük girdi sayılarında kural patlamasını önler \\
+MF      & Üyelik fonksiyonu (\textit{Membership Function}); bulanık mantıkta
+          girdi değerlerinin bulanık kümeye ait olma derecesi \\
+Gauss / GAU & Gaussian (Gauss) üyelik fonksiyonu; $\mu(x) = e^{-(x-c)^2/(2\sigma^2)}$ \\
+Bell / BELL & Çan biçimli (\textit{generalized bell}) üyelik fonksiyonu \\
+Tri / TRI   & Üçgen (\textit{triangle}) üyelik fonksiyonu \\
+Trap / TRAP & Yamuk (\textit{trapezoid}) üyelik fonksiyonu \\
+2MF / 3MF   & Girdi başına üyelik fonksiyonu sayısı;
+               3 girdi $\times$ 3 MF = 27 kural,
+               4 girdi $\times$ 2 MF = 16 kural,
+               5 girdi $\times$ 2 MF = 32 kural \\
+Takagi-Sugeno & ANFIS'in kullandığı bulanık çıkarım sistemi türü:
+                sonuç kısmı doğrusal (birinci dereceden) \\
+Hybrid LSE & ANFIS hibrid öğrenme: öncül (fuzzy) parametreler gradient ile,
+              sonuç (crisp) parametreler LSE/ridge ile optimize \\
+CFG\_Grid\_2MF\_Trap & ANFIS yapılandırma kimliği: Grid bölümleme, 2 MF, Trapez tipi \\
+CFG\_SubClust\_5     & ANFIS yapılandırma kimliği: SubClust, 5 küme merkezi \\
+
+\end{longtable}
+
+% =============================================================================
+% VERSİYON (B): acronym paketi tabanlı kısa liste
+% \usepackage{acronym} gerektirir
+% Metin içinde \ac{MM}, \ac{RF} gibi kullanılır; ilk kullanımda açılımı gösterir
+% =============================================================================
+
+%\begin{acronym}[ANFIS]  % En uzun kısaltmayı giriniz (hizalama için)
+%
+%  % Fiziksel Büyüklükler
+%  \acro{MM}{Manyetik Moment (\textit{Magnetic Moment})}
+%  \acro{QM}{Kuadrupol Moment (\textit{Quadrupole Moment})}
+%  \acro{B2E}{$\beta_2$ Deformasyon Parametresi (\texttt{Beta\_2\_estimated})}
+%  \acro{BE}{Bağlanma Enerjisi (\textit{Binding Energy})}
+%
+%  % Modeller
+%  \acro{RF}{Rastgele Orman (\textit{Random Forest})}
+%  \acro{XGB}{Aşırı Gradyan Güçlendirme (\textit{XGBoost})}
+%  \acro{GBM}{Gradyan Artırma Makinesi (\textit{Gradient Boosting Machine})}
+%  \acro{LGB}{Hafif Gradyan Artırma (\textit{LightGBM})}
+%  \acro{CB}{Kategorik Artırma (\textit{CatBoost})}
+%  \acro{SVR}{Destek Vektörü Regresyonu (\textit{Support Vector Regression})}
+%  \acro{DNN}{Derin Sinir Ağı (\textit{Deep Neural Network})}
+%  \acro{BNN}{Bayesyen Sinir Ağı (\textit{Bayesian Neural Network})}
+%  \acro{PINN}{Fizik-Bilgili Sinir Ağı (\textit{Physics-Informed Neural Network})}
+%  \acro{ANFIS}{Uyarlamalı Ağ Tabanlı Bulanık Çıkarım Sistemi}
+%
+%  % Fizik Modelleri
+%  \acro{SEMF}{Yarı-Ampirik Kütle Formülü (\textit{Semi-Empirical Mass Formula})}
+%  \acro{IAEA}{Uluslararası Atom Enerjisi Ajansı}
+%  \acro{AME}{Atom Kütlesi Değerlendirmesi (\textit{Atomic Mass Evaluation})}
+%
+%  % İstatistik/ML
+%  \acro{CV}{Çapraz Doğrulama (\textit{Cross-Validation})}
+%  \acro{RMSE}{Kök Ortalama Kare Hatası (\textit{Root Mean Squared Error})}
+%  \acro{MAE}{Ortalama Mutlak Hata (\textit{Mean Absolute Error})}
+%  \acro{CI}{Güven Aralığı (\textit{Confidence Interval})}
+%  \acro{SHAP}{Shapley Katkısal Açıklamalar (\textit{SHapley Additive exPlanations})}
+%  \acro{IQR}{Çeyreklerarası Aralık (\textit{Interquartile Range})}
+%  \acro{LSE}{En Küçük Kareler Tahmincisi (\textit{Least Squares Estimator})}
+%  \acro{TPE}{Ağaç Yapısı Parzen Tahminleyicisi (\textit{Tree-structured Parzen Estimator})}
+%  \acro{MF}{Üyelik Fonksiyonu (\textit{Membership Function})}
+%
+%  % Veri Bölme
+%  \acro{S70}{Bölme Senaryosu 70/15/15}
+%  \acro{S80}{Bölme Senaryosu 80/10/10}
+%
+%\end{acronym}
+
+% =============================================================================
+% SON NOTLAR
+% =============================================================================
+% TEYIT GEREKEN KISALTMALAR / BELIRSIZ NOKTALAR:
+%
+%  1. Nn ve Np (ham veri sütunları aaa2.txt): % TEYIT GEREKLI
+%     Bu sütunların tam fiziksel tanımı (valans nükleon sayısı mı, yoksa farklı bir
+%     büyüklük mü?) aaa2.txt veri kılavuzundan teyit edilmeli.
+%
+%  2. PF (P_FACTOR): % TEYIT GEREKLI
+%     P_FACTOR'ün tam hesaplama formülü ve fiziksel yorumu kaynak koddan
+%     (dataset_generation_pipeline_v2.py veya feature_combination_manager.py)
+%     daha ayrıntılı incelenerek netleştirilmeli.
+%
+%  3. CP (Q0_intrinsic): % TEYIT GEREKLI
+%     "CP" kısaltmasının Q0 ile ilişkisi ve hangi kollektif model terimini
+%     temsil ettiği (örn. Bohr-Mottelson Q0) teyit edilmeli.
+%
+%  4. SPHI (spherical_index): % TEYIT GEREKLI
+%     Küresellik indeksinin hesaplama yöntemi (beta_2'den mi türetiliyor,
+%     başka bir tanım mı?) kaynak koddan doğrulanmalı.
+%
+% Toplam kısaltma sayısı (Versiyon A, tüm tablolar): ~110
+% Kategoriler: 9 tablo / kategori
+% TEYIT GEREKLI işaretli: 4
+% =============================================================================

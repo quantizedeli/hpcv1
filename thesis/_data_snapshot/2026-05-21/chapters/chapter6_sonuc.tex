@@ -1,0 +1,15 @@
+% Bolum 6: Sonuc -- Sprint 14 REWRITE
+\chapter{Sonuc}
+\label{ch:sonuc}
+
+Bu tezde, 267 nukleer izotop icin manyetik ve kuadrupol moment tahmini kapsamli bir makine ogrenmesi ve ANFIS karsilastirma cercevesi icinde ele alinmistir. Calismanin temel bulgulari su sekilde ozetlenebilir:
+
+\begin{itemize}
+  \item En iyi makine ogrenmesi performansi MM hedefi icin R\textsuperscript{2} = 0.437, QM hedefi icin R\textsuperscript{2} = 0.358 duzeyinde elde edilmistir.
+  \item Yiglama temelli ensemble yontemi en yuksek performansi (0.889 R\textsuperscript{2}) bireysel modellerin tamamlayici hatalarini birlestirerek saglamistir.
+  \item ANFIS yaklasimi yorumlanabilirlik avantaji ile birlikte makine ogrenmesi yontemleriyle karsilastirilabilir performans gostermistir.
+  \item Bootstrap CI ve paired t-test ile yapilan istatistiksel dogrulama, AI ve ANFIS karsilastirmasinin anlamliligini K=1000 Monte Carlo orneklem altinda kanitlamistir.
+  \item Fizik tabanli ozellik muhendisligi (SEMF, Schmidt, sihirli sayi ozellikleri) modelin kabuk kapanmasi bolgelerinde sistematik hatadan kacinmasini saglamistir.
+\end{itemize}
+
+Sonuc olarak bu calisma, makine ogrenmesi ve ANFIS yontemlerinin nukleer manyetik ve kuadrupol moment tahmininde, ozellikle fizik tabanli ozellik muhendisligi ile destekleendigi durumda, guvenilir tahminler uretebildiğini gostermektedir. Bu sonuclar, henuz olculmemis cekirdekler icin moment tahmini saglayan hesaplama cercevesinin temel adimini olusturmaktadir; ileride yapilacak calismalarla, daha genis veri tabanlari ve fizik-bilgili ogrenme mimarileri ile bu cerceve daha da gelistirilebilir.

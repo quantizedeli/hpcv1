@@ -1,0 +1,153 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+
+# Project specific outputs
+outputs/
+models/
+logs/
+*.log
+
+# Data files (large)
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.joblib
+*.mat
+*.onnx
+
+# Model checkpoints
+checkpoints/
+saved_models/
+*.pth
+*.pt
+*.ckpt
+
+# Visualization outputs
+visualizations/
+*.png
+*.jpg
+*.svg
+*.pdf
+*.html
+
+# Excel and CSV outputs (generated)
+*.xlsx
+*.csv
+!PFAZ7_Ensemble_Results.xlsx
+!PFAZ7_Ensemble_Results.csv
+# Tez snapshot — donmuş tez veri çıktıları commit edilir
+!thesis/_data_snapshot/**/*.xlsx
+!thesis/_data_snapshot/**/*.csv
+
+# SAÜ tez format — referans kılavuz + örnek tezler
+!saü tez format/**/*.pdf
+!saü tez format/**/*.docx
+
+# LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+thesis/*.pdf
+thesis/chapters/*.pdf
+
+# MATLAB
+*.asv
+*.m~
+*.slxc
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Project specific
+archive/duplicates_*/
+test_*.json
+
+# Claude Code local files
+.claude/
+
+# Git patch artifacts (sprint patches uygulamak icin gecici)
+*.patch
+
+
+# Pipeline çıktıları — git'te tutulmaz (lokal/parent dir'da kalır)
+hpcv1_outputs/
+hpcv1_outputs_multiseed/
+_archive/
+test_formulas/
+
+# Pinned sklearn 1.5.2 env (TRUBA reproduction) — local only
+.venv-sklearn152/
+_bak_nucv2_plan/
+graphify-out/cache/
+graphify-out/.graphify_labels.json
+graphify-out/.graphify_root
+datasetlibary/
+reports/
+
+# TRUBA deploy: buyuk uretilmis grafik (hook lokal uretir)
+graphify-out/graph.json
+graphify-out/graph.svg
+graphify-out/graph.html
+*.rar
+*.tar.gz

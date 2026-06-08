@@ -1,0 +1,82 @@
+{
+  "MM": {
+    "rf": {
+      "best_r2": 0.774268291076823,
+      "best_params": {
+        "n_estimators": 283,
+        "max_depth": 26,
+        "min_samples_split": 4,
+        "min_samples_leaf": 2,
+        "max_features": null
+      },
+      "n_trials": 30
+    },
+    "xgb": {
+      "best_r2": 0.8726394323252061,
+      "best_params": {
+        "n_estimators": 323,
+        "max_depth": 7,
+        "learning_rate": 0.04429815275175171,
+        "subsample": 0.9520017092764064,
+        "colsample_bytree": 0.711166257920949,
+        "reg_alpha": 0.15810827673846095,
+        "reg_lambda": 3.5299595029967197
+      },
+      "n_trials": 30
+    },
+    "lgb": {
+      "best_r2": 0.8444463153793271,
+      "best_params": {
+        "n_estimators": 366,
+        "num_leaves": 132,
+        "learning_rate": 0.22120468311694536,
+        "subsample": 0.5658646075235981,
+        "colsample_bytree": 0.6541754319324896,
+        "reg_alpha": 3.304278626461433,
+        "reg_lambda": 3.6545565115170797,
+        "min_child_samples": 21
+      },
+      "n_trials": 30
+    }
+  },
+  "QM": {
+    "rf": {
+      "best_r2": 0.8992018735171347,
+      "best_params": {
+        "n_estimators": 327,
+        "max_depth": 14,
+        "min_samples_split": 5,
+        "min_samples_leaf": 1,
+        "max_features": "log2"
+      },
+      "n_trials": 30
+    },
+    "xgb": {
+      "best_r2": 0.8707599902516497,
+      "best_params": {
+        "n_estimators": 244,
+        "max_depth": 4,
+        "learning_rate": 0.0180862638948618,
+        "subsample": 0.6351443461936401,
+        "colsample_bytree": 0.9242140731649651,
+        "reg_alpha": 4.435849383457132,
+        "reg_lambda": 0.5750532972144937
+      },
+      "n_trials": 30
+    },
+    "lgb": {
+      "best_r2": 0.8859653104217403,
+      "best_params": {
+        "n_estimators": 262,
+        "num_leaves": 178,
+        "learning_rate": 0.04099945307455802,
+        "subsample": 0.7162380907351823,
+        "colsample_bytree": 0.7499434346137179,
+        "reg_alpha": 3.2190333170494116,
+        "reg_lambda": 2.772832565315495,
+        "min_child_samples": 10
+      },
+      "n_trials": 30
+    }
+  }
+}

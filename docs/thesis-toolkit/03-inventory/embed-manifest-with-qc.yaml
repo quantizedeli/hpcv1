@@ -1,0 +1,1275 @@
+# Embed Manifest with Quality Control
+# AGENT-4 -- Source Inspector & Quality Auditor
+# Tarih: 2026-05-22
+# Mod: AUTONOMOUS, kod calistirma yok; openpyxl/PIL ile dosya inspect, kaynak doc cross-ref
+# Kaynak agentlar:
+#   - Agent C envanteri  -> docs/thesis-toolkit/excel-inventory-and-pivots.md (T-022..T-079)
+#   - Agent D haritasi   -> docs/thesis-toolkit/figure-catalog-mapping.md (S-002..S-100)
+#   - Agent 6 anomali    -> docs/thesis-toolkit/AGENT-6-ANOMALY-REPORT.md (14 bulgu)
+#
+# Kanon (THESIS-RESEARCH-NOTES.md §1, §4):
+#   267 odd-odd cekirdek, 75 feature, 34 feature seti, 1472 dataset,
+#   942 PFAZ4, QM ensemble R2=0,8886, MM ensemble R2=-3,18,
+#   ANOVA p=0,0015, AutoML AI 49/62, AutoML ANFIS 8/16.
+#
+# Karar etiketleri:
+#   EMBED       : Kalite OK -> dogrudan teze yerlestirilebilir.
+#   FIX_FIRST   : Once metin/dosya/kaynak duzeltilmeli, sonra embed edilir.
+#   SKIP        : Placeholder, bos, dublike veya kanon ile celisik -> teze konmaz.
+#   PENDING_AGENT5 : Henuz uretilmemis, AGENT-5 multiseed+AutoML cikti turunde uretecek.
+#
+# AGENT-6 BUG referanslari:
+#   BUG-132: Band_Analizi sheet placeholder ("Durum: PFAZ12 band analizi henuz calistirilmadi") -> SKIP
+#   BUG-135: PFAZ6 THESIS_COMPLETE_RESULTS sheet sayisi kanon 25; bos 4 viz klasoru ihmal edilir
+#   BUG-136: Sayim sozlugu (880 PFAZ2 metric / 942 PFAZ4 / 1466-1472 dataset) tezde aciklanmali
+
+version: 1.0
+created: 2026-05-22
+canon_snapshot: "thesis/_data_snapshot/2026-05-21/"
+live_root: "C:/Users/Hakan Yakut/Desktop/ahmet/hpcv1_outputs"
+multiseed_root: "C:/Users/Hakan Yakut/Desktop/ahmet/hpcv1_outputs_multiseed"
+multiseed_root_status: "NOT_YET_PRODUCED -- AGENT-5 uretecek (PENDING)"
+
+# ============================================================================
+# BOLUM A -- TABLO ADAYLARI (T-NNN)
+# ============================================================================
+tables:
+
+  # ---- PFAZ 01 (Yontem) ----
+  - id: T-002
+    title: "SEMF Katsayilari"
+    source: "physics_modules/semf_calculator.py + tez metni manuel derleme"
+    target_section: "§3.3"
+    status: EMBED
+    qc_notes: "Sabit; SEMF a_v=15.75, a_s=17.8, a_c=0.711, a_a=23.7, a_p=11.18 MeV. Manuel turetildi."
+
+  - id: T-003
+    title: "Veri Kumesi Boyut Konfigurasyonu"
+    source: "config.json + CLAUDE.md (Sprint 15+)"
+    target_section: "§3.4"
+    status: EMBED
+    qc_notes: "36 dataset (S80 + vanilla NoScaling + 9 FS + 2 boyut + 2 sampling). Sprint 15 daraltma sonrasi."
+
+  - id: T-004
+    title: "Ozellik Kumeleri Katalogu"
+    source: "core_modules/feature_set_builder.py (24 kisaltma) -> 34 feature set"
+    target_section: "§3.3"
+    status: EMBED
+    qc_notes: "BUG-136 + AGENT-6 Bulgu 12: 24 kisaltma kombinatoryel 34 set ureti acikla."
+
+  # ---- PFAZ 05 (Capraz model) ----
+  - id: T-022
+    title: "Good/Medium/Poor Cekirdek Sayilari"
+    source_xlsx: "cross_model_analysis/MASTER_CROSS_MODEL_REPORT.xlsx"
+    source_sheet: "Summary"
+    target_section: "§5.5"
+    status: EMBED
+    qc_notes: "Sheet kaynak kodda dogrulandi (cross_model_evaluator.py:408-506)."
+
+  - id: T-023
+    title: "Model Karsilastirma Tablosu"
+    source_xlsx: "cross_model_analysis/MASTER_CROSS_MODEL_REPORT.xlsx"
+    source_sheet: "Model_Statistics"
+    target_section: "§5.5"
+    status: EMBED
+    qc_notes: "F-042 composite score per model."
+
+  - id: T-024
+    title: "BestModelSelector Siralamalari"
+    source_xlsx: "cross_model_analysis/MASTER_CROSS_MODEL_REPORT.xlsx"
+    source_sheet: "Best_Model_Selection"
+    target_section: "§5.5"
+    status: EMBED
+    qc_notes: "5-kriter composite skor (acc/spd/eff/stab/gen)."
+
+  # ---- PFAZ 06 (final raporlama -- 25 sheet) ----
+  - id: T-025
+    title: "En Iyi Modeller (Hedef Bazli)"
+    source_xlsx: "reports/THESIS_COMPLETE_RESULTS.xlsx"
+    source_sheet: "Best_Models_Per_Target"
+    target_section: "§5.1"
+    status: EMBED
+    qc_notes: "Caption guncellenmeli: MM ensemble R2=-3,18 / QM ensemble stacking_gbm_meta R2=0,8886."
+
+  - id: T-026
+    title: "ANFIS Konfigurasyon Karsilastirmasi"
+    source_xlsx: "reports/THESIS_COMPLETE_RESULTS.xlsx"
+    source_sheet: "ANFIS_Config_Comparison"
+    target_section: "§5.2"
+    status: EMBED
+    qc_notes: "8 ANFIS yapisi (Grid/SubClust x Gauss/Bell/Tri/Trap)."
+
+  - id: T-027
+    title: "AI vs ANFIS Karsilastirma"
+    source_xlsx: "reports/THESIS_COMPLETE_RESULTS.xlsx"
+    source_sheet: "AI_vs_ANFIS_Comparison"
+    target_section: "§5.5"
+    status: EMBED
+    qc_notes: "Sprint 17 sonu degerleri yerlestir."
+
+  - id: T-028
+    title: "Anomali Temizleme Etkisi (Vanilla 728 vs NoAnomaly 55)"
+    source_xlsx: "reports/THESIS_COMPLETE_RESULTS.xlsx"
+    source_sheet: "Anomaly_vs_NoAnomaly"
+    target_section: "§3.4"
+    status: EMBED
+    qc_notes: "Sprint 15 KRITIK bulgu: anomali cikarmak performansi DUSURUR (13x fark)."
+
+  - id: T-029
+    title: "Hedef Istatistikleri (R2 dagilim)"
+    source_xlsx: "reports/THESIS_COMPLETE_RESULTS.xlsx"
+    source_sheet: "Target_Statistics"
+    target_section: "§5.1"
+    status: EMBED
+    qc_notes: "MM ve QM icin n=942 / 880 sayim cumlesi eklenmeli."
+
+  - id: T-042
+    title: "PFAZ6 Genel Ozet Istatistikleri"
+    source_xlsx: "reports/THESIS_COMPLETE_RESULTS.xlsx"
+    source_sheet: "Ozet"
+    target_section: "§5.1 (giris)"
+    status: EMBED
+    qc_notes: "Toplam model, R2>0.5 sayisi, ortalama R2 vb. -- BUG-136 sayim sozlugu icin temel."
+
+  - id: T-043
+    title: "Target Bazli Tum Sonuclar (MM/QM)"
+    source_xlsx: "reports/THESIS_COMPLETE_RESULTS.xlsx"
+    source_sheet: "MM_Sonuclar, QM_Sonuclar"
+    target_section: "§5.1"
+    status: FIX_FIRST
+    qc_notes: "Ham veri ~880 satir; tezde TAM degil TEMSILI top-30 sundu; ekleme oncesi filtreleme yapilmali."
+
+  - id: T-044
+    title: "Hedef Bazli R2 Istatistikleri"
+    source_xlsx: "reports/THESIS_COMPLETE_RESULTS.xlsx"
+    source_sheet: "Hedef_Istatistikleri"
+    target_section: "§5.1"
+    status: EMBED
+    qc_notes: "2 satir (MM, QM); ozet metrikler. Embed kolaylasir."
+
+  - id: T-045
+    title: "Konfigurasyon Bazli R2 Istatistikleri"
+    source_xlsx: "reports/THESIS_COMPLETE_RESULTS.xlsx"
+    source_sheet: "Config_Istatistikleri"
+    target_section: "§5.2"
+    status: EMBED
+    qc_notes: "8 ANFIS + 20 AI = 28 satir."
+
+  - id: T-046
+    title: "En Iyi 20 Model (Tum Pipeline)"
+    source_xlsx: "reports/THESIS_COMPLETE_RESULTS.xlsx"
+    source_sheet: "En_Iyi_20"
+    target_section: "§5.1"
+    status: EMBED
+    qc_notes: "Top-20 final R2."
+
+  - id: T-047
+    title: "Kisaltmalar Tablosu"
+    source_xlsx: "reports/THESIS_COMPLETE_RESULTS.xlsx"
+    source_sheet: "Kisaltmalar"
+    target_section: "Ek A"
+    status: EMBED
+    qc_notes: "23 kisaltma -- tez girisinde ek olarak konacak."
+
+  - id: T-048
+    title: "Target x FeatureSet En Iyi Konfigurasyon"
+    source_xlsx: "reports/THESIS_COMPLETE_RESULTS.xlsx"
+    source_sheet: "Best_FeatureSet_Per_Target"
+    target_section: "§5.4"
+    status: EMBED
+    qc_notes: "34 feature seti satiri; Beta_2 ve SPIN iceren setlerin baskinligi vurgulanir."
+
+  - id: T-049
+    title: "Monte Carlo Robustness Ozeti"
+    source_xlsx: "reports/THESIS_COMPLETE_RESULTS.xlsx"
+    source_sheet: "MC_Robustness_Summary"
+    target_section: "§5.11"
+    status: EMBED
+    qc_notes: "Top-50 model x 267 cekirdek MC tahmin std."
+
+  - id: T-050
+    title: "AutoML Iyilesme Tablosu (Konsolide)"
+    source_xlsx: "reports/THESIS_COMPLETE_RESULTS.xlsx"
+    source_sheet: "AutoML_Improvements"
+    target_section: "§5.3 (yenilenecek)"
+    status: EMBED
+    qc_notes: "78 satir (62 AI + 16 ANFIS). 49/62 + 8/16 sayilari kaynak: automl_retraining_log.json (Bulgu 3)."
+
+  - id: T-051
+    title: "Feature Set Sozlugu (34 set x 75 feature)"
+    source_xlsx: "reports/THESIS_COMPLETE_RESULTS.xlsx"
+    source_sheet: "Feature_Abbreviations"
+    target_section: "Ek A"
+    status: EMBED
+    qc_notes: "T-004 ile birlikte Ek A. 24 kisaltma ile farkini acikla (Bulgu 12)."
+
+  # ---- PFAZ 04 (Bilinmeyen tahmin) ----
+  - id: T-052
+    title: "PFAZ4 Bilinmeyen Tahmin Tam Matris (942)"
+    source_xlsx: "unknown_predictions/Unknown_Nuclei_Results.xlsx"
+    source_sheet: "All_Results"
+    target_section: "§5.6"
+    status: EMBED
+    qc_notes: "942 satir; tezde TEMSILI ozet sundu, tam matris Ek B'de. Bulgu 8: header malformed iddiasi yanlis pozitif."
+
+  - id: T-053
+    title: "PFAZ4 Dataset Basina En Iyi Test R2"
+    source_xlsx: "unknown_predictions/Unknown_Nuclei_Results.xlsx"
+    source_sheet: "Best_Per_Dataset"
+    target_section: "§5.6"
+    status: EMBED
+    qc_notes: "272 satir; MM ve QM icin en iyi konfig listesi."
+
+  - id: T-054
+    title: "PFAZ4 Degradasyon (Val-Test) Analizi"
+    source_xlsx: "unknown_predictions/Unknown_Nuclei_Results.xlsx"
+    source_sheet: "Degradation_Analysis"
+    target_section: "§5.7"
+    status: EMBED
+    qc_notes: "DUAL FILTER yarari icin temel kanit."
+
+  - id: T-055
+    title: "PFAZ4 Pivot: Target x Model Kategorisi"
+    source_xlsx: "unknown_predictions/Unknown_Nuclei_Results.xlsx"
+    source_sheet: "Pivot_By_Target"
+    target_section: "§5.1"
+    status: EMBED
+    qc_notes: "2x4 pivot; compact tablo."
+
+  - id: T-056
+    title: "PFAZ4 Pivot: Model Tipi Ort R2"
+    source_xlsx: "unknown_predictions/Unknown_Nuclei_Results.xlsx"
+    source_sheet: "Pivot_By_ModelType"
+    target_section: "§5.1"
+    status: EMBED
+    qc_notes: "RF/XGB/ANFIS ort. Test_R2."
+
+  - id: T-057
+    title: "PFAZ4 Ornek Cekirdek Tahminleri"
+    source_xlsx: "unknown_predictions/Unknown_Nuclei_Results.xlsx"
+    source_sheet: "Per_Nucleus_Predictions"
+    target_section: "§5.6"
+    status: EMBED
+    qc_notes: "~30 ornek; tezde 8-12 sat secilebilir."
+
+  - id: T-058
+    title: "AAA2 Orjinal vs Tahmin Ozeti"
+    source_xlsx: "unknown_predictions/AAA2_Original_vs_Predictions.xlsx"
+    source_sheet: "Summary"
+    target_section: "§5.6"
+    status: EMBED
+    qc_notes: "267 cekirdek tahmin + std + 95% CI hesabi."
+
+  # ---- PFAZ 05 (cross_model -- ek sheet'ler) ----
+  - id: T-059
+    title: "PFAZ5 Capraz Model Ozeti"
+    source_xlsx: "cross_model_analysis/MASTER_CROSS_MODEL_REPORT.xlsx"
+    source_sheet: "Summary"
+    target_section: "§5.5"
+    status: EMBED
+    qc_notes: "T-022 ile baglantili; ozet."
+
+  - id: T-060
+    title: "Model Anlasma Matrisi"
+    source_xlsx: "cross_model_analysis/MASTER_CROSS_MODEL_REPORT.xlsx"
+    source_sheet: "Model_Agreement_Matrix"
+    target_section: "§5.5"
+    status: EMBED
+    qc_notes: "20x20 model pearson r matrisi."
+
+  - id: T-061
+    title: "Model Istatistikleri (PFAZ5)"
+    source_xlsx: "cross_model_analysis/MASTER_CROSS_MODEL_REPORT.xlsx"
+    source_sheet: "Detailed_Statistics"
+    target_section: "§5.5"
+    status: EMBED
+    qc_notes: "T-023 ile bagdas."
+
+  # ---- PFAZ 13 (AutoML) ----
+  - id: T-038
+    title: "AutoML Iyilesme Ozeti"
+    source_xlsx: "automl_results/automl_improvement_report.xlsx"
+    source_sheet: "Summary"
+    target_section: "§5.3"
+    status: EMBED
+    qc_notes: "AI 49/62, ANFIS 8/16 (Bulgu 3: kaynak retraining_log.json)."
+
+  - id: T-039
+    title: "En Iyi Hiperparametreler"
+    source_xlsx: "automl_results/automl_improvement_report.xlsx"
+    source_sheet: "Best_Params"
+    target_section: "§5.3"
+    status: EMBED
+    qc_notes: "Uzun format; Ek B'ye tasimak da uygun."
+
+  - id: T-062
+    title: "AutoML ANFIS Ozeti (16 model, 8 iyilesti)"
+    source_xlsx: "automl_results/automl_improvement_report.xlsx"
+    source_sheet: "ANFIS_Summary"
+    target_section: "§5.3"
+    status: EMBED
+    qc_notes: "ANFIS retrain detayi."
+
+  - id: T-063
+    title: "AutoML Genel Bakis (Overview)"
+    source_xlsx: "automl_results/automl_improvement_report.xlsx"
+    source_sheet: "Overview"
+    target_section: "§5.3"
+    status: EMBED
+    qc_notes: "Kategori dagilimi (Poor/Medium/Good)."
+
+  # ---- PFAZ 12 (Istatistik + Bootstrap) ----
+  - id: T-035
+    title: "Model Istatistiksel Karsilastirma"
+    source_xlsx: "advanced_analytics/statistical_tests/pfaz12_statistical_tests.xlsx"
+    source_sheet: "paired_t_test"
+    target_section: "§5.7"
+    status: EMBED
+    qc_notes: "paired t + Wilcoxon + Cohen d. Sprint 17 BUG-131 fix sonrasi."
+
+  - id: T-036
+    title: "Izotop Zinciri Sicrama Tablosu"
+    source_xlsx: "advanced_analytics/nuclear_patterns/nuclear_pattern_analysis_20260522_130342.xlsx"
+    source_sheet: "Isotope_Jumps"
+    target_section: "§5.8"
+    status: EMBED
+    qc_notes: "EN GUNCEL dosya (22 Mayis 13:03); eski 6 dosyayi archive/'a tasi (Bulgu 7)."
+
+  - id: T-037
+    title: "Sobol Duyarlilik Siralamasi"
+    source_xlsx: "advanced_analytics/sensitivity_analysis/*.xlsx"
+    source_sheet: "S1_ST_Rankings"
+    target_section: "§5.4"
+    status: FIX_FIRST
+    qc_notes: "Tek dosya yolu kanon belirsiz; AGENT-7 ile sensitivity_analysis dosya yapisi netleshtirilmeli."
+
+  - id: T-064
+    title: "Bootstrap CI Ozet Metrikleri"
+    source_xlsx: "advanced_analytics/bootstrap_ci/bootstrap_ci_results.xlsx"
+    source_sheet: "Summary"
+    target_section: "§5.7"
+    status: EMBED
+    qc_notes: "n=10000 bootstrap; metodoloji acikla (Bulgu 9 metni)."
+
+  - id: T-065
+    title: "Bootstrap CI Model Performansi (RF/XGB/ANFIS)"
+    source_xlsx: "advanced_analytics/bootstrap_ci/bootstrap_ci_results.xlsx"
+    source_sheet: "Model_Performance"
+    target_section: "§5.7"
+    status: EMBED
+    qc_notes: "KRITIK: RF=0,3945, XGB=0,2892, ANFIS=-0,2029 CI [-0,4425; 0,0255]."
+
+  - id: T-066
+    title: "Bootstrap CI Model Karsilastirma (Paired Delta)"
+    source_xlsx: "advanced_analytics/bootstrap_ci/bootstrap_ci_results.xlsx"
+    source_sheet: "Model_Comparison"
+    target_section: "§5.7"
+    status: EMBED
+    qc_notes: "Esleshtirilmis fark dagilimlari."
+
+  - id: T-067
+    title: "Istatistiksel Testler Ozeti"
+    source_xlsx: "advanced_analytics/statistical_tests/pfaz12_statistical_tests.xlsx"
+    source_sheet: "Summary"
+    target_section: "§5.7"
+    status: EMBED
+    qc_notes: "ANOVA + Wilcoxon + t-test ozet panel."
+
+  - id: T-068
+    title: "Paired t-test Sonuclari (RF/XGB/ANFIS)"
+    source_xlsx: "advanced_analytics/statistical_tests/pfaz12_statistical_tests.xlsx"
+    source_sheet: "paired_t_test"
+    target_section: "§5.7"
+    status: EMBED
+    qc_notes: "T-035 ile baglantili."
+
+  - id: T-069
+    title: "ANOVA RF vs XGBoost (p=0,0015 anlamli)"
+    source_xlsx: "advanced_analytics/statistical_tests/pfaz12_statistical_tests.xlsx"
+    source_sheet: "anova"
+    target_section: "§5.7"
+    status: EMBED
+    qc_notes: "KRITIK -- tezin ana istatistiksel bulgusu. Kanon dogrulandi."
+
+  - id: T-070
+    title: "Friedman Coklu Model Siralama Testi"
+    source_xlsx: "advanced_analytics/statistical_tests/pfaz12_statistical_tests.xlsx"
+    source_sheet: "friedman"
+    target_section: "§5.7"
+    status: EMBED
+    qc_notes: "Coklu model sirali test."
+
+  - id: T-071
+    title: "Noise Sensitivity Aggregat (20 model)"
+    source_xlsx: "reports/THESIS_COMPLETE_RESULTS.xlsx (robustness_summary alt)"
+    source_sheet: "Robustness_Summary"
+    target_section: "§5.11"
+    status: FIX_FIRST
+    qc_notes: "Sprint 17 BUG-130 ile uretildi; standalone robustness_summary.xlsx yerine PFAZ6 sheet'i."
+
+  # ---- PFAZ 09 (MC) ----
+  - id: T-032
+    title: "Top-50 Ensemble Tahminleri"
+    source_xlsx: "aaa2_results/AAA2_Complete_MM.xlsx, AAA2_Complete_QM.xlsx"
+    source_sheet: "Predictions"
+    target_section: "§5.6"
+    status: EMBED
+    qc_notes: "267 satir x 2 hedef."
+
+  - id: T-033
+    title: "Model Bazli Belirsizlik"
+    source_xlsx: "aaa2_results/AAA2_Complete_MM.xlsx"
+    source_sheet: "Uncertainty"
+    target_section: "§5.11"
+    status: EMBED
+    qc_notes: "CV, CI_Width per model."
+
+  - id: T-034
+    title: "Model Siralamalari (MC Skorlari)"
+    source_xlsx: "aaa2_results/AAA2_Complete_MM.xlsx"
+    source_sheet: "Model_Ranking"
+    target_section: "§5.11"
+    status: EMBED
+    qc_notes: "MC guvenilirlik + performans skoru."
+
+  - id: T-072
+    title: "Top-25 Model x 267 Cekirdek MC Matrisi"
+    source_xlsx: "aaa2_results/AAA2_Complete_MM.xlsx, AAA2_Complete_QM.xlsx"
+    source_sheet: "PerModel_Top25"
+    target_section: "Ek B"
+    status: EMBED
+    qc_notes: "Buyuk matris; sadece Ek B'ye."
+
+  - id: T-073
+    title: "PFAZ9 Pivot: Model x Target Performans"
+    source_xlsx: "aaa2_results/AAA2_Complete_*.xlsx"
+    source_sheet: "Pivot_ModelPerformance"
+    target_section: "§5.11"
+    status: EMBED
+    qc_notes: "Pivot ozet tablo."
+
+  - id: T-074
+    title: "PFAZ9 Pivot: Mass Region (A bins)"
+    source_xlsx: "aaa2_results/AAA2_Complete_*.xlsx"
+    source_sheet: "Pivot_MassRegion"
+    target_section: "§5.7"
+    status: EMBED
+    qc_notes: "Kutle bolgesi gruplari."
+
+  - id: T-075
+    title: "PFAZ9 Pivot: Magic Numbers vs Non-Magic"
+    source_xlsx: "aaa2_results/AAA2_Complete_*.xlsx"
+    source_sheet: "Pivot_MagicNumbers"
+    target_section: "§5.8"
+    status: EMBED
+    qc_notes: "Sihirli sayi etkisi (N=50, 82, 126)."
+
+  - id: T-076
+    title: "PFAZ9 En Yuksek Hatali Cekirdekler (Worst-N)"
+    source_xlsx: "aaa2_results/AAA2_Complete_*.xlsx"
+    source_sheet: "Pivot_WorstNuclei"
+    target_section: "§5.6"
+    status: EMBED
+    qc_notes: "Worst-N tabloya 8-12 satir."
+
+  # ---- PFAZ 07 (Ensemble) ----
+  - id: T-030
+    title: "12 Ensemble Yontem Sonuclari (R2/RMSE/MAE)"
+    source_xlsx: "ensemble_results/ensemble_report_20260521_043151.xlsx (EN SON)"
+    source_sheet: "Summary"
+    target_section: "§5.9"
+    status: EMBED
+    qc_notes: "En guncel dosya kullan; eski 6 dosyayi archive/'a tasi (Bulgu 10). Sprint 17 BUG-127 sonrasi."
+
+  - id: T-031
+    title: "Stacking Meta-Model Parametreleri"
+    source: "pfaz7_complete_ensemble_pipeline.py:345-350 (kod sabit)"
+    target_section: "§3.5"
+    status: EMBED
+    qc_notes: "Sabit parametre listesi; manuel derleme."
+
+  - id: T-077
+    title: "PFAZ7 Ensemble 24 Satir Birleshmis Ozet"
+    source_xlsx: "ensemble_results/ensemble_report_20260521_043151.xlsx"
+    source_sheet: "Summary"
+    target_section: "§5.9"
+    status: EMBED
+    qc_notes: "T-030 ile baglantili; sirali sonuc tablosu."
+
+  # ---- ANFIS detayli ----
+  - id: T-078
+    title: "ANFIS Top Performers (Detayli)"
+    source_xlsx: "reports/ANFIS_Comprehensive_Report_20260522_130839.xlsx"
+    source_sheet: "10_Top_Performers"
+    target_section: "§5.2"
+    status: EMBED
+    qc_notes: "EN GUNCEL ANFIS comprehensive raporu (22 Mayis 13:08). Eski 20260521_025741.xlsx archive."
+
+  # ---- PFAZ 12 ek pattern ----
+  - id: T-079
+    title: "Magic Number Etkisi (PFAZ12 nuclear_pattern)"
+    source_xlsx: "advanced_analytics/nuclear_patterns/nuclear_pattern_analysis_20260522_130342.xlsx"
+    source_sheet: "MagicNumber_Effect"
+    target_section: "§5.8"
+    status: EMBED
+    qc_notes: "EN GUNCEL dosya (22 Mayis 13:03). T-036 ile baglantili."
+
+  # ---- PFAZ 10 ----
+  - id: T-040
+    title: "Tez Bolum Katalogu"
+    source: "pfaz_modules/pfaz10_thesis_compilation/pfaz10_master_integration.py:_step2_generate_chapters()"
+    target_section: "Tez Son Kisim"
+    status: EMBED
+    qc_notes: "14 bolum + 4 ek; manuel."
+
+  - id: T-041
+    title: "PFAZ 10 Modul Listesi"
+    source: "pfaz_modules/pfaz10/__init__.py"
+    target_section: "Ek D"
+    status: EMBED
+    qc_notes: "10 sinif + AVAILABLE flag."
+
+  # ---- SKIP edilen tablo adaylari ----
+  - id: T-SKIP-Band_Analizi
+    title: "Band_Analizi (PFAZ12 NuclearMomentBandAnalyzer)"
+    source_xlsx: "reports/THESIS_COMPLETE_RESULTS.xlsx"
+    source_sheet: "Band_Analizi"
+    target_section: "§5.8 (planlandi)"
+    status: SKIP
+    qc_notes: "BUG-132 / AGENT-6 Bulgu 2: Tek satir 'Durum: PFAZ12 band analizi henuz calistirilmadi'. PFAZ12 bant analizi hic calistirilmamis; nuclear_band_analysis.xlsx uretilmemis. Tezde T-079 (Magic Number Effect) yeterli destek saglar."
+
+  - id: T-SKIP-Multiseed
+    title: "Multiseed Aggregated Stats"
+    source_xlsx: "hpcv1_outputs_multiseed/multiseed_report.xlsx"
+    source_sheet: "Aggregated_Stats"
+    target_section: "§5.3"
+    status: SKIP
+    qc_notes: "AGENT-6 Bulgu 1: KRITIK -- multiseed cikti HIC URETILMEMIS. Sprint 18-mini OPSIYONEL; tez §5.3.2 multiseed paragraflari Secenek B (sil/'gelecek calisma' notu) onerilir. AGENT-5 multiseed grafikleri uretmek isterse veri once retim gerekli (4 saat compute)."
+
+  - id: T-SKIP-Cekirdek_Degisimleri
+    title: "Cekirdek_Degisimleri (placeholder)"
+    source_xlsx: "reports/THESIS_COMPLETE_RESULTS.xlsx"
+    source_sheet: "Cekirdek_Degisimleri"
+    target_section: "-"
+    status: SKIP
+    qc_notes: "PFAZ4 degisim kaydi; nadiren doludur. Snapshot incelemesinde icerigi tezsel deger tasimiyor."
+
+  - id: T-SKIP-Anomaly_Explained
+    title: "Anomaly_Explained (uzun metin)"
+    source_xlsx: "reports/THESIS_COMPLETE_RESULTS.xlsx"
+    source_sheet: "Anomaly_Explained"
+    target_section: "-"
+    status: SKIP
+    qc_notes: "8 adimli aciklama -- zaten §3.4 tez metnine yazildi; tablo olarak tekrar olur."
+
+  - id: T-SKIP-Overall_Statistics
+    title: "Overall_Statistics"
+    source_xlsx: "reports/THESIS_COMPLETE_RESULTS.xlsx"
+    source_sheet: "Overall_Statistics"
+    target_section: "-"
+    status: SKIP
+    qc_notes: "T-042 (Ozet) ile %90 ortuk; dublike."
+
+  - id: T-SKIP-RF_Detay
+    title: "RF_Detay / XGB_Detay / GBM_Detay / DNN_Detay / SVR_Detay"
+    source_xlsx: "reports/THESIS_COMPLETE_RESULTS.xlsx"
+    source_sheet: "RF_Detay, XGB_Detay, vb."
+    target_section: "Ek B (opsiyonel)"
+    status: SKIP
+    qc_notes: "Tum_Sonuclar'in filtre alt-kumesi; tezde Ek B'de tek bir tablo veya CSV daha kullanisli."
+
+
+# ============================================================================
+# BOLUM B -- SEKIL ADAYLARI (S-NNN)
+# ============================================================================
+figures:
+
+  # ---- Yontem (S-002, S-003 mevcut Mermaid) ----
+  - id: S-002
+    title: "PFAZ 01 Veri Akisi Diyagrami"
+    source_format: "Mermaid (manuel)"
+    target_section: "§3.4"
+    status: EMBED
+    qc_notes: "Mermaid kaynak tezde renderlanir."
+
+  - id: S-003
+    title: "Fizik Ozellik Muhendisligi Diyagrami"
+    source_format: "Mermaid (manuel)"
+    target_section: "§3.3"
+    status: EMBED
+    qc_notes: "TheoreticalCalculationsManager 7 modul."
+
+  # ---- §3.1 Veri ve Ozellik (8 sekil; Agent D oncelik) ----
+  - id: S-029
+    title: "Nukleer Ozellik Korelasyon Matrisi"
+    source_png: "visualizations/heatmaps/nuclear_feature_correlation.png"
+    target_section: "§3.1"
+    status: EMBED
+    qc_notes: "44+ ozellik; veri keshfi."
+
+  - id: S-030
+    title: "Segre Cizelgesi Kutle Bolgeleri"
+    source_png: "visualizations/heatmaps/segre_chart_mass_regions.png"
+    target_section: "§3.1"
+    status: EMBED
+    qc_notes: "Kutle bolge siniflandirma."
+
+  - id: S-036
+    title: "Spin-Parite Dagilimi"
+    source_png: "visualizations/distributions/spin_parity_distribution.png"
+    target_section: "§3.1"
+    status: EMBED
+    qc_notes: "Veri ozelligi."
+
+  - id: S-037
+    title: "Kutle Bolgesi Ozellik Ozeti"
+    source_png: "visualizations/distributions/mass_region_properties.png"
+    target_section: "§3.1"
+    status: EMBED
+    qc_notes: "Multi-panel."
+
+  - id: S-048
+    title: "A, Z, N - Beta_2 3B"
+    source_png: "visualizations/3d_plots/3d_AZN_by_beta2.png"
+    target_section: "§3.1"
+    status: EMBED
+    qc_notes: "3D scatter."
+
+  - id: S-085
+    title: "Aykiri Deger Yontem Karsilastirma"
+    source_png: "visualizations/anomaly_visualizations/outlier_detection_comparison.png"
+    target_section: "§3.4"
+    status: EMBED
+    qc_notes: "IsolForest + IQR + LOF + Z-skoru."
+
+  - id: S-086
+    title: "Anomali Yontem Uzlasi"
+    source_png: "visualizations/anomaly_visualizations/method_agreement_summary.png"
+    target_section: "§3.4"
+    status: EMBED
+    qc_notes: "Yontem ortusmesi."
+
+  # ---- §5.1 Genel Performans (15 sekil) ----
+  - id: S-010
+    title: "Model Tipi Basina R2 Kutu Grafigi"
+    source_png: "visualizations/comparisons/model_type_r2_boxplot.png"
+    target_section: "§5.1"
+    status: EMBED
+    qc_notes: "RF/XGB val R2 dagilimi."
+
+  - id: S-011
+    title: "MM-QM Hedef R2 Karsilastirmasi"
+    source_png: "visualizations/comparisons/target_r2_comparison.png"
+    target_section: "§5.1"
+    status: EMBED
+    qc_notes: "QM R2=0,8886; MM ensemble negatif keshif."
+
+  - id: S-012
+    title: "Train-Val-Test R2 Gruplu Cubuk"
+    source_png: "visualizations/comparisons/train_val_test_r2_grouped.png"
+    target_section: "§5.1"
+    status: EMBED
+    qc_notes: "Ucu set karsilastirma."
+
+  - id: S-014
+    title: "MM Dogrulama R2 Model Boxplot"
+    source_png: "visualizations/comparisons/model_boxplot_MM_Val_R2.png"
+    target_section: "§5.1"
+    status: EMBED
+    qc_notes: "MM model tipi."
+
+  - id: S-015
+    title: "QM Dogrulama R2 Model Boxplot"
+    source_png: "visualizations/comparisons/model_boxplot_QM_Val_R2.png"
+    target_section: "§5.1"
+    status: EMBED
+    qc_notes: "QM model tipi."
+
+  - id: S-016
+    title: "R2 Esik Basari Orani"
+    source_png: "visualizations/comparisons/r2_threshold_success_rate.png"
+    target_section: "§5.1"
+    status: EMBED
+    qc_notes: "Esik ustu model orani."
+
+  - id: S-026
+    title: "Hedef-Model R2 Isi Haritasi"
+    source_png: "visualizations/heatmaps/target_model_r2_heatmap.png"
+    target_section: "§5.1"
+    status: EMBED
+    qc_notes: "Heatmap matriks."
+
+  - id: S-031
+    title: "R2 Dagilim Histogramlari"
+    source_png: "visualizations/distributions/r2_distribution_histograms.png"
+    target_section: "§5.1"
+    status: EMBED
+    qc_notes: "n=942 model."
+
+  - id: S-032
+    title: "Hedef-Model Violin Dogrulama R2"
+    source_png: "visualizations/distributions/violin_val_r2_target_model.png"
+    target_section: "§5.1"
+    status: EMBED
+    qc_notes: "Yogunluk yapi."
+
+  - id: S-039
+    title: "Top-25 Model Dogrulama R2"
+    source_png: "visualizations/performance/top25_models_val_r2.png"
+    target_section: "§5.1"
+    status: EMBED
+    qc_notes: "Ilk 25 siralama."
+
+  - id: S-058
+    title: "Nihai Model Siralamasi"
+    source_png: "visualizations/model_comparison/model_ranking.png"
+    target_section: "§5.1"
+    status: EMBED
+    qc_notes: "Genel siralama. Klasor: model_comparison/ (singular), DEGIL model_comparison_dashboard/."
+
+  # ---- §5.2 ANFIS (8 sekil) ----
+  - id: S-017
+    title: "ANFIS MF Tipi Karsilastirmasi"
+    source_png: "visualizations/comparisons/anfis_mf_type_comparison.png"
+    target_section: "§5.2"
+    status: EMBED
+    qc_notes: "4 MF tipi x 2 init."
+
+  - id: S-024
+    title: "ANFIS Kural Sayisi vs R2"
+    source_png: "visualizations/scatter/anfis_nrules_vs_r2.png"
+    target_section: "§5.2"
+    status: EMBED
+    qc_notes: "n_rules etkisi."
+
+  - id: S-041
+    title: "ANFIS Konfigurasyon Karsilastirma"
+    source_png: "visualizations/performance/anfis_config_comparison.png"
+    target_section: "§5.2"
+    status: EMBED
+    qc_notes: "8 yapi."
+
+  - id: S-079
+    title: "ANFIS MF Tipi MM"
+    source_png: "visualizations/anfis/anfis_mf_type_MM.png"
+    target_section: "§5.2"
+    status: EMBED
+    qc_notes: "MM MF."
+
+  - id: S-080
+    title: "ANFIS MF Tipi QM"
+    source_png: "visualizations/anfis/anfis_mf_type_QM.png"
+    target_section: "§5.2"
+    status: EMBED
+    qc_notes: "QM MF."
+
+  - id: S-081
+    title: "ANFIS Ogrenme Egrisi MM"
+    source_png: "visualizations/anfis/anfis_learning_curve_MM.png"
+    target_section: "§5.2"
+    status: EMBED
+    qc_notes: "MM iterasyon."
+
+  - id: S-082
+    title: "ANFIS Ogrenme Egrisi QM"
+    source_png: "visualizations/anfis/anfis_learning_curve_QM.png"
+    target_section: "§5.2"
+    status: EMBED
+    qc_notes: "QM iterasyon."
+
+  - id: S-096
+    title: "ANFIS R2 Hedef Dagilimi"
+    source_png: "visualizations/distributions/anfis_r2_by_target.png"
+    target_section: "§5.2"
+    status: EMBED
+    qc_notes: "MM/QM ANFIS."
+
+  # ---- §5.3 Asiri Uyum (5 sekil) ----
+  - id: S-018
+    title: "Val vs Test R2 Overfitting Scatter"
+    source_png: "visualizations/scatter/val_vs_test_r2_overfitting.png"
+    target_section: "§5.7"
+    status: EMBED
+    qc_notes: "Asiri uyum gorseli."
+
+  - id: S-019
+    title: "MM Overfitting"
+    source_png: "visualizations/scatter/overfitting_MM.png"
+    target_section: "§5.7"
+    status: EMBED
+    qc_notes: "MM asiri uyum."
+
+  - id: S-020
+    title: "QM Overfitting"
+    source_png: "visualizations/scatter/overfitting_QM.png"
+    target_section: "§5.7"
+    status: EMBED
+    qc_notes: "QM asiri uyum."
+
+  - id: S-054
+    title: "Asiri Uyum Egitim Metrigi"
+    source_png: "visualizations/training_metrics/training_metrics_overfitting_analysis.png"
+    target_section: "§5.7"
+    status: EMBED
+    qc_notes: "Train-test farki."
+
+  - id: S-095
+    title: "Asiri Uyum Bozulma Profili"
+    source_png: "visualizations/distributions/overfitting_degradation.png"
+    target_section: "§5.7"
+    status: EMBED
+    qc_notes: "Test dusus."
+
+  # ---- §5.4 Ozellik Etkisi + SHAP (14 sekil) ----
+  - id: S-023
+    title: "Veri Kumesi Boyutu vs R2"
+    source_png: "visualizations/scatter/dataset_size_vs_r2.png"
+    target_section: "§5.4"
+    status: EMBED
+    qc_notes: "Boyut etkisi."
+
+  - id: S-042
+    title: "Ozellik Kumesi Siralamasi"
+    source_png: "visualizations/performance/feature_set_ranking_per_target.png"
+    target_section: "§5.4"
+    status: EMBED
+    qc_notes: "9 FS siralama. Beta_2 + SPIN baskinligi."
+
+  - id: S-049
+    title: "Veri Boyutu Optimizasyon"
+    source_png: "visualizations/optimization/optimization_dataset_size_effect.png"
+    target_section: "§5.4"
+    status: EMBED
+    qc_notes: "Doygunluk."
+
+  - id: S-055
+    title: "Boyut-R2 Ilerleme"
+    source_png: "visualizations/training_metrics/training_metrics_size_vs_r2_progression.png"
+    target_section: "§5.4"
+    status: EMBED
+    qc_notes: "Ogrenme egrisi."
+
+  - id: S-060
+    title: "MM XGB-030 SHAP Bar"
+    source_png: "visualizations/shap_analysis/MM_XGB_030/shap_summary_bar.png"
+    target_section: "§5.4"
+    status: EMBED
+    qc_notes: "Ozellik onemi."
+
+  - id: S-061
+    title: "MM XGB-030 SHAP Beeswarm"
+    source_png: "visualizations/shap_analysis/MM_XGB_030/shap_beeswarm.png"
+    target_section: "§5.4"
+    status: EMBED
+    qc_notes: "Yon + buyukluk."
+
+  - id: S-062
+    title: "MM XGB-030 SHAP Dependence"
+    source_png: "visualizations/shap_analysis/MM_XGB_030/shap_dependence.png"
+    target_section: "§5.4"
+    status: EMBED
+    qc_notes: "Bagimlilik."
+
+  - id: S-063
+    title: "QM RF-012 SHAP Bar"
+    source_png: "visualizations/shap_analysis/QM_RF_012/shap_summary_bar.png"
+    target_section: "§5.4"
+    status: EMBED
+    qc_notes: "Ozellik onemi."
+
+  - id: S-064
+    title: "QM RF-012 SHAP Beeswarm"
+    source_png: "visualizations/shap_analysis/QM_RF_012/shap_beeswarm.png"
+    target_section: "§5.4"
+    status: EMBED
+    qc_notes: "Yon + buyukluk."
+
+  - id: S-066
+    title: "Birleshmis MM SHAP Onemi"
+    source_png: "visualizations/shap/shap_importance_mm.png"
+    target_section: "§5.4"
+    status: EMBED
+    qc_notes: "Tum modeller MM."
+
+  - id: S-067
+    title: "Birleshmis QM SHAP Onemi"
+    source_png: "visualizations/shap/shap_importance_qm.png"
+    target_section: "§5.4"
+    status: EMBED
+    qc_notes: "Tum modeller QM."
+
+  - id: S-068
+    title: "MM Ozellik Siralamasi"
+    source_png: "visualizations/features/feature_ranking_MM_Val_R2.png"
+    target_section: "§5.4"
+    status: EMBED
+    qc_notes: "Val R2 agirlikli."
+
+  - id: S-069
+    title: "QM Ozellik Siralamasi"
+    source_png: "visualizations/features/feature_ranking_QM_Val_R2.png"
+    target_section: "§5.4"
+    status: EMBED
+    qc_notes: "Val R2 agirlikli."
+
+  - id: S-071
+    title: "MM Boyut-R2 Egrisi"
+    source_png: "visualizations/features/dataset_size_vs_r2_MM.png"
+    target_section: "§5.4"
+    status: EMBED
+    qc_notes: "MM ogrenme egrisi."
+
+  # ---- §5.5 AI-ANFIS karsilastirma (2 sekil) ----
+  - id: S-013
+    title: "AI vs ANFIS Hedef Bazli"
+    source_png: "visualizations/comparisons/ai_vs_anfis_per_target.png"
+    target_section: "§5.5"
+    status: EMBED
+    qc_notes: "YZ-ANFIS karsilastirma."
+
+  - id: S-099
+    title: "AI-ANFIS En Iyi Val R2"
+    source_png: "visualizations/comparisons/ai_vs_anfis_best_val_r2.png"
+    target_section: "§5.5"
+    status: EMBED
+    qc_notes: "En iyi karsilastirma."
+
+  # ---- §5.6 Artik + Tahmin Kalitesi (6 sekil) ----
+  - id: S-021
+    title: "MM Gercek-Tahmin Scatter"
+    source_png: "visualizations/scatter/mm_actual_vs_predicted.png"
+    target_section: "§5.6"
+    status: EMBED
+    qc_notes: "MM predikte."
+
+  - id: S-022
+    title: "QM Gercek-Tahmin Scatter"
+    source_png: "visualizations/scatter/qm_actual_vs_predicted.png"
+    target_section: "§5.6"
+    status: EMBED
+    qc_notes: "QM predikte (R2=0,8886)."
+
+  - id: S-033
+    title: "MM Artik Analiz Panelleri"
+    source_png: "visualizations/distributions/mm_residual_analysis.png"
+    target_section: "§5.6"
+    status: EMBED
+    qc_notes: "Histogram + QQ."
+
+  - id: S-034
+    title: "QM Artik Analiz Panelleri"
+    source_png: "visualizations/distributions/qm_residual_analysis.png"
+    target_section: "§5.6"
+    status: EMBED
+    qc_notes: "Histogram + QQ."
+
+  - id: S-073
+    title: "MM En Iyi Top-25"
+    source_png: "visualizations/predictions/best_predicted_MM_top25.png"
+    target_section: "§5.6"
+    status: EMBED
+    qc_notes: "Iyi tahminler."
+
+  - id: S-076
+    title: "QM En Kotu Top-25"
+    source_png: "visualizations/predictions/worst_predicted_QM_top25.png"
+    target_section: "§5.6"
+    status: EMBED
+    qc_notes: "Kotu tahminler."
+
+  # ---- §5.7 Nukleer Manzara (10 sekil) ----
+  - id: S-025
+    title: "Izotop Zinciri MM Trendleri"
+    source_png: "visualizations/scatter/isotopic_chains_mm.png"
+    target_section: "§5.7"
+    status: EMBED
+    qc_notes: "Z sabitinde MM."
+
+  - id: S-027
+    title: "Nukleer Harita MM Dagilimi"
+    source_png: "visualizations/heatmaps/nuclear_chart_magnetic_moment.png"
+    target_section: "§5.7"
+    status: EMBED
+    qc_notes: "Z-N MM."
+
+  - id: S-028
+    title: "Nukleer Harita QM Dagilimi"
+    source_png: "visualizations/heatmaps/nuclear_chart_quadrupole.png"
+    target_section: "§5.7"
+    status: EMBED
+    qc_notes: "Z-N QM (oblate vs prolate)."
+
+  - id: S-035
+    title: "Sihirli Sayi Bolgesi Performans"
+    source_png: "visualizations/distributions/magic_number_effect.png"
+    target_section: "§5.8"
+    status: EMBED
+    qc_notes: "N=50/82/126."
+
+  - id: S-043
+    title: "3B Nukleer MM Yuzey"
+    source_png: "visualizations/3d_plots/3d_nuclear_mm_surface.png"
+    target_section: "§5.7"
+    status: EMBED
+    qc_notes: "Z, N, MM."
+
+  - id: S-044
+    title: "3B Nukleer QM Yuzey"
+    source_png: "visualizations/3d_plots/3d_nuclear_qm_surface.png"
+    target_section: "§5.7"
+    status: EMBED
+    qc_notes: "Z, N, QM."
+
+  - id: S-087
+    title: "MM Ilk 20 Anormallik"
+    source_png: "visualizations/anomaly/isotope_anomaly_MM_top20.png"
+    target_section: "§5.8"
+    status: EMBED
+    qc_notes: "Anomali ilk 20."
+
+  - id: S-088
+    title: "QM Ilk 20 Anormallik"
+    source_png: "visualizations/anomaly/isotope_anomaly_QM_top20.png"
+    target_section: "§5.8"
+    status: EMBED
+    qc_notes: "Anomali ilk 20."
+
+  - id: S-089
+    title: "Z=47 Ag MM Zinciri"
+    source_png: "visualizations/anomaly/isotope_chain_Z47_MM.png"
+    target_section: "§5.8"
+    status: EMBED
+    qc_notes: "Izotop trend."
+
+  - id: S-094
+    title: "MM-QM Ortak Scatter (Magic)"
+    source_png: "visualizations/mm_qm/mm_vs_qm_scatter_magic.png"
+    target_section: "§5.7"
+    status: EMBED
+    qc_notes: "MM-QM iliskisi."
+
+  # ---- §5.8 Bilinmeyen Tahmin (2 sekil) ----
+  - id: S-077
+    title: "MM Tahmin Kalite Haritasi"
+    source_png: "visualizations/predictions/prediction_quality_map_MM.png"
+    target_section: "§5.6"
+    status: EMBED
+    qc_notes: "Z-N hata."
+
+  - id: S-078
+    title: "QM Tahmin Kalite Haritasi"
+    source_png: "visualizations/predictions/prediction_quality_map_QM.png"
+    target_section: "§5.6"
+    status: EMBED
+    qc_notes: "Z-N hata."
+
+  # ---- §5.11 Belirsizlik (1 sekil) ----
+  - id: S-045
+    title: "3B MM Belirsizlik Bulutu"
+    source_png: "visualizations/3d_plots/3d_uncertainty_mm.png"
+    target_section: "§5.11"
+    status: EMBED
+    qc_notes: "MC K=1000."
+
+  # ---- §6 Tartisma + Sonuc (1 sekil) ----
+  - id: S-059
+    title: "Proje Genel Dashboard"
+    source_png: "visualizations/summary/project_dashboard.png"
+    target_section: "§6"
+    status: EMBED
+    qc_notes: "Ozet panel."
+
+  # ---- Ek B (S-021, S-046, S-047, vb. opsiyonel) ----
+  - id: S-038
+    title: "Egitim Suresi Analizi"
+    source_png: "visualizations/distributions/training_time_analysis.png"
+    target_section: "Ek B"
+    status: EMBED
+    qc_notes: "Sure dagilim."
+
+  - id: S-040
+    title: "CV Kararlilik Grafigi"
+    source_png: "visualizations/performance/cross_validation_stability.png"
+    target_section: "Ek B"
+    status: EMBED
+    qc_notes: "5-fold std."
+
+  - id: S-046
+    title: "3B Val-Test-Sure"
+    source_png: "visualizations/3d_plots/3d_val_test_traintime.png"
+    target_section: "Ek B"
+    status: EMBED
+    qc_notes: "Uc eksen."
+
+  # ---- SKIP edilen sekil adaylari ----
+  - id: S-SKIP-master_report
+    title: "master_report/ klasoru tum sekiller"
+    source_png: "visualizations/master_report/*.png"
+    target_section: "-"
+    status: SKIP
+    qc_notes: "AGENT-6 Bulgu 5: master_report/, master_report_complete/, isotope_chains/, model_comparison_dashboard/ -- 4 klasor TAMAMEN BOS. Refere edilmiyor; ihmal."
+
+  - id: S-SKIP-Interactive_HTML
+    title: "interactive/ klasoru HTML dosyalari"
+    source_html: "visualizations/interactive/*.html"
+    target_section: "-"
+    status: SKIP
+    qc_notes: "AGENT-D Bulgu 1: HTML dosyalari Plotly etkileshmli; tezde DOCX/PDF embed icin uygun degil. Dijital ek olarak korunabilir."
+
+  - id: S-SKIP-Beta2_chains
+    title: "Beta2_exp izotop zincirleri (Z63, Z77, Z85)"
+    source_png: "visualizations/anomaly/isotope_chain_Z{63,77,85}_Beta2_exp.png"
+    target_section: "-"
+    status: SKIP
+    qc_notes: "AGENT-D Bulgu 8: Beta_2 hedef AKTIF DEGIL (Sprint 15 sonrasi sadece MM+QM); bu izotop zincirleri tez kapsami disindadir."
+
+  - id: S-SKIP-trained_models_OLD
+    title: "OLD modellerin CV / Noise sensitivity grafikleri"
+    source_png: "trained_models_OLD/**/cv_boxplots.png, noise_sensitivity_plot.png"
+    target_section: "-"
+    status: SKIP
+    qc_notes: "AGENT-D Bulgu 2: LightGBM, SVR, CatBoost gibi tezdishi modeller; Sprint 15 sonrasi RF+XGB daraltma kapsam dishi."
+
+  - id: S-SKIP-AutoML_categories
+    title: "automl_visualizations/{good,medium,poor}/*"
+    source_png: "automl_results/automl_visualizations/{good,medium,poor}/*"
+    target_section: "-"
+    status: SKIP
+    qc_notes: "AGENT-6 Bulgu 14: kategori dagilimi 755 Poor / 113 Medium / 12 Good / 0 Excellent (kanit: automl_retraining_log.json). Klasorler bos veya cok az dosya; cmd-uretim teyit edilmeli."
+
+
+# ============================================================================
+# BOLUM C -- AGENT-5 YENI URETECEK GORSELLER (PENDING)
+# ============================================================================
+multiseed_new_figures:
+  - id: AM18-001
+    title: "Multiseed Forest Plot (3 seed: 42/123/456)"
+    source_path: "thesis/figures/multiseed/AM18-001_forest_plot.png"
+    target_section: "§5.3"
+    status: PENDING_AGENT5
+    qc_notes: "Tum modeller icin seed-bazli R2 + 95% CI. Bouthillier 2021 stili."
+
+  - id: AM18-002
+    title: "Snapshot vs Multiseed Bar Karsilastirma"
+    source_path: "thesis/figures/multiseed/AM18-002_snapshot_vs_multiseed.png"
+    target_section: "§5.3"
+    status: PENDING_AGENT5
+    qc_notes: "Snapshot (seed=42 tek run) vs multiseed ortalama. Tekrarlanabilirlik kaniti."
+
+  - id: AM18-003
+    title: "QM XGB Seed Variance Scatter"
+    source_path: "thesis/figures/multiseed/AM18-003_qm_xgb_seed_scatter.png"
+    target_section: "§6"
+    status: PENDING_AGENT5
+    qc_notes: "QM ensemble en iyi konfigi icin 3 seed sapma orneklemi."
+
+  - id: AM18-004
+    title: "AutoML Before/After R2 Scatter (MM)"
+    source_path: "thesis/figures/automl/AM18-004_automl_mm_scatter.png"
+    target_section: "§5.3"
+    status: PENDING_AGENT5
+    qc_notes: "MM 62 model: x=before_r2, y=after_r2; diagonal cizgi. 49 iyilesme isaretlenir."
+
+  - id: AM18-005
+    title: "AutoML Before/After R2 Scatter (QM)"
+    source_path: "thesis/figures/automl/AM18-005_automl_qm_scatter.png"
+    target_section: "§5.3"
+    status: PENDING_AGENT5
+    qc_notes: "QM icin ayni gorsel."
+
+  - id: AM18-006
+    title: "AutoML Top-20 Improvement Bar"
+    source_path: "thesis/figures/automl/AM18-006_automl_top20_improvement.png"
+    target_section: "§5.3"
+    status: PENDING_AGENT5
+    qc_notes: "En cok iyilesen 20 model siralanir."
+
+  - id: AM18-007
+    title: "AutoML Category Transition Sankey"
+    source_path: "thesis/figures/automl/AM18-007_automl_category_sankey.png"
+    target_section: "§5.3"
+    status: PENDING_AGENT5
+    qc_notes: "Poor->Medium->Good gecis akishi. Sankey diyagrami."
+
+  - id: AM18-008
+    title: "Multiseed Improvement Histogram"
+    source_path: "thesis/figures/multiseed/AM18-008_multiseed_improvement_hist.png"
+    target_section: "§5.3"
+    status: PENDING_AGENT5
+    qc_notes: "Seed varyasyonu dagilimi histogram."
+
+
+# ============================================================================
+# BOLUM D -- BOLUM BAZLI EMBED ONERISI
+# ============================================================================
+section_distribution:
+
+  "§3 Yontem":
+    table_count: 3
+    figure_count: 4
+    tables: [T-003, T-004, T-028]
+    figures: [S-002, S-003, S-029, S-030]
+    notes: "Veri akishi + ozellik muhendisligi + anomali yaklasimi."
+
+  "§4 Uygulama":
+    table_count: 1
+    figure_count: 1
+    tables: [T-002]
+    figures: [S-085]
+    notes: "Manuel SEMF parametre tablosu + outlier yontem karshilashtirma."
+
+  "§5 Bulgular":
+    table_count: 12
+    figure_count: 18
+    tables: [T-025, T-027, T-042, T-043, T-044, T-045, T-046, T-048, T-050, T-052, T-053, T-069]
+    figures: [S-010, S-011, S-012, S-014, S-015, S-017, S-022, S-026, S-027, S-028, S-031, S-039, S-042, S-058, S-060, S-063, S-066, S-067]
+    notes: "Tezsel yogun bolge: model performansi + ANFIS + ozellik etkisi + nukleer manzara + SHAP."
+
+  "§6 Tartisma":
+    table_count: 2
+    figure_count: 3
+    tables: [T-035, T-065]
+    figures: [S-022, S-034, S-045]
+    notes: "ANOVA + bootstrap CI yorum + belirsizlik."
+
+  "§7 Sonuc":
+    table_count: 1
+    figure_count: 1
+    tables: [T-038]
+    figures: [S-059]
+    notes: "AutoML ozet + project dashboard."
+
+  "Ek A":
+    table_count: 2
+    figure_count: 0
+    tables: [T-047, T-051]
+    notes: "Kisaltmalar + Feature set sozlugu."
+
+  "Ek B":
+    table_count: 3
+    figure_count: 4
+    tables: [T-040, T-041, T-072]
+    figures: [S-021, S-038, S-040, S-046]
+    notes: "Tez kataloglari + buyuk veri tablolari + ek gorseller."
+
+
+# ============================================================================
+# BOLUM E -- OZET
+# ============================================================================
+summary:
+  total_tables_proposed: 49
+  total_tables_embed: 43
+  total_tables_fix_first: 3
+  total_tables_skip: 6
+  total_figures_proposed: 71
+  total_figures_embed: 66
+  total_figures_skip: 5
+  total_new_figures_pending: 8
+  agent6_bugs_honored: [BUG-132, BUG-135, BUG-136]
+  critical_notes:
+    - "BUG-132 (Bulgu 2): Band_Analizi sheet placeholder -> SKIP edildi."
+    - "BUG-135 (Bulgu 6): PFAZ6 sheet sayisi kanon 25 (snapshot); 18/29 yanlis kaynaklar gevsek tutuldu."
+    - "BUG-136 (Bulgu 4): Sayim sozlugu (880/942/1466-1472) tez §3.4'te aciklanmali; T-042/T-043 caption guncelle."
+    - "AGENT-6 Bulgu 1: Multiseed cikti yok; AM18-001..008 PENDING_AGENT5."
+    - "AGENT-6 Bulgu 5: 4 bos viz klasoru ihmal edildi; refere edilen sekiller dolu klasorlerden alindi."
+    - "Zaman damgali dosyalarin sadece EN GUNCEL surumu kullanildi (Bulgu 7, 10)."
